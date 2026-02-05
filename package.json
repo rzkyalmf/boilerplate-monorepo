@@ -1,0 +1,23 @@
+{
+	"name": "apps-ithbi",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"api:dev": "pnpm run --filter=api dev",
+		"admin:dev": "pnpm run --filter=admin dev",
+		"platform:dev": "pnpm run --filter=platform dev",
+		"dev": "pnpm --parallel --filter=api --filter=admin --filter=platform run dev",
+		"lint": "pnpm exec biome check",
+		"lint:fix": "pnpm exec biome check --write --unsafe",
+		"prepare": "husky"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@10.20.0",
+	"devDependencies": {
+		"@biomejs/biome": "2.3.14",
+		"husky": "^9.1.7"
+	}
+}
