@@ -4,8 +4,13 @@
 		"target": "ESNext",
 		"strict": true,
 		"moduleResolution": "node16",
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
 		"outDir": "dist",
-		"skipLibCheck": true
+		"skipLibCheck": true,
+		"types": ["node"],
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true
 	},
-	"include": ["./main.ts"]
+	"include": ["src/**/*.ts", "utils/**/*.ts"]
 }

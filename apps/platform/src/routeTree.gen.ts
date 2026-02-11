@@ -9,50 +9,397 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/_layout'
+import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
+import { Route as dashboardLayoutIndexRouteImport } from './routes/(dashboard)/_layout/index'
+import { Route as dashboardLayoutPracticumClassIndexRouteImport } from './routes/(dashboard)/_layout/practicum-class/index'
+import { Route as dashboardLayoutMainClassIndexRouteImport } from './routes/(dashboard)/_layout/main-class/index'
+import { Route as dashboardLayoutHerbalStoreIndexRouteImport } from './routes/(dashboard)/_layout/herbal-store/index'
+import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
+import { Route as dashboardLayoutAdditionalClassIndexRouteImport } from './routes/(dashboard)/_layout/additional-class/index'
+import { Route as authLayoutRegisterIndexRouteImport } from './routes/(auth)/_layout/register/index'
+import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
+import { Route as dashboardLayoutsettingsProfileIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/profile/index'
+import { Route as dashboardLayoutsettingsHelpIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/help/index'
+import { Route as dashboardLayoutsettingsAffiliateIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/affiliate/index'
+import { Route as dashboardLayoutmizajScannerMizajScannerIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/index'
+import { Route as dashboardLayoutmizajScannerHistoryIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/history/index'
+import { Route as dashboardLayoutmizajScannerAccessCodeIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/access-code/index'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
+  id: '/(dashboard)/_layout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const authLayoutRoute = authLayoutRouteImport.update({
+  id: '/(auth)/_layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const dashboardLayoutIndexRoute = dashboardLayoutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardLayoutPracticumClassIndexRoute =
+  dashboardLayoutPracticumClassIndexRouteImport.update({
+    id: '/practicum-class/',
+    path: '/practicum-class/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutMainClassIndexRoute =
+  dashboardLayoutMainClassIndexRouteImport.update({
+    id: '/main-class/',
+    path: '/main-class/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutHerbalStoreIndexRoute =
+  dashboardLayoutHerbalStoreIndexRouteImport.update({
+    id: '/herbal-store/',
+    path: '/herbal-store/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutEbookIndexRoute =
+  dashboardLayoutEbookIndexRouteImport.update({
+    id: '/ebook/',
+    path: '/ebook/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutAdditionalClassIndexRoute =
+  dashboardLayoutAdditionalClassIndexRouteImport.update({
+    id: '/additional-class/',
+    path: '/additional-class/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const authLayoutRegisterIndexRoute = authLayoutRegisterIndexRouteImport.update({
+  id: '/register/',
+  path: '/register/',
+  getParentRoute: () => authLayoutRoute,
+} as any)
+const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => authLayoutRoute,
+} as any)
+const dashboardLayoutsettingsProfileIndexRoute =
+  dashboardLayoutsettingsProfileIndexRouteImport.update({
+    id: '/(settings)/profile/',
+    path: '/profile/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutsettingsHelpIndexRoute =
+  dashboardLayoutsettingsHelpIndexRouteImport.update({
+    id: '/(settings)/help/',
+    path: '/help/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutsettingsAffiliateIndexRoute =
+  dashboardLayoutsettingsAffiliateIndexRouteImport.update({
+    id: '/(settings)/affiliate/',
+    path: '/affiliate/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutmizajScannerMizajScannerIndexRoute =
+  dashboardLayoutmizajScannerMizajScannerIndexRouteImport.update({
+    id: '/(mizaj-scanner)/mizaj-scanner/',
+    path: '/mizaj-scanner/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutmizajScannerHistoryIndexRoute =
+  dashboardLayoutmizajScannerHistoryIndexRouteImport.update({
+    id: '/(mizaj-scanner)/history/',
+    path: '/history/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutmizajScannerAccessCodeIndexRoute =
+  dashboardLayoutmizajScannerAccessCodeIndexRouteImport.update({
+    id: '/(mizaj-scanner)/access-code/',
+    path: '/access-code/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof dashboardLayoutIndexRoute
+  '/login/': typeof authLayoutLoginIndexRoute
+  '/register/': typeof authLayoutRegisterIndexRoute
+  '/additional-class/': typeof dashboardLayoutAdditionalClassIndexRoute
+  '/ebook/': typeof dashboardLayoutEbookIndexRoute
+  '/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
+  '/main-class/': typeof dashboardLayoutMainClassIndexRoute
+  '/practicum-class/': typeof dashboardLayoutPracticumClassIndexRoute
+  '/access-code/': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
+  '/history/': typeof dashboardLayoutmizajScannerHistoryIndexRoute
+  '/mizaj-scanner/': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
+  '/affiliate/': typeof dashboardLayoutsettingsAffiliateIndexRoute
+  '/help/': typeof dashboardLayoutsettingsHelpIndexRoute
+  '/profile/': typeof dashboardLayoutsettingsProfileIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof dashboardLayoutIndexRoute
+  '/login': typeof authLayoutLoginIndexRoute
+  '/register': typeof authLayoutRegisterIndexRoute
+  '/additional-class': typeof dashboardLayoutAdditionalClassIndexRoute
+  '/ebook': typeof dashboardLayoutEbookIndexRoute
+  '/herbal-store': typeof dashboardLayoutHerbalStoreIndexRoute
+  '/main-class': typeof dashboardLayoutMainClassIndexRoute
+  '/practicum-class': typeof dashboardLayoutPracticumClassIndexRoute
+  '/access-code': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
+  '/history': typeof dashboardLayoutmizajScannerHistoryIndexRoute
+  '/mizaj-scanner': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
+  '/affiliate': typeof dashboardLayoutsettingsAffiliateIndexRoute
+  '/help': typeof dashboardLayoutsettingsHelpIndexRoute
+  '/profile': typeof dashboardLayoutsettingsProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/(auth)/_layout': typeof authLayoutRouteWithChildren
+  '/(dashboard)/_layout': typeof dashboardLayoutRouteWithChildren
+  '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
+  '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
+  '/(auth)/_layout/register/': typeof authLayoutRegisterIndexRoute
+  '/(dashboard)/_layout/additional-class/': typeof dashboardLayoutAdditionalClassIndexRoute
+  '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
+  '/(dashboard)/_layout/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
+  '/(dashboard)/_layout/main-class/': typeof dashboardLayoutMainClassIndexRoute
+  '/(dashboard)/_layout/practicum-class/': typeof dashboardLayoutPracticumClassIndexRoute
+  '/(dashboard)/_layout/(mizaj-scanner)/access-code/': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
+  '/(dashboard)/_layout/(mizaj-scanner)/history/': typeof dashboardLayoutmizajScannerHistoryIndexRoute
+  '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
+  '/(dashboard)/_layout/(settings)/affiliate/': typeof dashboardLayoutsettingsAffiliateIndexRoute
+  '/(dashboard)/_layout/(settings)/help/': typeof dashboardLayoutsettingsHelpIndexRoute
+  '/(dashboard)/_layout/(settings)/profile/': typeof dashboardLayoutsettingsProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login/'
+    | '/register/'
+    | '/additional-class/'
+    | '/ebook/'
+    | '/herbal-store/'
+    | '/main-class/'
+    | '/practicum-class/'
+    | '/access-code/'
+    | '/history/'
+    | '/mizaj-scanner/'
+    | '/affiliate/'
+    | '/help/'
+    | '/profile/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/additional-class'
+    | '/ebook'
+    | '/herbal-store'
+    | '/main-class'
+    | '/practicum-class'
+    | '/access-code'
+    | '/history'
+    | '/mizaj-scanner'
+    | '/affiliate'
+    | '/help'
+    | '/profile'
+  id:
+    | '__root__'
+    | '/(auth)/_layout'
+    | '/(dashboard)/_layout'
+    | '/(dashboard)/_layout/'
+    | '/(auth)/_layout/login/'
+    | '/(auth)/_layout/register/'
+    | '/(dashboard)/_layout/additional-class/'
+    | '/(dashboard)/_layout/ebook/'
+    | '/(dashboard)/_layout/herbal-store/'
+    | '/(dashboard)/_layout/main-class/'
+    | '/(dashboard)/_layout/practicum-class/'
+    | '/(dashboard)/_layout/(mizaj-scanner)/access-code/'
+    | '/(dashboard)/_layout/(mizaj-scanner)/history/'
+    | '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/'
+    | '/(dashboard)/_layout/(settings)/affiliate/'
+    | '/(dashboard)/_layout/(settings)/help/'
+    | '/(dashboard)/_layout/(settings)/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  authLayoutRoute: typeof authLayoutRouteWithChildren
+  dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/(dashboard)/_layout': {
+      id: '/(dashboard)/_layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof dashboardLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/_layout': {
+      id: '/(auth)/_layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(dashboard)/_layout/': {
+      id: '/(dashboard)/_layout/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof dashboardLayoutIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/practicum-class/': {
+      id: '/(dashboard)/_layout/practicum-class/'
+      path: '/practicum-class'
+      fullPath: '/practicum-class/'
+      preLoaderRoute: typeof dashboardLayoutPracticumClassIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/main-class/': {
+      id: '/(dashboard)/_layout/main-class/'
+      path: '/main-class'
+      fullPath: '/main-class/'
+      preLoaderRoute: typeof dashboardLayoutMainClassIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/herbal-store/': {
+      id: '/(dashboard)/_layout/herbal-store/'
+      path: '/herbal-store'
+      fullPath: '/herbal-store/'
+      preLoaderRoute: typeof dashboardLayoutHerbalStoreIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/ebook/': {
+      id: '/(dashboard)/_layout/ebook/'
+      path: '/ebook'
+      fullPath: '/ebook/'
+      preLoaderRoute: typeof dashboardLayoutEbookIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/additional-class/': {
+      id: '/(dashboard)/_layout/additional-class/'
+      path: '/additional-class'
+      fullPath: '/additional-class/'
+      preLoaderRoute: typeof dashboardLayoutAdditionalClassIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(auth)/_layout/register/': {
+      id: '/(auth)/_layout/register/'
+      path: '/register'
+      fullPath: '/register/'
+      preLoaderRoute: typeof authLayoutRegisterIndexRouteImport
+      parentRoute: typeof authLayoutRoute
+    }
+    '/(auth)/_layout/login/': {
+      id: '/(auth)/_layout/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof authLayoutLoginIndexRouteImport
+      parentRoute: typeof authLayoutRoute
+    }
+    '/(dashboard)/_layout/(settings)/profile/': {
+      id: '/(dashboard)/_layout/(settings)/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof dashboardLayoutsettingsProfileIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/(settings)/help/': {
+      id: '/(dashboard)/_layout/(settings)/help/'
+      path: '/help'
+      fullPath: '/help/'
+      preLoaderRoute: typeof dashboardLayoutsettingsHelpIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/(settings)/affiliate/': {
+      id: '/(dashboard)/_layout/(settings)/affiliate/'
+      path: '/affiliate'
+      fullPath: '/affiliate/'
+      preLoaderRoute: typeof dashboardLayoutsettingsAffiliateIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/': {
+      id: '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/'
+      path: '/mizaj-scanner'
+      fullPath: '/mizaj-scanner/'
+      preLoaderRoute: typeof dashboardLayoutmizajScannerMizajScannerIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/(mizaj-scanner)/history/': {
+      id: '/(dashboard)/_layout/(mizaj-scanner)/history/'
+      path: '/history'
+      fullPath: '/history/'
+      preLoaderRoute: typeof dashboardLayoutmizajScannerHistoryIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/(mizaj-scanner)/access-code/': {
+      id: '/(dashboard)/_layout/(mizaj-scanner)/access-code/'
+      path: '/access-code'
+      fullPath: '/access-code/'
+      preLoaderRoute: typeof dashboardLayoutmizajScannerAccessCodeIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
     }
   }
 }
 
+interface authLayoutRouteChildren {
+  authLayoutLoginIndexRoute: typeof authLayoutLoginIndexRoute
+  authLayoutRegisterIndexRoute: typeof authLayoutRegisterIndexRoute
+}
+
+const authLayoutRouteChildren: authLayoutRouteChildren = {
+  authLayoutLoginIndexRoute: authLayoutLoginIndexRoute,
+  authLayoutRegisterIndexRoute: authLayoutRegisterIndexRoute,
+}
+
+const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
+  authLayoutRouteChildren,
+)
+
+interface dashboardLayoutRouteChildren {
+  dashboardLayoutIndexRoute: typeof dashboardLayoutIndexRoute
+  dashboardLayoutAdditionalClassIndexRoute: typeof dashboardLayoutAdditionalClassIndexRoute
+  dashboardLayoutEbookIndexRoute: typeof dashboardLayoutEbookIndexRoute
+  dashboardLayoutHerbalStoreIndexRoute: typeof dashboardLayoutHerbalStoreIndexRoute
+  dashboardLayoutMainClassIndexRoute: typeof dashboardLayoutMainClassIndexRoute
+  dashboardLayoutPracticumClassIndexRoute: typeof dashboardLayoutPracticumClassIndexRoute
+  dashboardLayoutmizajScannerAccessCodeIndexRoute: typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
+  dashboardLayoutmizajScannerHistoryIndexRoute: typeof dashboardLayoutmizajScannerHistoryIndexRoute
+  dashboardLayoutmizajScannerMizajScannerIndexRoute: typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
+  dashboardLayoutsettingsAffiliateIndexRoute: typeof dashboardLayoutsettingsAffiliateIndexRoute
+  dashboardLayoutsettingsHelpIndexRoute: typeof dashboardLayoutsettingsHelpIndexRoute
+  dashboardLayoutsettingsProfileIndexRoute: typeof dashboardLayoutsettingsProfileIndexRoute
+}
+
+const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
+  dashboardLayoutIndexRoute: dashboardLayoutIndexRoute,
+  dashboardLayoutAdditionalClassIndexRoute:
+    dashboardLayoutAdditionalClassIndexRoute,
+  dashboardLayoutEbookIndexRoute: dashboardLayoutEbookIndexRoute,
+  dashboardLayoutHerbalStoreIndexRoute: dashboardLayoutHerbalStoreIndexRoute,
+  dashboardLayoutMainClassIndexRoute: dashboardLayoutMainClassIndexRoute,
+  dashboardLayoutPracticumClassIndexRoute:
+    dashboardLayoutPracticumClassIndexRoute,
+  dashboardLayoutmizajScannerAccessCodeIndexRoute:
+    dashboardLayoutmizajScannerAccessCodeIndexRoute,
+  dashboardLayoutmizajScannerHistoryIndexRoute:
+    dashboardLayoutmizajScannerHistoryIndexRoute,
+  dashboardLayoutmizajScannerMizajScannerIndexRoute:
+    dashboardLayoutmizajScannerMizajScannerIndexRoute,
+  dashboardLayoutsettingsAffiliateIndexRoute:
+    dashboardLayoutsettingsAffiliateIndexRoute,
+  dashboardLayoutsettingsHelpIndexRoute: dashboardLayoutsettingsHelpIndexRoute,
+  dashboardLayoutsettingsProfileIndexRoute:
+    dashboardLayoutsettingsProfileIndexRoute,
+}
+
+const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
+  dashboardLayoutRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  authLayoutRoute: authLayoutRouteWithChildren,
+  dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
