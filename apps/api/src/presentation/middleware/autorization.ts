@@ -4,8 +4,10 @@ import { AutorizationError } from "../../infrastructure/entity/errors.js";
 
 export const authMiddleware = new Elysia().derive(
 	{ as: "global" },
-	async ({ headers }) => {
-		const token = headers.authorization?.split(" ")[1];
+	async ({ headers, cookie }) => {
+		const cookieToken = (cookie?.token?.value ?? "") as string;
+		const authHeader = (headers.authorization ?? "") as string;
+		const token = cookieToken || authHeader.replace(/^Bearer\s+/i, "");
 
 		if (!token) {
 			throw new AutorizationError("Token not provided");

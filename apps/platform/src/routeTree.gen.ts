@@ -19,12 +19,23 @@ import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboa
 import { Route as dashboardLayoutAdditionalClassIndexRouteImport } from './routes/(dashboard)/_layout/additional-class/index'
 import { Route as authLayoutRegisterIndexRouteImport } from './routes/(auth)/_layout/register/index'
 import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
+import { Route as dashboardLayoutPracticumClassSlugIndexRouteImport } from './routes/(dashboard)/_layout/practicum-class/$slug/index'
+import { Route as dashboardLayoutMainClassSlugIndexRouteImport } from './routes/(dashboard)/_layout/main-class/$slug/index'
+import { Route as dashboardLayoutEbookSlugIndexRouteImport } from './routes/(dashboard)/_layout/ebook/$slug/index'
+import { Route as dashboardLayoutAdditionalClassSlugIndexRouteImport } from './routes/(dashboard)/_layout/additional-class/$slug/index'
 import { Route as dashboardLayoutsettingsProfileIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/profile/index'
 import { Route as dashboardLayoutsettingsHelpIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/help/index'
 import { Route as dashboardLayoutsettingsAffiliateIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/affiliate/index'
 import { Route as dashboardLayoutmizajScannerMizajScannerIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/index'
 import { Route as dashboardLayoutmizajScannerHistoryIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/history/index'
 import { Route as dashboardLayoutmizajScannerAccessCodeIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/access-code/index'
+import { Route as dashboardLayoutEbookSlugReadRouteImport } from './routes/(dashboard)/_layout/ebook/$slug/read'
+import { Route as dashboardLayoutPracticumClassSlugChapterSlugIndexRouteImport } from './routes/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/index'
+import { Route as dashboardLayoutMainClassSlugChapterSlugIndexRouteImport } from './routes/(dashboard)/_layout/main-class/$slug/$chapterSlug/index'
+import { Route as dashboardLayoutAdditionalClassSlugChapterSlugIndexRouteImport } from './routes/(dashboard)/_layout/additional-class/$slug/$chapterSlug/index'
+import { Route as dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRouteImport } from './routes/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/$lessonSlug'
+import { Route as dashboardLayoutMainClassSlugChapterSlugLessonSlugRouteImport } from './routes/(dashboard)/_layout/main-class/$slug/$chapterSlug/$lessonSlug'
+import { Route as dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRouteImport } from './routes/(dashboard)/_layout/additional-class/$slug/$chapterSlug/$lessonSlug'
 
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
   id: '/(dashboard)/_layout',
@@ -79,6 +90,30 @@ const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
   path: '/login/',
   getParentRoute: () => authLayoutRoute,
 } as any)
+const dashboardLayoutPracticumClassSlugIndexRoute =
+  dashboardLayoutPracticumClassSlugIndexRouteImport.update({
+    id: '/practicum-class/$slug/',
+    path: '/practicum-class/$slug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutMainClassSlugIndexRoute =
+  dashboardLayoutMainClassSlugIndexRouteImport.update({
+    id: '/main-class/$slug/',
+    path: '/main-class/$slug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutEbookSlugIndexRoute =
+  dashboardLayoutEbookSlugIndexRouteImport.update({
+    id: '/ebook/$slug/',
+    path: '/ebook/$slug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutAdditionalClassSlugIndexRoute =
+  dashboardLayoutAdditionalClassSlugIndexRouteImport.update({
+    id: '/additional-class/$slug/',
+    path: '/additional-class/$slug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
 const dashboardLayoutsettingsProfileIndexRoute =
   dashboardLayoutsettingsProfileIndexRouteImport.update({
     id: '/(settings)/profile/',
@@ -115,6 +150,48 @@ const dashboardLayoutmizajScannerAccessCodeIndexRoute =
     path: '/access-code/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
+const dashboardLayoutEbookSlugReadRoute =
+  dashboardLayoutEbookSlugReadRouteImport.update({
+    id: '/ebook/$slug/read',
+    path: '/ebook/$slug/read',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutPracticumClassSlugChapterSlugIndexRoute =
+  dashboardLayoutPracticumClassSlugChapterSlugIndexRouteImport.update({
+    id: '/practicum-class/$slug/$chapterSlug/',
+    path: '/practicum-class/$slug/$chapterSlug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutMainClassSlugChapterSlugIndexRoute =
+  dashboardLayoutMainClassSlugChapterSlugIndexRouteImport.update({
+    id: '/main-class/$slug/$chapterSlug/',
+    path: '/main-class/$slug/$chapterSlug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute =
+  dashboardLayoutAdditionalClassSlugChapterSlugIndexRouteImport.update({
+    id: '/additional-class/$slug/$chapterSlug/',
+    path: '/additional-class/$slug/$chapterSlug/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute =
+  dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRouteImport.update({
+    id: '/practicum-class/$slug/$chapterSlug/$lessonSlug',
+    path: '/practicum-class/$slug/$chapterSlug/$lessonSlug',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute =
+  dashboardLayoutMainClassSlugChapterSlugLessonSlugRouteImport.update({
+    id: '/main-class/$slug/$chapterSlug/$lessonSlug',
+    path: '/main-class/$slug/$chapterSlug/$lessonSlug',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute =
+  dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRouteImport.update({
+    id: '/additional-class/$slug/$chapterSlug/$lessonSlug',
+    path: '/additional-class/$slug/$chapterSlug/$lessonSlug',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof dashboardLayoutIndexRoute
@@ -125,12 +202,23 @@ export interface FileRoutesByFullPath {
   '/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
   '/main-class/': typeof dashboardLayoutMainClassIndexRoute
   '/practicum-class/': typeof dashboardLayoutPracticumClassIndexRoute
+  '/ebook/$slug/read': typeof dashboardLayoutEbookSlugReadRoute
   '/access-code/': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   '/history/': typeof dashboardLayoutmizajScannerHistoryIndexRoute
   '/mizaj-scanner/': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   '/affiliate/': typeof dashboardLayoutsettingsAffiliateIndexRoute
   '/help/': typeof dashboardLayoutsettingsHelpIndexRoute
   '/profile/': typeof dashboardLayoutsettingsProfileIndexRoute
+  '/additional-class/$slug/': typeof dashboardLayoutAdditionalClassSlugIndexRoute
+  '/ebook/$slug/': typeof dashboardLayoutEbookSlugIndexRoute
+  '/main-class/$slug/': typeof dashboardLayoutMainClassSlugIndexRoute
+  '/practicum-class/$slug/': typeof dashboardLayoutPracticumClassSlugIndexRoute
+  '/additional-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute
+  '/main-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute
+  '/practicum-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute
+  '/additional-class/$slug/$chapterSlug/': typeof dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute
+  '/main-class/$slug/$chapterSlug/': typeof dashboardLayoutMainClassSlugChapterSlugIndexRoute
+  '/practicum-class/$slug/$chapterSlug/': typeof dashboardLayoutPracticumClassSlugChapterSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof dashboardLayoutIndexRoute
@@ -141,12 +229,23 @@ export interface FileRoutesByTo {
   '/herbal-store': typeof dashboardLayoutHerbalStoreIndexRoute
   '/main-class': typeof dashboardLayoutMainClassIndexRoute
   '/practicum-class': typeof dashboardLayoutPracticumClassIndexRoute
+  '/ebook/$slug/read': typeof dashboardLayoutEbookSlugReadRoute
   '/access-code': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   '/history': typeof dashboardLayoutmizajScannerHistoryIndexRoute
   '/mizaj-scanner': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   '/affiliate': typeof dashboardLayoutsettingsAffiliateIndexRoute
   '/help': typeof dashboardLayoutsettingsHelpIndexRoute
   '/profile': typeof dashboardLayoutsettingsProfileIndexRoute
+  '/additional-class/$slug': typeof dashboardLayoutAdditionalClassSlugIndexRoute
+  '/ebook/$slug': typeof dashboardLayoutEbookSlugIndexRoute
+  '/main-class/$slug': typeof dashboardLayoutMainClassSlugIndexRoute
+  '/practicum-class/$slug': typeof dashboardLayoutPracticumClassSlugIndexRoute
+  '/additional-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute
+  '/main-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute
+  '/practicum-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute
+  '/additional-class/$slug/$chapterSlug': typeof dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute
+  '/main-class/$slug/$chapterSlug': typeof dashboardLayoutMainClassSlugChapterSlugIndexRoute
+  '/practicum-class/$slug/$chapterSlug': typeof dashboardLayoutPracticumClassSlugChapterSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,12 +259,23 @@ export interface FileRoutesById {
   '/(dashboard)/_layout/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
   '/(dashboard)/_layout/main-class/': typeof dashboardLayoutMainClassIndexRoute
   '/(dashboard)/_layout/practicum-class/': typeof dashboardLayoutPracticumClassIndexRoute
+  '/(dashboard)/_layout/ebook/$slug/read': typeof dashboardLayoutEbookSlugReadRoute
   '/(dashboard)/_layout/(mizaj-scanner)/access-code/': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/history/': typeof dashboardLayoutmizajScannerHistoryIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   '/(dashboard)/_layout/(settings)/affiliate/': typeof dashboardLayoutsettingsAffiliateIndexRoute
   '/(dashboard)/_layout/(settings)/help/': typeof dashboardLayoutsettingsHelpIndexRoute
   '/(dashboard)/_layout/(settings)/profile/': typeof dashboardLayoutsettingsProfileIndexRoute
+  '/(dashboard)/_layout/additional-class/$slug/': typeof dashboardLayoutAdditionalClassSlugIndexRoute
+  '/(dashboard)/_layout/ebook/$slug/': typeof dashboardLayoutEbookSlugIndexRoute
+  '/(dashboard)/_layout/main-class/$slug/': typeof dashboardLayoutMainClassSlugIndexRoute
+  '/(dashboard)/_layout/practicum-class/$slug/': typeof dashboardLayoutPracticumClassSlugIndexRoute
+  '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute
+  '/(dashboard)/_layout/main-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute
+  '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/$lessonSlug': typeof dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute
+  '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/': typeof dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute
+  '/(dashboard)/_layout/main-class/$slug/$chapterSlug/': typeof dashboardLayoutMainClassSlugChapterSlugIndexRoute
+  '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/': typeof dashboardLayoutPracticumClassSlugChapterSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -178,12 +288,23 @@ export interface FileRouteTypes {
     | '/herbal-store/'
     | '/main-class/'
     | '/practicum-class/'
+    | '/ebook/$slug/read'
     | '/access-code/'
     | '/history/'
     | '/mizaj-scanner/'
     | '/affiliate/'
     | '/help/'
     | '/profile/'
+    | '/additional-class/$slug/'
+    | '/ebook/$slug/'
+    | '/main-class/$slug/'
+    | '/practicum-class/$slug/'
+    | '/additional-class/$slug/$chapterSlug/$lessonSlug'
+    | '/main-class/$slug/$chapterSlug/$lessonSlug'
+    | '/practicum-class/$slug/$chapterSlug/$lessonSlug'
+    | '/additional-class/$slug/$chapterSlug/'
+    | '/main-class/$slug/$chapterSlug/'
+    | '/practicum-class/$slug/$chapterSlug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -194,12 +315,23 @@ export interface FileRouteTypes {
     | '/herbal-store'
     | '/main-class'
     | '/practicum-class'
+    | '/ebook/$slug/read'
     | '/access-code'
     | '/history'
     | '/mizaj-scanner'
     | '/affiliate'
     | '/help'
     | '/profile'
+    | '/additional-class/$slug'
+    | '/ebook/$slug'
+    | '/main-class/$slug'
+    | '/practicum-class/$slug'
+    | '/additional-class/$slug/$chapterSlug/$lessonSlug'
+    | '/main-class/$slug/$chapterSlug/$lessonSlug'
+    | '/practicum-class/$slug/$chapterSlug/$lessonSlug'
+    | '/additional-class/$slug/$chapterSlug'
+    | '/main-class/$slug/$chapterSlug'
+    | '/practicum-class/$slug/$chapterSlug'
   id:
     | '__root__'
     | '/(auth)/_layout'
@@ -212,12 +344,23 @@ export interface FileRouteTypes {
     | '/(dashboard)/_layout/herbal-store/'
     | '/(dashboard)/_layout/main-class/'
     | '/(dashboard)/_layout/practicum-class/'
+    | '/(dashboard)/_layout/ebook/$slug/read'
     | '/(dashboard)/_layout/(mizaj-scanner)/access-code/'
     | '/(dashboard)/_layout/(mizaj-scanner)/history/'
     | '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/'
     | '/(dashboard)/_layout/(settings)/affiliate/'
     | '/(dashboard)/_layout/(settings)/help/'
     | '/(dashboard)/_layout/(settings)/profile/'
+    | '/(dashboard)/_layout/additional-class/$slug/'
+    | '/(dashboard)/_layout/ebook/$slug/'
+    | '/(dashboard)/_layout/main-class/$slug/'
+    | '/(dashboard)/_layout/practicum-class/$slug/'
+    | '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/$lessonSlug'
+    | '/(dashboard)/_layout/main-class/$slug/$chapterSlug/$lessonSlug'
+    | '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/$lessonSlug'
+    | '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/'
+    | '/(dashboard)/_layout/main-class/$slug/$chapterSlug/'
+    | '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -297,6 +440,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLayoutLoginIndexRouteImport
       parentRoute: typeof authLayoutRoute
     }
+    '/(dashboard)/_layout/practicum-class/$slug/': {
+      id: '/(dashboard)/_layout/practicum-class/$slug/'
+      path: '/practicum-class/$slug'
+      fullPath: '/practicum-class/$slug/'
+      preLoaderRoute: typeof dashboardLayoutPracticumClassSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/main-class/$slug/': {
+      id: '/(dashboard)/_layout/main-class/$slug/'
+      path: '/main-class/$slug'
+      fullPath: '/main-class/$slug/'
+      preLoaderRoute: typeof dashboardLayoutMainClassSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/ebook/$slug/': {
+      id: '/(dashboard)/_layout/ebook/$slug/'
+      path: '/ebook/$slug'
+      fullPath: '/ebook/$slug/'
+      preLoaderRoute: typeof dashboardLayoutEbookSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/additional-class/$slug/': {
+      id: '/(dashboard)/_layout/additional-class/$slug/'
+      path: '/additional-class/$slug'
+      fullPath: '/additional-class/$slug/'
+      preLoaderRoute: typeof dashboardLayoutAdditionalClassSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
     '/(dashboard)/_layout/(settings)/profile/': {
       id: '/(dashboard)/_layout/(settings)/profile/'
       path: '/profile'
@@ -339,6 +510,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardLayoutmizajScannerAccessCodeIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
+    '/(dashboard)/_layout/ebook/$slug/read': {
+      id: '/(dashboard)/_layout/ebook/$slug/read'
+      path: '/ebook/$slug/read'
+      fullPath: '/ebook/$slug/read'
+      preLoaderRoute: typeof dashboardLayoutEbookSlugReadRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/': {
+      id: '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/'
+      path: '/practicum-class/$slug/$chapterSlug'
+      fullPath: '/practicum-class/$slug/$chapterSlug/'
+      preLoaderRoute: typeof dashboardLayoutPracticumClassSlugChapterSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/main-class/$slug/$chapterSlug/': {
+      id: '/(dashboard)/_layout/main-class/$slug/$chapterSlug/'
+      path: '/main-class/$slug/$chapterSlug'
+      fullPath: '/main-class/$slug/$chapterSlug/'
+      preLoaderRoute: typeof dashboardLayoutMainClassSlugChapterSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/': {
+      id: '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/'
+      path: '/additional-class/$slug/$chapterSlug'
+      fullPath: '/additional-class/$slug/$chapterSlug/'
+      preLoaderRoute: typeof dashboardLayoutAdditionalClassSlugChapterSlugIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/$lessonSlug': {
+      id: '/(dashboard)/_layout/practicum-class/$slug/$chapterSlug/$lessonSlug'
+      path: '/practicum-class/$slug/$chapterSlug/$lessonSlug'
+      fullPath: '/practicum-class/$slug/$chapterSlug/$lessonSlug'
+      preLoaderRoute: typeof dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/main-class/$slug/$chapterSlug/$lessonSlug': {
+      id: '/(dashboard)/_layout/main-class/$slug/$chapterSlug/$lessonSlug'
+      path: '/main-class/$slug/$chapterSlug/$lessonSlug'
+      fullPath: '/main-class/$slug/$chapterSlug/$lessonSlug'
+      preLoaderRoute: typeof dashboardLayoutMainClassSlugChapterSlugLessonSlugRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/$lessonSlug': {
+      id: '/(dashboard)/_layout/additional-class/$slug/$chapterSlug/$lessonSlug'
+      path: '/additional-class/$slug/$chapterSlug/$lessonSlug'
+      fullPath: '/additional-class/$slug/$chapterSlug/$lessonSlug'
+      preLoaderRoute: typeof dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
   }
 }
 
@@ -363,12 +583,23 @@ interface dashboardLayoutRouteChildren {
   dashboardLayoutHerbalStoreIndexRoute: typeof dashboardLayoutHerbalStoreIndexRoute
   dashboardLayoutMainClassIndexRoute: typeof dashboardLayoutMainClassIndexRoute
   dashboardLayoutPracticumClassIndexRoute: typeof dashboardLayoutPracticumClassIndexRoute
+  dashboardLayoutEbookSlugReadRoute: typeof dashboardLayoutEbookSlugReadRoute
   dashboardLayoutmizajScannerAccessCodeIndexRoute: typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   dashboardLayoutmizajScannerHistoryIndexRoute: typeof dashboardLayoutmizajScannerHistoryIndexRoute
   dashboardLayoutmizajScannerMizajScannerIndexRoute: typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   dashboardLayoutsettingsAffiliateIndexRoute: typeof dashboardLayoutsettingsAffiliateIndexRoute
   dashboardLayoutsettingsHelpIndexRoute: typeof dashboardLayoutsettingsHelpIndexRoute
   dashboardLayoutsettingsProfileIndexRoute: typeof dashboardLayoutsettingsProfileIndexRoute
+  dashboardLayoutAdditionalClassSlugIndexRoute: typeof dashboardLayoutAdditionalClassSlugIndexRoute
+  dashboardLayoutEbookSlugIndexRoute: typeof dashboardLayoutEbookSlugIndexRoute
+  dashboardLayoutMainClassSlugIndexRoute: typeof dashboardLayoutMainClassSlugIndexRoute
+  dashboardLayoutPracticumClassSlugIndexRoute: typeof dashboardLayoutPracticumClassSlugIndexRoute
+  dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute: typeof dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute
+  dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute: typeof dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute
+  dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute: typeof dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute
+  dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute: typeof dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute
+  dashboardLayoutMainClassSlugChapterSlugIndexRoute: typeof dashboardLayoutMainClassSlugChapterSlugIndexRoute
+  dashboardLayoutPracticumClassSlugChapterSlugIndexRoute: typeof dashboardLayoutPracticumClassSlugChapterSlugIndexRoute
 }
 
 const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
@@ -380,6 +611,7 @@ const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
   dashboardLayoutMainClassIndexRoute: dashboardLayoutMainClassIndexRoute,
   dashboardLayoutPracticumClassIndexRoute:
     dashboardLayoutPracticumClassIndexRoute,
+  dashboardLayoutEbookSlugReadRoute: dashboardLayoutEbookSlugReadRoute,
   dashboardLayoutmizajScannerAccessCodeIndexRoute:
     dashboardLayoutmizajScannerAccessCodeIndexRoute,
   dashboardLayoutmizajScannerHistoryIndexRoute:
@@ -391,6 +623,25 @@ const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
   dashboardLayoutsettingsHelpIndexRoute: dashboardLayoutsettingsHelpIndexRoute,
   dashboardLayoutsettingsProfileIndexRoute:
     dashboardLayoutsettingsProfileIndexRoute,
+  dashboardLayoutAdditionalClassSlugIndexRoute:
+    dashboardLayoutAdditionalClassSlugIndexRoute,
+  dashboardLayoutEbookSlugIndexRoute: dashboardLayoutEbookSlugIndexRoute,
+  dashboardLayoutMainClassSlugIndexRoute:
+    dashboardLayoutMainClassSlugIndexRoute,
+  dashboardLayoutPracticumClassSlugIndexRoute:
+    dashboardLayoutPracticumClassSlugIndexRoute,
+  dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute:
+    dashboardLayoutAdditionalClassSlugChapterSlugLessonSlugRoute,
+  dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute:
+    dashboardLayoutMainClassSlugChapterSlugLessonSlugRoute,
+  dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute:
+    dashboardLayoutPracticumClassSlugChapterSlugLessonSlugRoute,
+  dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute:
+    dashboardLayoutAdditionalClassSlugChapterSlugIndexRoute,
+  dashboardLayoutMainClassSlugChapterSlugIndexRoute:
+    dashboardLayoutMainClassSlugChapterSlugIndexRoute,
+  dashboardLayoutPracticumClassSlugChapterSlugIndexRoute:
+    dashboardLayoutPracticumClassSlugChapterSlugIndexRoute,
 }
 
 const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(

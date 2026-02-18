@@ -3,7 +3,7 @@ import { CircleX, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useLogin } from "@/features/auth/api/useLogin";
+import { useLogin } from "@/features/auth/api/mutations";
 
 export const Route = createFileRoute("/(auth)/_layout/login/")({
 	component: RouteComponent,

@@ -66,10 +66,10 @@ export const ebookPurchaseRouter = new Elysia({
 	)
 
 	.post(
-		"/:slugOrId",
+		"/:id",
 		async ({ params, body, set, userId }) => {
 			await ebookPurchaseServices.createPurchase({
-				slugOrId: params.slugOrId,
+				slugOrId: params.id,
 				userId,
 				paymentProof: body.paymentProof,
 			});
@@ -81,7 +81,7 @@ export const ebookPurchaseRouter = new Elysia({
 			};
 		},
 		{
-			params: t.Object({ slugOrId: t.String({ minLength: 1 }) }),
+			params: t.Object({ id: t.String({ minLength: 1 }) }),
 			body: t.Object({
 				paymentProof: t.File({
 					format: "image/*",

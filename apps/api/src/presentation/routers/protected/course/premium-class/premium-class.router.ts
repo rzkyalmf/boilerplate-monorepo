@@ -87,7 +87,7 @@ export const premiumClassRouter = new Elysia({
 
 	// Routes update class (/api/v1/premium-class/:id)
 	.patch(
-		"/:id",
+		"/:idOrSlug",
 		async ({ params, body, set }) => {
 			const {
 				title,
@@ -98,7 +98,7 @@ export const premiumClassRouter = new Elysia({
 				installmentPerMonth,
 				installmentMonths,
 			} = body;
-			await premiumClassServices.update(params.id, {
+			await premiumClassServices.update(params.idOrSlug, {
 				title,
 				level: (level as Level) ?? null,
 				price,
@@ -128,8 +128,8 @@ export const premiumClassRouter = new Elysia({
 	)
 
 	// Routes delete class (/api/v1/premium-class/:id)
-	.delete("/:id", async ({ params, set }) => {
-		await premiumClassServices.delete(params.id);
+	.delete("/:idOrSlug", async ({ params, set }) => {
+		await premiumClassServices.delete(params.idOrSlug);
 		set.status = 200;
 
 		return {

@@ -6,7 +6,7 @@ import {
 	Sparkles,
 	TrendingUp,
 } from "lucide-react";
-import { useMe } from "@/features/auth/api/useMe";
+import { useMe } from "@/features/auth/api/queries";
 
 type TopUser = {
 	name: string;

@@ -34,10 +34,10 @@ export const ebookRouter = new Elysia({
 	})
 
 	.get(
-		"/signed-url/:slugOrId",
+		"/signed-url/:id",
 		async ({ params, set, Role, userId }) => {
 			const { url } = await ebookServices.getPrivateFileSignedUrl(
-				params.slugOrId,
+				params.id,
 				Role,
 				userId,
 			);
@@ -50,12 +50,12 @@ export const ebookRouter = new Elysia({
 			};
 		},
 		{
-			params: t.Object({ slugOrId: t.String({ minLength: 1 }) }),
+			params: t.Object({ id: t.String({ minLength: 1 }) }),
 		},
 	)
 
-	.get("/:slugOrId", async ({ params, set, userId }) => {
-		const ebook = await ebookServices.getOne(params.slugOrId, userId);
+	.get("/:id", async ({ params, set, userId }) => {
+		const ebook = await ebookServices.getOne(params.id, userId);
 
 		set.status = 200;
 		return {

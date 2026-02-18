@@ -3,7 +3,7 @@ import { Home, Menu, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useMe } from "@/features/auth/api/useMe";
+import { useMe } from "@/features/auth/api/queries";
 import { LogoutButton } from "@/features/auth/components/LogoutButton";
 import { type NavSection, navSections } from "@/types/dashboard-nav";
 
@@ -99,8 +99,11 @@ export function LayoutMobile({ children }: LayoutMobileProps) {
 				<div className="dashboard-mobile-drawer-list">
 					{activeList.map((item) => {
 						const isActive =
+							location.pathname === item.to ||
 							location.pathname === `/dashboard${item.to}` ||
-							location.pathname === item.to;
+							(item.to !== "/" &&
+								(location.pathname.startsWith(`${item.to}/`) ||
+									location.pathname.startsWith(`/dashboard${item.to}/`)));
 						const Icon = item.icon;
 
 						return (

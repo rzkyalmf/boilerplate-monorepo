@@ -8,7 +8,7 @@
 	}
 
 	.dashboard-sidebar {
-		@apply flex h-screen w-64 flex-col gap-6 border-r border-gray-100 bg-white px-4 py-6;
+		@apply sticky top-0 flex h-screen w-64 flex-col gap-6 border-r border-gray-100 bg-white px-4 py-6 overflow-y-auto;
 	}
 
 	.dashboard-sidebar-logo {

@@ -145,6 +145,9 @@ export const qnaRouter = new Elysia({ prefix: "/qna" })
 
 			const attachments = body.attachments;
 
+			console.log("attachments:", attachments);
+			console.log("content:", content);
+
 			const thread = await qnaServices.createThread({
 				askerId: userId,
 				premiumClassId,

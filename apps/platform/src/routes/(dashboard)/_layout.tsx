@@ -5,7 +5,7 @@ import {
 	useRouterState,
 } from "@tanstack/react-router";
 import { protectPath } from "@/features/auth/api/protectPath";
-import { useMe } from "@/features/auth/api/useMe";
+import { useMe } from "@/features/auth/api/queries";
 import { LogoutButton } from "@/features/auth/components/LogoutButton";
 import { navSections } from "@/types/dashboard-nav";
 import { LayoutMobile } from "./-components/layoutMobile";
@@ -44,8 +44,13 @@ function RouteComponent() {
 									<div className="space-y-1 pt-1">
 										{section.items.map((item) => {
 											const isActive =
+												location.pathname === item.to ||
 												location.pathname === `/dashboard${item.to}` ||
-												location.pathname === item.to;
+												(item.to !== "/" &&
+													(location.pathname.startsWith(`${item.to}/`) ||
+														location.pathname.startsWith(
+															`/dashboard${item.to}/`,
+														)));
 
 											const Icon = item.icon;
 
@@ -54,7 +59,7 @@ function RouteComponent() {
 													key={`${section.title}-${item.to}`}
 													to={item.to as never}
 													className={[
-														"flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors",
+														"flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors focus:outline-none",
 														isActive
 															? "bg-emerald-50 text-emerald-700"
 															: "text-gray-600 hover:bg-gray-50 hover:text-emerald-700",

@@ -1,3 +1,9 @@
+import {
+	type ClassAccessData,
+	useClassAccess,
+} from "@/features/course/api/queries";
+import { PremiumClassCard } from "@/features/course/components/PremiumClassCard";
+import "@/styles/course-layout.css";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/(dashboard)/_layout/main-class/")({
@@ -5,12 +11,51 @@ export const Route = createFileRoute("/(dashboard)/_layout/main-class/")({
 });
 
 function RouteComponent() {
+	const { data, isLoading } = useClassAccess();
+	const classes: ClassAccessData = (data || []).filter(
+		(item: ClassAccessData[number]) => item.typeClass === "Intensif",
+	);
+
+	if (isLoading) {
+		return (
+			<div className="course-loading">
+				<div className="course-spinner" />
+			</div>
+		);
+	}
+
 	return (
-		<>
-			<h1 className="text-lg font-semibold tracking-tight">Kelas Utama</h1>
-			<p className="mt-1 text-sm text-gray-500">
-				Daftar kelas utama yang sedang Anda ikuti.
-			</p>
-		</>
+		<main className="course-container">
+			<section className="course-header">
+				<h2 className="course-title">Kelas Utama</h2>
+				<p className="course-subtitle">
+					Daftar kelas utama yang sedang Anda ikuti untuk mendalami materi.
+				</p>
+			</section>
+
+			<section>
+				{classes.length === 0 ? (
+					<div className="course-empty-state">
+						<div className="course-empty-icon">
+							<span className="text-2xl">📚</span>
+						</div>
+						<h3 className="course-empty-title">Belum ada kelas</h3>
+						<p className="course-empty-desc">
+							Anda belum memiliki akses ke kelas intensif manapun saat ini.
+						</p>
+					</div>
+				) : (
+					<div className="course-grid">
+						{classes.map((item: ClassAccessData[number]) => (
+							<PremiumClassCard
+								key={item.id}
+								data={item}
+								href={`/main-class/${item.slug}`}
+							/>
+						))}
+					</div>
+				)}
+			</section>
+		</main>
 	);
 }

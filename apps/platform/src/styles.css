@@ -3,6 +3,7 @@
 @import "./styles/dashboard.css";
 @import "./styles/dashboard-mobile.css";
 @import "./styles/dashboard-home.css";
+@import "./styles/profile.css";
 
 @custom-variant dark (&:is(.dark *));
 
