@@ -254,7 +254,7 @@ export function PdfCanvasViewer({ src }: PdfCanvasViewerProps) {
 				>
 					<ChevronLeft className="h-4 w-4" />
 				</Button>
-				<span className="min-w-[4rem] text-center text-sm font-medium tabular-nums">
+				<span className="min-w-16 text-center text-sm font-medium tabular-nums">
 					{pdf ? `${page} / ${pdf.numPages}` : "-- / --"}
 				</span>
 				<Button
@@ -276,7 +276,7 @@ export function PdfCanvasViewer({ src }: PdfCanvasViewerProps) {
 				>
 					<ZoomOut className="h-4 w-4" />
 				</Button>
-				<span className="min-w-[3rem] text-center text-sm font-medium tabular-nums">
+				<span className="min-w-12 text-center text-sm font-medium tabular-nums">
 					{Math.round(scale * 100)}%
 				</span>
 				<Button
@@ -291,7 +291,7 @@ export function PdfCanvasViewer({ src }: PdfCanvasViewerProps) {
 			</div>
 
 			{/* Canvas Area */}
-			<div className="relative min-h-[500px] w-full max-w-4xl overflow-auto rounded-xl border bg-gray-100 shadow-sm">
+			<div className="relative min-h-125 w-full max-w-4xl overflow-auto rounded-xl border bg-gray-100 shadow-sm">
 				{status.type === "loading" && (
 					<div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/50 backdrop-blur-sm z-10">
 						<Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
