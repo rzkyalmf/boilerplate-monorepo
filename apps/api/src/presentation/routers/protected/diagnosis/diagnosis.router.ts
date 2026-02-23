@@ -82,10 +82,14 @@ export const diagnosisRouter = new Elysia({
 				limit: rawLimit,
 				page: rawPage,
 				offset: rawOffset,
+				method,
+				search,
 			} = query as {
 				limit?: string;
 				page?: string;
 				offset?: string;
+				method?: string;
+				search?: string;
 			};
 
 			const limit = rawLimit
@@ -104,6 +108,8 @@ export const diagnosisRouter = new Elysia({
 					userId,
 					page,
 					limit,
+					method,
+					search,
 				);
 
 			set.status = 200;
@@ -118,6 +124,8 @@ export const diagnosisRouter = new Elysia({
 				limit: t.Optional(t.String()),
 				page: t.Optional(t.String()),
 				offset: t.Optional(t.String()),
+				method: t.Optional(t.String()),
+				search: t.Optional(t.String()),
 			}),
 		},
 	)

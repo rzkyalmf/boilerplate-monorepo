@@ -191,14 +191,40 @@ export class MizajDiagnosisResultRepository {
 		}
 	}
 
-	async getAllByUserIdPaginated(userId: string, skip: number, take: number) {
+	async getAllByUserIdPaginated(
+		userId: string,
+		skip: number,
+		take: number,
+		_method?: string,
+		search?: string,
+	) {
 		try {
-			const results = await this.prisma.mizajDiagnosisResult.findMany({
-				where: {
-					form: {
-						userId,
-					},
+			const where: Prisma.MizajDiagnosisResultWhereInput = {
+				form: {
+					userId,
 				},
+			};
+
+			if (search) {
+				// We need to use AND/OR structure carefully because `form` is a relation filter
+				// Since we want to search by name inside `form` OR by slug on the result itself
+				// This structure is complex in Prisma.
+				// Let's simplify: if search is present, we filter by slug (ID) OR patient name.
+				// However, patient name is inside `form`.
+				// So: (slug contains search) OR (form.name contains search)
+
+				where.OR = [
+					{ slug: { contains: search, mode: "insensitive" } },
+					{
+						form: {
+							name: { contains: search, mode: "insensitive" },
+						},
+					},
+				];
+			}
+
+			const results = await this.prisma.mizajDiagnosisResult.findMany({
+				where,
 				include: {
 					mentorNotes: {
 						select: {

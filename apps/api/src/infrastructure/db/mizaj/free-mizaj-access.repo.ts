@@ -28,12 +28,27 @@ export class FreeMizajAccessRepository implements IFreeMizajAccess {
 		}
 	}
 
-	async getAllByUserId(userId: string): Promise<freeMizajAccess[]> {
+	async getAllByUserId(
+		userId: string,
+		page = 1,
+		limit = 10,
+	): Promise<{ data: freeMizajAccess[]; total: number }> {
 		try {
-			return await this.prisma.freeMizajAccess.findMany({
-				where: { userId },
-				orderBy: { createdAt: "desc" },
-			});
+			const skip = (page - 1) * limit;
+
+			const [data, total] = await this.prisma.$transaction([
+				this.prisma.freeMizajAccess.findMany({
+					where: { userId },
+					orderBy: { createdAt: "desc" },
+					take: limit,
+					skip: skip,
+				}),
+				this.prisma.freeMizajAccess.count({
+					where: { userId },
+				}),
+			]);
+
+			return { data, total };
 		} catch (error) {
 			console.error(`${this.constructor.name}.getAllByUserId failed:`, error);
 			if (error instanceof Prisma.PrismaClientKnownRequestError) {

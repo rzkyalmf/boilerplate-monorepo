@@ -2,7 +2,11 @@ import type { freeMizajAccess } from "../../../../../generated/prisma/client.js"
 
 export interface IFreeMizajAccess {
 	getByCode: (code: string) => Promise<freeMizajAccess | null>;
-	getAllByUserId: (userId: string) => Promise<freeMizajAccess[]>;
+	getAllByUserId: (
+		userId: string,
+		page?: number,
+		limit?: number,
+	) => Promise<{ data: freeMizajAccess[]; total: number }>;
 	updateActiveByCode: (
 		code: string,
 		isActive: boolean,

@@ -22,5 +22,6 @@ export interface ITensiResult {
 		userId: string,
 		skip: number,
 		take: number,
+		search?: string,
 	) => Promise<TensiResultWithRelations[]>;
 }

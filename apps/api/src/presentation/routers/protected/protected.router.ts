@@ -14,6 +14,7 @@ import { qnaRouter } from "./course/qna/qna.router.js";
 import { diagnosisRouter } from "./diagnosis/diagnosis.router.js";
 import { diagnosisQuestionRouter } from "./diagnosis/diagnosis-questions.router.js";
 import { diseaseRouter } from "./diagnosis/disease.router.js";
+import { freeMizajAccessProtectedRouter } from "./diagnosis/free-mizaj-access.router.js";
 import { indicationCategoryRouter } from "./diagnosis/indication-category.router.js";
 import { mentorNoteRouter } from "./diagnosis/mentor-note.router.js";
 import { mizajCategoryRouter } from "./diagnosis/mizaj-category.router.js";
@@ -60,4 +61,5 @@ export const protectedRouter = new Elysia({ prefix: "/v1" })
 	.use(mizajCategoryRouter)
 	.use(indicationCategoryRouter)
 	.use(diseaseRouter)
+	.use(freeMizajAccessProtectedRouter)
 	.use(affiliateRouter);

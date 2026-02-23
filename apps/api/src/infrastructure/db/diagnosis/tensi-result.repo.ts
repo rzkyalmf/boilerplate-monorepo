@@ -113,14 +113,32 @@ export class TensiResultRepository implements ITensiResult {
 		}
 	}
 
-	async getAllByUserIdPaginated(userId: string, skip: number, take: number) {
+	async getAllByUserIdPaginated(
+		userId: string,
+		skip: number,
+		take: number,
+		search?: string,
+	) {
 		try {
-			const tensiResults = await this.prisma.tensiResult.findMany({
-				where: {
-					form: {
-						userId,
-					},
+			const where: Prisma.TensiResultWhereInput = {
+				form: {
+					userId,
 				},
+			};
+
+			if (search) {
+				where.OR = [
+					{ slug: { contains: search, mode: "insensitive" } },
+					{
+						form: {
+							name: { contains: search, mode: "insensitive" },
+						},
+					},
+				];
+			}
+
+			const tensiResults = await this.prisma.tensiResult.findMany({
+				where,
 				include: {
 					formula: true,
 					form: true,

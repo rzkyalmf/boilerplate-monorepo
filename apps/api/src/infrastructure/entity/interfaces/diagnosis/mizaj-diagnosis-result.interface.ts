@@ -46,5 +46,7 @@ export interface IMizajDiagnosisResult {
 		userId: string,
 		skip: number,
 		take: number,
+		method?: string,
+		search?: string,
 	) => Promise<MizajDiagnosisResultWithRelations[]>;
 }

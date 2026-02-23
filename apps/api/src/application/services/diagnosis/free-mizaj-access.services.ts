@@ -1,4 +1,3 @@
-import { generateRandomAlphaNumeric } from "../../helpers/crypto/crypto.helpers.js";
 import "reflect-metadata";
 
 import { inject, injectable } from "inversify";
@@ -12,6 +11,7 @@ import { TYPES } from "../../../infrastructure/entity/injection-tokens.js";
 import type { IFreeMizajAccess } from "../../../infrastructure/entity/interfaces/diagnosis/free-mizaj-access.interface.js";
 import type { IPointTransaction } from "../../../infrastructure/entity/interfaces/transaction/transaction.interface.js";
 import type { IUser } from "../../../infrastructure/entity/interfaces/user/user.interface.js";
+import { generateRandomAlphaNumeric } from "../../helpers/crypto/crypto.helpers.js";
 import type { IJWT } from "../../security/jwt/interfaces/jwt.interface.js";
 
 @injectable()
@@ -101,17 +101,9 @@ export class FreeMizajAccessServices {
 		return record;
 	}
 
-	async getCodesByUser(userId: string) {
+	async getCodesByUser(userId: string, page = 1, limit = 10) {
 		if (!userId) throw new ValidationError("User tidak valid");
-		try {
-			const list = await this.freeMizajAccessRepo.getAllByUserId(userId);
-			return list;
-		} catch (error) {
-			if (error instanceof DBError) {
-				throw error;
-			}
-			throw error;
-		}
+		return await this.freeMizajAccessRepo.getAllByUserId(userId, page, limit);
 	}
 
 	async toggleCodeActive(userId: string, code: string) {
