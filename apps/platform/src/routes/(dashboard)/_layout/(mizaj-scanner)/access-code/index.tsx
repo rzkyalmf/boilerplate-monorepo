@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { AccessCodeInfo } from "@/features/mizaj-scanner/components/AccessCodeInfo";
-import { CodesTable } from "@/features/mizaj-scanner/components/CodesTable";
-import { CreateCodeForm } from "@/features/mizaj-scanner/components/CreateCodeForm";
+import { AccessCodeInfo } from "@/features/mizaj-scanner/components/access-code/AccessCodeInfo";
+import { CodesTable } from "@/features/mizaj-scanner/components/access-code/CodesTable";
+import { CreateCodeForm } from "@/features/mizaj-scanner/components/access-code/CreateCodeForm";
 
 export const Route = createFileRoute(
 	"/(dashboard)/_layout/(mizaj-scanner)/access-code/",

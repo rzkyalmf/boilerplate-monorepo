@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useToggleFreeMizajCode } from "../api/mutations";
+import { useToggleFreeMizajCode } from "../../api/mutations";
 
 interface ToggleCodeButtonProps {
 	code: string;

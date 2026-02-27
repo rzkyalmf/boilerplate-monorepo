@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BackButton } from "@/components/layout/back-button";
 import { useGetCodeTransactions } from "@/features/mizaj-scanner/api/queries";
-import { CodePointTransactionTable } from "@/features/mizaj-scanner/components/CodePointTransactionTable";
+import { CodePointTransactionTable } from "@/features/mizaj-scanner/components/access-code/CodePointTransactionTable";
 
 export const Route = createFileRoute(
 	"/(dashboard)/_layout/(mizaj-scanner)/access-code/$code",

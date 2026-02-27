@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useMe } from "@/features/auth/api/queries";
-import { useCreateFreeMizajCode } from "../api/mutations";
+import { useCreateFreeMizajCode } from "../../api/mutations";
 
 export function CreateCodeForm() {
 	const { data: user } = useMe();

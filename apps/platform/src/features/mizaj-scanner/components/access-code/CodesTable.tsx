@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table/data-table";
 import { formatDate } from "@/lib/dates-format";
 
-import { type FreeMizajCodeData, useGetFreeMizajCodes } from "../api/queries";
+import {
+	type FreeMizajCodeData,
+	useGetFreeMizajCodes,
+} from "../../api/queries";
 import { CopyCodeButton } from "./CopyCodeButton";
 import { ToggleCodeButton } from "./ToggleCodeButton";
 

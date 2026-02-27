@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table/data-table";
 import { formatDate } from "@/lib/dates-format";
-import type { PointTransactionData } from "../api/queries";
+import type { PointTransactionData } from "../../api/queries";
 
 interface PointTransactionTableProps {
 	transactions: PointTransactionData[];

@@ -101,6 +101,89 @@ export const useGetDiagnosisResult = (slug: string) => {
 	});
 };
 
+export const useGetMizajCategories = () => {
+	return useQuery({
+		queryKey: ["mizaj-categories"],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1["mizaj-category"].get();
+
+			if (error) {
+				throw new Error("Gagal mengambil kategori mizaj");
+			}
+
+			return data?.data;
+		},
+	});
+};
+
+export const useGetIndicationCategories = () => {
+	return useQuery({
+		queryKey: ["indication-categories"],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1["indication-category"].get();
+
+			if (error) {
+				throw new Error("Gagal mengambil kategori indikasi");
+			}
+
+			return data?.data;
+		},
+	});
+};
+
+export const useGetDiseases = () => {
+	return useQuery({
+		queryKey: ["diseases"],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1.disease.get();
+
+			if (error) {
+				throw new Error("Gagal mengambil daftar penyakit");
+			}
+
+			return data?.data;
+		},
+	});
+};
+
+export const useGetFormulasByFormId = (slug: string) => {
+	return useQuery({
+		queryKey: ["formulas-by-form", slug],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1["treatment-formula"].byform.get({
+				query: {
+					formid: slug,
+				},
+			});
+
+			if (error) {
+				throw new Error("Gagal mengambil daftar formula");
+			}
+
+			return data.data;
+		},
+		enabled: !!slug,
+	});
+};
+
+export const useGetMentorNotes = (slug: string) => {
+	return useQuery({
+		queryKey: ["mentor-notes", slug],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1.diagnosis
+				.result({ slug })
+				["mentor-notes"].get();
+
+			if (error) {
+				throw new Error("Gagal mengambil catatan mentor");
+			}
+
+			return data.data;
+		},
+		enabled: !!slug,
+	});
+};
+
 export type HistoryAnalysisData = NonNullable<
 	ReturnType<typeof useGetHistoryAnalysis>["data"]
 >[number];
@@ -116,3 +199,23 @@ export type FreeMizajCodeData = NonNullable<
 export type DiagnosisResultDetailData = NonNullable<
 	ReturnType<typeof useGetDiagnosisResult>["data"]
 >;
+
+export type DiseaseData = NonNullable<
+	ReturnType<typeof useGetDiseases>["data"]
+>[number];
+
+export type CategoryData = NonNullable<
+	ReturnType<typeof useGetMizajCategories>["data"]
+>[number];
+
+export type IndicationData = NonNullable<
+	ReturnType<typeof useGetIndicationCategories>["data"]
+>[number];
+
+export type FormulaData = NonNullable<
+	ReturnType<typeof useGetFormulasByFormId>["data"]
+>[number];
+
+export type MentorNoteData = NonNullable<
+	ReturnType<typeof useGetMentorNotes>["data"]
+>[number];
