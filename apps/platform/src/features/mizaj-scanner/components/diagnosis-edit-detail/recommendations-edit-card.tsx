@@ -43,7 +43,7 @@ export const RecommendationsEditCard = ({
 						onChange={(content) =>
 							onChange("diseaseDetails", content?.toString() || "")
 						}
-						className="h-[350px] w-full bg-white"
+						className="h-87.5 w-full bg-white"
 						placeholder="Masukkan detail resep..."
 					/>
 				</div>

@@ -1,5 +1,3 @@
-import { Button } from "@ithbi/ui/button";
-import { Skeleton } from "@ithbi/ui/skeleton";
 import {
 	useChapters,
 	useLesson,
@@ -9,6 +7,8 @@ import { IsWatchedButton } from "@/features/course/components/detail/IsWatchedBu
 import { SidebarLesson } from "@/features/course/components/detail/SidebarLesson";
 import { VideoPlayer } from "@/features/course/components/detail/VideoPlayer";
 import "@/styles/course-layout.css";
+import { Button } from "@ithbi/ui/button";
+import { Skeleton } from "@ithbi/ui/skeleton";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 

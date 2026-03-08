@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
+import { RenderHtml } from "@ithbi/ui/render-html";
 import { CheckCircle2, FileText, Pill } from "lucide-react";
-import { RenderHTML } from "./render-html";
 
 interface RecommendationsCardProps {
 	diseaseFormulas?: string | null;
@@ -40,7 +40,7 @@ export const RecommendationsCard = ({
 							<FileText className="w-3.5 h-3.5" />
 							Detail Resep
 						</h4>
-						<RenderHTML content={diseaseDetails} />
+						<RenderHtml content={diseaseDetails} />
 					</div>
 				)}
 			</CardContent>

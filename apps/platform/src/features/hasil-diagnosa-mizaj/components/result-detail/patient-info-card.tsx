@@ -34,7 +34,7 @@ const censorWhatsapp = (value?: string) => {
 	if (!value) return "";
 	const digits = value.replace(/\D/g, "");
 	if (digits.length <= 2) return digits;
-	return `${"*".repeat(digits.length - 2)}${digits.slice(-2)}`;
+	return `${"*".repeat(digits.length - 4)}${digits.slice(-4)}`;
 };
 
 export const PatientInfoCard = ({ result }: { result: MizajResultSummary }) => {

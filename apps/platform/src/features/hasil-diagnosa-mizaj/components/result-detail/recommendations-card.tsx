@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
+import { RenderHtml } from "@ithbi/ui/render-html";
 import { ClipboardList, Stethoscope } from "lucide-react";
 import type { MizajResultSummary } from "@/features/free-mizaj/api/queries";
-import { RenderHTML } from "@/features/mizaj-scanner/components/diagnosis-result-detail/render-html";
 
 export const RecommendationsCard = ({
 	result,
@@ -46,7 +46,7 @@ export const RecommendationsCard = ({
 				<CardContent className="pt-5">
 					{hasDetails ? (
 						<div className="bg-muted/30 p-4 rounded-lg border border-border/50">
-							<RenderHTML content={diagnosis.diseaseDetails ?? null} />
+							<RenderHtml content={diagnosis.diseaseDetails ?? null} />
 						</div>
 					) : (
 						<p className="text-sm text-muted-foreground">

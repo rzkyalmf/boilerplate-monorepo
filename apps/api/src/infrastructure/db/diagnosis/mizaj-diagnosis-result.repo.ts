@@ -115,9 +115,34 @@ export class MizajDiagnosisResultRepository {
 		}
 	}
 
-	async getAllPaginated(skip: number, take: number) {
+	async getAllPaginated(
+		skip: number,
+		take: number,
+		search?: string,
+		mentorId?: string,
+	) {
 		try {
+			const where: Prisma.MizajDiagnosisResultWhereInput = {};
+
+			if (mentorId) {
+				where.form = {
+					userId: mentorId,
+				};
+			}
+
+			if (search) {
+				where.OR = [
+					{ slug: { contains: search, mode: "insensitive" } },
+					{
+						form: {
+							name: { contains: search, mode: "insensitive" },
+						},
+					},
+				];
+			}
+
 			const results = await this.prisma.mizajDiagnosisResult.findMany({
+				where,
 				include: {
 					form: {
 						include: {

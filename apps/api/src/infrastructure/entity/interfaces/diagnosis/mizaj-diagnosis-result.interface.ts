@@ -36,6 +36,8 @@ export interface IMizajDiagnosisResult {
 	getAllPaginated: (
 		skip: number,
 		take: number,
+		search?: string,
+		mentorId?: string,
 	) => Promise<MizajDiagnosisResultWithRelations[]>;
 	// Tambahan: ambil semua hasil diagnosis mizaj berdasarkan userId (melalui relasi form.userId)
 	getAllByUserId: (

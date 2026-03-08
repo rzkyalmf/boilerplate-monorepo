@@ -35,6 +35,7 @@ export class DiagnosisResultDTO {
 			slug: this.result.slug,
 			method: this.result.method,
 			createdAt: this.result.createdAt,
+			mentorId: this.result.form.userId,
 
 			// Informasi form diagnosis
 			form: {

@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@ithbi/ui/card";
+import { RenderHtml } from "@ithbi/ui/render-html";
 import { Activity, Info, Stethoscope } from "lucide-react";
-import { RenderHTML } from "./render-html";
 
 interface AnalysisResultCardProps {
 	diagnosis: {
@@ -60,7 +60,7 @@ export const AnalysisResultCard = ({ diagnosis }: AnalysisResultCardProps) => {
 							</h3>
 						</div>
 						<div className="bg-muted/30 p-4 rounded-lg border border-border/50">
-							<RenderHTML content={diagnosis.mizajCategory.details} />
+							<RenderHtml content={diagnosis.mizajCategory.details} />
 						</div>
 					</div>
 
@@ -74,7 +74,7 @@ export const AnalysisResultCard = ({ diagnosis }: AnalysisResultCardProps) => {
 							</h3>
 						</div>
 						<div className="bg-muted/30 p-4 rounded-lg border border-border/50">
-							<RenderHTML content={diagnosis.indication.details} />
+							<RenderHtml content={diagnosis.indication.details} />
 						</div>
 					</div>
 				</div>

@@ -337,14 +337,31 @@ export class DiagnosisServices {
 		}
 	}
 
-	async getAllDiagnosisResultsPaginated(page: number, limit: number) {
+	async getAllDiagnosisResultsPaginated(
+		page: number,
+		limit: number,
+		search?: string,
+		mentorEmail?: string,
+	) {
 		try {
 			const safeLimit = Math.min(100, Math.max(1, Math.floor(limit || 10)));
 			const safePage = Math.max(1, Math.floor(page || 1));
 			const skip = (safePage - 1) * safeLimit;
+			let mentorId: string | undefined;
+			if (mentorEmail) {
+				const user = await this.userRepo.checkEmailExists(
+					mentorEmail.toLowerCase(),
+				);
+				if (!user) {
+					return [];
+				}
+				mentorId = user.id;
+			}
 			const results = await this.mizajDiagnosisResultRepo.getAllPaginated(
 				skip,
 				safeLimit,
+				search,
+				mentorId,
 			);
 			return DiagnosisResultDTO.forListMany(results);
 		} catch (error) {

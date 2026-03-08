@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@ithbi/ui/card";
+import { RenderHtml } from "@ithbi/ui/render-html";
 import { Activity, Info, Stethoscope, User } from "lucide-react";
 import type { MizajResultSummary } from "@/features/free-mizaj/api/queries";
-import { RenderHTML } from "@/features/mizaj-scanner/components/diagnosis-result-detail/render-html";
 
 export const AnalysisCard = ({ result }: { result: MizajResultSummary }) => {
 	const { diagnosis } = result;
@@ -50,7 +50,7 @@ export const AnalysisCard = ({ result }: { result: MizajResultSummary }) => {
 							</h3>
 						</div>
 						<div className="bg-muted/30 p-4 rounded-lg border border-border/50">
-							<RenderHTML content={diagnosis.mizajCategory.details} />
+							<RenderHtml content={diagnosis.mizajCategory.details} />
 						</div>
 					</div>
 
@@ -64,7 +64,7 @@ export const AnalysisCard = ({ result }: { result: MizajResultSummary }) => {
 							</h3>
 						</div>
 						<div className="bg-muted/30 p-4 rounded-lg border border-border/50">
-							<RenderHTML content={diagnosis.indication.details} />
+							<RenderHtml content={diagnosis.indication.details} />
 						</div>
 					</div>
 

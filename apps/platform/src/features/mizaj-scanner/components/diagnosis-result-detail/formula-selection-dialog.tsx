@@ -7,12 +7,12 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@ithbi/ui/dialog";
+import { RenderHtml } from "@ithbi/ui/render-html";
 import { Activity, CheckCircle2, FileText, Loader2, Pill } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useAssignFormula } from "../../api/mutations";
 import { useGetFormulasByFormId } from "../../api/queries";
-import { RenderHTML } from "./render-html";
 
 interface FormulaSelectionDialogProps {
 	slug: string;
@@ -124,7 +124,7 @@ export const FormulaSelectionDialog = ({
 												</span>
 											</div>
 											<div className="text-sm text-muted-foreground bg-muted/20 p-3.5 rounded-lg border border-border/40 group-hover:bg-muted/40 transition-colors leading-relaxed">
-												<RenderHTML content={formula.description} />
+												<RenderHtml content={formula.description} />
 											</div>
 										</div>
 									)}

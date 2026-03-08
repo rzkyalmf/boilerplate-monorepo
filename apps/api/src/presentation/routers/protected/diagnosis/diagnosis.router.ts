@@ -13,16 +13,28 @@ export const diagnosisRouter = new Elysia({
 	// Route untuk mendapatkan semua hasil diagnosis (paginated)
 	.get(
 		"/result",
-		async ({ query, set }) => {
+		async ({ query, set, Role }) => {
 			const {
 				limit: rawLimit,
 				page: rawPage,
 				offset: rawOffset,
+				search,
+				mentorEmail,
 			} = query as {
 				limit?: string;
 				page?: string;
 				offset?: string;
+				search?: string;
+				mentorEmail?: string;
 			};
+
+			if (Role !== "ADMIN") {
+				set.status = 403;
+				return {
+					status: "error",
+					message: "Access denied. Only admins can view all diagnosis results.",
+				};
+			}
 
 			const limit = rawLimit
 				? Math.min(100, Math.max(1, Number.parseInt(rawLimit, 10) || 10))
@@ -37,6 +49,8 @@ export const diagnosisRouter = new Elysia({
 			const results = await diagnosisServices.getAllDiagnosisResultsPaginated(
 				page,
 				limit,
+				search,
+				mentorEmail,
 			);
 
 			set.status = 200;
@@ -51,6 +65,8 @@ export const diagnosisRouter = new Elysia({
 				limit: t.Optional(t.String()),
 				page: t.Optional(t.String()),
 				offset: t.Optional(t.String()),
+				search: t.Optional(t.String()),
+				mentorEmail: t.Optional(t.String()),
 			}),
 		},
 	)

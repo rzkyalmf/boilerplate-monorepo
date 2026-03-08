@@ -43,8 +43,8 @@ export const adminNavSections: AdminNavSection[] = [
 				icon: Brain,
 			},
 			{
-				label: "Mizaj Scanner",
-				to: "/mizaj-scanner",
+				label: "Diagnosis",
+				to: "/diagnosis",
 				icon: Stethoscope,
 			},
 			{
