@@ -32,13 +32,26 @@ export const lessonRouter = new Elysia({
 		};
 	})
 
-	// Routes get one lesson (/api/v1/lesson/:slugOrId)
-	.get("/:slugOrId", async ({ params, set }) => {
-		const lesson = await lessonServices.getOne(params.slugOrId);
+	// get by slug
+	.get("/slug/:slug", async ({ params, set }) => {
+		const lesson = await lessonServices.getOne(params.slug);
 		set.status = 200;
+
 		return {
 			status: "success",
-			message: "Success get one lesson",
+			message: "Success get lesson by slug",
+			data: lesson,
+		};
+	})
+
+	// get by id
+	.get("/id/:id", async ({ params, set }) => {
+		const lesson = await lessonServices.getOne(params.id);
+		set.status = 200;
+
+		return {
+			status: "success",
+			message: "Success get lesson by id",
 			data: lesson,
 		};
 	})

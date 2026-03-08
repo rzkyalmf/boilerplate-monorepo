@@ -134,8 +134,7 @@ export const useLesson = (slug: string) => {
 	return useQuery({
 		queryKey: ["lesson", slug],
 		queryFn: async () => {
-			// @ts-expect-error - Eden Treaty dynamic path syntax
-			const { data, error } = await api.api.v1.lesson({ slug }).get();
+			const { data, error } = await api.api.v1.lesson.slug({ slug }).get();
 
 			if (error) {
 				throw new Error("Gagal mengambil data pelajaran");

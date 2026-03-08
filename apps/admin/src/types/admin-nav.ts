@@ -1,4 +1,11 @@
-import { BookOpen, LayoutGrid, Settings, Users } from "lucide-react";
+import {
+	BookOpen,
+	Brain,
+	LayoutGrid,
+	Settings,
+	Stethoscope,
+	Users,
+} from "lucide-react";
 
 export type AdminNavItem = {
 	label: string;
@@ -33,6 +40,16 @@ export const adminNavSections: AdminNavSection[] = [
 			{
 				label: "Courses",
 				to: "/courses",
+				icon: Brain,
+			},
+			{
+				label: "Mizaj Scanner",
+				to: "/mizaj-scanner",
+				icon: Stethoscope,
+			},
+			{
+				label: "Ebook",
+				to: "/ebook",
 				icon: BookOpen,
 			},
 		],

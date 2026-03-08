@@ -14,8 +14,15 @@ import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
 import { Route as dashboardLayoutIndexRouteImport } from './routes/(dashboard)/_layout/index'
 import { Route as dashboardLayoutUsersIndexRouteImport } from './routes/(dashboard)/_layout/users/index'
 import { Route as dashboardLayoutSettingsIndexRouteImport } from './routes/(dashboard)/_layout/settings/index'
+import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
 import { Route as dashboardLayoutCoursesIndexRouteImport } from './routes/(dashboard)/_layout/courses/index'
 import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
+import { Route as dashboardLayoutEbookPurchasesIndexRouteImport } from './routes/(dashboard)/_layout/ebook/purchases/index'
+import { Route as dashboardLayoutCoursesClassIdChapterIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/index'
+import { Route as dashboardLayoutCoursesClassIdBatchIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/batch/index'
+import { Route as dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/index'
+import { Route as dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/index'
+import { Route as dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/index'
 
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
   id: '/(dashboard)/_layout',
@@ -42,6 +49,12 @@ const dashboardLayoutSettingsIndexRoute =
     path: '/settings/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
+const dashboardLayoutEbookIndexRoute =
+  dashboardLayoutEbookIndexRouteImport.update({
+    id: '/ebook/',
+    path: '/ebook/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
 const dashboardLayoutCoursesIndexRoute =
   dashboardLayoutCoursesIndexRouteImport.update({
     id: '/courses/',
@@ -53,20 +66,72 @@ const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
   path: '/login/',
   getParentRoute: () => authLayoutRoute,
 } as any)
+const dashboardLayoutEbookPurchasesIndexRoute =
+  dashboardLayoutEbookPurchasesIndexRouteImport.update({
+    id: '/ebook/purchases/',
+    path: '/ebook/purchases/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesClassIdChapterIndexRoute =
+  dashboardLayoutCoursesClassIdChapterIndexRouteImport.update({
+    id: '/courses/$classId/chapter/',
+    path: '/courses/$classId/chapter/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesClassIdBatchIndexRoute =
+  dashboardLayoutCoursesClassIdBatchIndexRouteImport.update({
+    id: '/courses/$classId/batch/',
+    path: '/courses/$classId/batch/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute =
+  dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRouteImport.update({
+    id: '/courses/$classId/chapter/$chapterId/question/',
+    path: '/courses/$classId/chapter/$chapterId/question/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute =
+  dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRouteImport.update({
+    id: '/courses/$classId/chapter/$chapterId/lesson/',
+    path: '/courses/$classId/chapter/$chapterId/lesson/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute =
+  dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRouteImport.update(
+    {
+      id: '/courses/$classId/batch/$batchPremiumClassId/transactions/',
+      path: '/courses/$classId/batch/$batchPremiumClassId/transactions/',
+      getParentRoute: () => dashboardLayoutRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof dashboardLayoutIndexRoute
   '/login/': typeof authLayoutLoginIndexRoute
   '/courses/': typeof dashboardLayoutCoursesIndexRoute
+  '/ebook/': typeof dashboardLayoutEbookIndexRoute
   '/settings/': typeof dashboardLayoutSettingsIndexRoute
   '/users/': typeof dashboardLayoutUsersIndexRoute
+  '/ebook/purchases/': typeof dashboardLayoutEbookPurchasesIndexRoute
+  '/courses/$classId/batch/': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
+  '/courses/$classId/chapter/': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  '/courses/$classId/batch/$batchPremiumClassId/transactions/': typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
+  '/courses/$classId/chapter/$chapterId/lesson/': typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
+  '/courses/$classId/chapter/$chapterId/question/': typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof dashboardLayoutIndexRoute
   '/login': typeof authLayoutLoginIndexRoute
   '/courses': typeof dashboardLayoutCoursesIndexRoute
+  '/ebook': typeof dashboardLayoutEbookIndexRoute
   '/settings': typeof dashboardLayoutSettingsIndexRoute
   '/users': typeof dashboardLayoutUsersIndexRoute
+  '/ebook/purchases': typeof dashboardLayoutEbookPurchasesIndexRoute
+  '/courses/$classId/batch': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
+  '/courses/$classId/chapter': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  '/courses/$classId/batch/$batchPremiumClassId/transactions': typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
+  '/courses/$classId/chapter/$chapterId/lesson': typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
+  '/courses/$classId/chapter/$chapterId/question': typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -75,14 +140,45 @@ export interface FileRoutesById {
   '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
   '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
   '/(dashboard)/_layout/courses/': typeof dashboardLayoutCoursesIndexRoute
+  '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
   '/(dashboard)/_layout/settings/': typeof dashboardLayoutSettingsIndexRoute
   '/(dashboard)/_layout/users/': typeof dashboardLayoutUsersIndexRoute
+  '/(dashboard)/_layout/ebook/purchases/': typeof dashboardLayoutEbookPurchasesIndexRoute
+  '/(dashboard)/_layout/courses/$classId/batch/': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
+  '/(dashboard)/_layout/courses/$classId/chapter/': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/': typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
+  '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/': typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
+  '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/': typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login/' | '/courses/' | '/settings/' | '/users/'
+  fullPaths:
+    | '/'
+    | '/login/'
+    | '/courses/'
+    | '/ebook/'
+    | '/settings/'
+    | '/users/'
+    | '/ebook/purchases/'
+    | '/courses/$classId/batch/'
+    | '/courses/$classId/chapter/'
+    | '/courses/$classId/batch/$batchPremiumClassId/transactions/'
+    | '/courses/$classId/chapter/$chapterId/lesson/'
+    | '/courses/$classId/chapter/$chapterId/question/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/courses' | '/settings' | '/users'
+  to:
+    | '/'
+    | '/login'
+    | '/courses'
+    | '/ebook'
+    | '/settings'
+    | '/users'
+    | '/ebook/purchases'
+    | '/courses/$classId/batch'
+    | '/courses/$classId/chapter'
+    | '/courses/$classId/batch/$batchPremiumClassId/transactions'
+    | '/courses/$classId/chapter/$chapterId/lesson'
+    | '/courses/$classId/chapter/$chapterId/question'
   id:
     | '__root__'
     | '/(auth)/_layout'
@@ -90,8 +186,15 @@ export interface FileRouteTypes {
     | '/(dashboard)/_layout/'
     | '/(auth)/_layout/login/'
     | '/(dashboard)/_layout/courses/'
+    | '/(dashboard)/_layout/ebook/'
     | '/(dashboard)/_layout/settings/'
     | '/(dashboard)/_layout/users/'
+    | '/(dashboard)/_layout/ebook/purchases/'
+    | '/(dashboard)/_layout/courses/$classId/batch/'
+    | '/(dashboard)/_layout/courses/$classId/chapter/'
+    | '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/'
+    | '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/'
+    | '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -136,6 +239,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardLayoutSettingsIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
+    '/(dashboard)/_layout/ebook/': {
+      id: '/(dashboard)/_layout/ebook/'
+      path: '/ebook'
+      fullPath: '/ebook/'
+      preLoaderRoute: typeof dashboardLayoutEbookIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
     '/(dashboard)/_layout/courses/': {
       id: '/(dashboard)/_layout/courses/'
       path: '/courses'
@@ -149,6 +259,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/login/'
       preLoaderRoute: typeof authLayoutLoginIndexRouteImport
       parentRoute: typeof authLayoutRoute
+    }
+    '/(dashboard)/_layout/ebook/purchases/': {
+      id: '/(dashboard)/_layout/ebook/purchases/'
+      path: '/ebook/purchases'
+      fullPath: '/ebook/purchases/'
+      preLoaderRoute: typeof dashboardLayoutEbookPurchasesIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/$classId/chapter/': {
+      id: '/(dashboard)/_layout/courses/$classId/chapter/'
+      path: '/courses/$classId/chapter'
+      fullPath: '/courses/$classId/chapter/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdChapterIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/$classId/batch/': {
+      id: '/(dashboard)/_layout/courses/$classId/batch/'
+      path: '/courses/$classId/batch'
+      fullPath: '/courses/$classId/batch/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdBatchIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/': {
+      id: '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/'
+      path: '/courses/$classId/chapter/$chapterId/question'
+      fullPath: '/courses/$classId/chapter/$chapterId/question/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/': {
+      id: '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/'
+      path: '/courses/$classId/chapter/$chapterId/lesson'
+      fullPath: '/courses/$classId/chapter/$chapterId/lesson/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/': {
+      id: '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/'
+      path: '/courses/$classId/batch/$batchPremiumClassId/transactions'
+      fullPath: '/courses/$classId/batch/$batchPremiumClassId/transactions/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
     }
   }
 }
@@ -168,15 +320,35 @@ const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
 interface dashboardLayoutRouteChildren {
   dashboardLayoutIndexRoute: typeof dashboardLayoutIndexRoute
   dashboardLayoutCoursesIndexRoute: typeof dashboardLayoutCoursesIndexRoute
+  dashboardLayoutEbookIndexRoute: typeof dashboardLayoutEbookIndexRoute
   dashboardLayoutSettingsIndexRoute: typeof dashboardLayoutSettingsIndexRoute
   dashboardLayoutUsersIndexRoute: typeof dashboardLayoutUsersIndexRoute
+  dashboardLayoutEbookPurchasesIndexRoute: typeof dashboardLayoutEbookPurchasesIndexRoute
+  dashboardLayoutCoursesClassIdBatchIndexRoute: typeof dashboardLayoutCoursesClassIdBatchIndexRoute
+  dashboardLayoutCoursesClassIdChapterIndexRoute: typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute: typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
+  dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
+  dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
 }
 
 const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
   dashboardLayoutIndexRoute: dashboardLayoutIndexRoute,
   dashboardLayoutCoursesIndexRoute: dashboardLayoutCoursesIndexRoute,
+  dashboardLayoutEbookIndexRoute: dashboardLayoutEbookIndexRoute,
   dashboardLayoutSettingsIndexRoute: dashboardLayoutSettingsIndexRoute,
   dashboardLayoutUsersIndexRoute: dashboardLayoutUsersIndexRoute,
+  dashboardLayoutEbookPurchasesIndexRoute:
+    dashboardLayoutEbookPurchasesIndexRoute,
+  dashboardLayoutCoursesClassIdBatchIndexRoute:
+    dashboardLayoutCoursesClassIdBatchIndexRoute,
+  dashboardLayoutCoursesClassIdChapterIndexRoute:
+    dashboardLayoutCoursesClassIdChapterIndexRoute,
+  dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute:
+    dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute,
+  dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute:
+    dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute,
+  dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute:
+    dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute,
 }
 
 const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
