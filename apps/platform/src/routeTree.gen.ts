@@ -12,14 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/_layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
 import { Route as dashboardLayoutIndexRouteImport } from './routes/(dashboard)/_layout/index'
-import { Route as accessMizajScannerSearchDiagnosisIndexRouteImport } from './routes/(access-mizaj-scanner)/search-diagnosis/index'
-import { Route as accessMizajScannerMizajScannerIndexRouteImport } from './routes/(access-mizaj-scanner)/mizaj-scanner/index'
 import { Route as dashboardLayoutHerbalStoreIndexRouteImport } from './routes/(dashboard)/_layout/herbal-store/index'
 import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
 import { Route as authLayoutRegisterIndexRouteImport } from './routes/(auth)/_layout/register/index'
 import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
-import { Route as accessMizajScannerMizajScannerDiagnosisIndexRouteImport } from './routes/(access-mizaj-scanner)/mizaj-scanner/diagnosis/index'
-import { Route as accessMizajScannerMizajResultSlugIndexRouteImport } from './routes/(access-mizaj-scanner)/mizaj-result/$slug/index'
 import { Route as dashboardLayoutEbookSlugIndexRouteImport } from './routes/(dashboard)/_layout/ebook/$slug/index'
 import { Route as dashboardLayoutsettingsProfileIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/profile/index'
 import { Route as dashboardLayoutsettingsHelpIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/help/index'
@@ -59,18 +55,6 @@ const dashboardLayoutIndexRoute = dashboardLayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => dashboardLayoutRoute,
 } as any)
-const accessMizajScannerSearchDiagnosisIndexRoute =
-  accessMizajScannerSearchDiagnosisIndexRouteImport.update({
-    id: '/(access-mizaj-scanner)/search-diagnosis/',
-    path: '/search-diagnosis/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const accessMizajScannerMizajScannerIndexRoute =
-  accessMizajScannerMizajScannerIndexRouteImport.update({
-    id: '/(access-mizaj-scanner)/mizaj-scanner/',
-    path: '/mizaj-scanner/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const dashboardLayoutHerbalStoreIndexRoute =
   dashboardLayoutHerbalStoreIndexRouteImport.update({
     id: '/herbal-store/',
@@ -93,18 +77,6 @@ const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
   path: '/login/',
   getParentRoute: () => authLayoutRoute,
 } as any)
-const accessMizajScannerMizajScannerDiagnosisIndexRoute =
-  accessMizajScannerMizajScannerDiagnosisIndexRouteImport.update({
-    id: '/(access-mizaj-scanner)/mizaj-scanner/diagnosis/',
-    path: '/mizaj-scanner/diagnosis/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const accessMizajScannerMizajResultSlugIndexRoute =
-  accessMizajScannerMizajResultSlugIndexRouteImport.update({
-    id: '/(access-mizaj-scanner)/mizaj-result/$slug/',
-    path: '/mizaj-result/$slug/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const dashboardLayoutEbookSlugIndexRoute =
   dashboardLayoutEbookSlugIndexRouteImport.update({
     id: '/ebook/$slug/',
@@ -261,11 +233,7 @@ const dashboardLayoutclassExamClassSlugChapterSlugIndexIndexRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/mizaj-scanner/': typeof accessMizajScannerMizajScannerIndexRoute
-  '/search-diagnosis/': typeof accessMizajScannerSearchDiagnosisIndexRoute
   '/': typeof dashboardLayoutIndexRoute
-  '/mizaj-result/$slug/': typeof accessMizajScannerMizajResultSlugIndexRoute
-  '/mizaj-scanner/diagnosis/': typeof accessMizajScannerMizajScannerDiagnosisIndexRoute
   '/login/': typeof authLayoutLoginIndexRoute
   '/register/': typeof authLayoutRegisterIndexRoute
   '/ebook/': typeof dashboardLayoutEbookIndexRoute
@@ -297,11 +265,7 @@ export interface FileRoutesByFullPath {
   '/exam/$classSlug/$chapterSlug/$index/': typeof dashboardLayoutclassExamClassSlugChapterSlugIndexIndexRoute
 }
 export interface FileRoutesByTo {
-  '/mizaj-scanner': typeof accessMizajScannerMizajScannerIndexRoute
-  '/search-diagnosis': typeof accessMizajScannerSearchDiagnosisIndexRoute
   '/': typeof dashboardLayoutIndexRoute
-  '/mizaj-result/$slug': typeof accessMizajScannerMizajResultSlugIndexRoute
-  '/mizaj-scanner/diagnosis': typeof accessMizajScannerMizajScannerDiagnosisIndexRoute
   '/login': typeof authLayoutLoginIndexRoute
   '/register': typeof authLayoutRegisterIndexRoute
   '/ebook': typeof dashboardLayoutEbookIndexRoute
@@ -336,11 +300,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)/_layout': typeof authLayoutRouteWithChildren
   '/(dashboard)/_layout': typeof dashboardLayoutRouteWithChildren
-  '/(access-mizaj-scanner)/mizaj-scanner/': typeof accessMizajScannerMizajScannerIndexRoute
-  '/(access-mizaj-scanner)/search-diagnosis/': typeof accessMizajScannerSearchDiagnosisIndexRoute
   '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
-  '/(access-mizaj-scanner)/mizaj-result/$slug/': typeof accessMizajScannerMizajResultSlugIndexRoute
-  '/(access-mizaj-scanner)/mizaj-scanner/diagnosis/': typeof accessMizajScannerMizajScannerDiagnosisIndexRoute
   '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
   '/(auth)/_layout/register/': typeof authLayoutRegisterIndexRoute
   '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
@@ -374,11 +334,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/mizaj-scanner/'
-    | '/search-diagnosis/'
     | '/'
-    | '/mizaj-result/$slug/'
-    | '/mizaj-scanner/diagnosis/'
     | '/login/'
     | '/register/'
     | '/ebook/'
@@ -410,11 +366,7 @@ export interface FileRouteTypes {
     | '/exam/$classSlug/$chapterSlug/$index/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/mizaj-scanner'
-    | '/search-diagnosis'
     | '/'
-    | '/mizaj-result/$slug'
-    | '/mizaj-scanner/diagnosis'
     | '/login'
     | '/register'
     | '/ebook'
@@ -448,11 +400,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)/_layout'
     | '/(dashboard)/_layout'
-    | '/(access-mizaj-scanner)/mizaj-scanner/'
-    | '/(access-mizaj-scanner)/search-diagnosis/'
     | '/(dashboard)/_layout/'
-    | '/(access-mizaj-scanner)/mizaj-result/$slug/'
-    | '/(access-mizaj-scanner)/mizaj-scanner/diagnosis/'
     | '/(auth)/_layout/login/'
     | '/(auth)/_layout/register/'
     | '/(dashboard)/_layout/ebook/'
@@ -487,10 +435,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
-  accessMizajScannerMizajScannerIndexRoute: typeof accessMizajScannerMizajScannerIndexRoute
-  accessMizajScannerSearchDiagnosisIndexRoute: typeof accessMizajScannerSearchDiagnosisIndexRoute
-  accessMizajScannerMizajResultSlugIndexRoute: typeof accessMizajScannerMizajResultSlugIndexRoute
-  accessMizajScannerMizajScannerDiagnosisIndexRoute: typeof accessMizajScannerMizajScannerDiagnosisIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -515,20 +459,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof dashboardLayoutIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(access-mizaj-scanner)/search-diagnosis/': {
-      id: '/(access-mizaj-scanner)/search-diagnosis/'
-      path: '/search-diagnosis'
-      fullPath: '/search-diagnosis/'
-      preLoaderRoute: typeof accessMizajScannerSearchDiagnosisIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(access-mizaj-scanner)/mizaj-scanner/': {
-      id: '/(access-mizaj-scanner)/mizaj-scanner/'
-      path: '/mizaj-scanner'
-      fullPath: '/mizaj-scanner/'
-      preLoaderRoute: typeof accessMizajScannerMizajScannerIndexRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/(dashboard)/_layout/herbal-store/': {
       id: '/(dashboard)/_layout/herbal-store/'
@@ -557,20 +487,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/login/'
       preLoaderRoute: typeof authLayoutLoginIndexRouteImport
       parentRoute: typeof authLayoutRoute
-    }
-    '/(access-mizaj-scanner)/mizaj-scanner/diagnosis/': {
-      id: '/(access-mizaj-scanner)/mizaj-scanner/diagnosis/'
-      path: '/mizaj-scanner/diagnosis'
-      fullPath: '/mizaj-scanner/diagnosis/'
-      preLoaderRoute: typeof accessMizajScannerMizajScannerDiagnosisIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(access-mizaj-scanner)/mizaj-result/$slug/': {
-      id: '/(access-mizaj-scanner)/mizaj-result/$slug/'
-      path: '/mizaj-result/$slug'
-      fullPath: '/mizaj-result/$slug/'
-      preLoaderRoute: typeof accessMizajScannerMizajResultSlugIndexRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/(dashboard)/_layout/ebook/$slug/': {
       id: '/(dashboard)/_layout/ebook/$slug/'
@@ -855,14 +771,6 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
-  accessMizajScannerMizajScannerIndexRoute:
-    accessMizajScannerMizajScannerIndexRoute,
-  accessMizajScannerSearchDiagnosisIndexRoute:
-    accessMizajScannerSearchDiagnosisIndexRoute,
-  accessMizajScannerMizajResultSlugIndexRoute:
-    accessMizajScannerMizajResultSlugIndexRoute,
-  accessMizajScannerMizajScannerDiagnosisIndexRoute:
-    accessMizajScannerMizajScannerDiagnosisIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

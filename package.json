@@ -7,7 +7,8 @@
 		"api:dev": "pnpm run --filter=api dev",
 		"admin:dev": "pnpm run --filter=admin dev",
 		"platform:dev": "pnpm run --filter=platform dev",
-		"dev": "pnpm --parallel --filter=api --filter=admin --filter=platform run dev",
+		"web:dev": "pnpm run --filter=web dev",
+		"dev": "pnpm --parallel --filter=api --filter=admin --filter=platform --filter=web run dev ",
 		"lint": "pnpm exec biome check",
 		"lint:fix": "pnpm exec biome check --write --unsafe",
 		"prepare": "husky"

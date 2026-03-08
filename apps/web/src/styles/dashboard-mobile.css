@@ -1,0 +1,103 @@
+/** biome-ignore-all lint/suspicious/noUnknownAtRules: Tailwind custom at-rules */
+
+@layer components {
+	.dashboard-mobile-layout {
+		@apply min-h-screen bg-muted;
+	}
+
+	.dashboard-mobile-header {
+		@apply flex border border-gray-200 bg-white items-center justify-between px-4 pt-3 pb-3;
+	}
+
+	.dashboard-mobile-header-logo {
+		@apply flex items-center gap-2;
+	}
+
+	.dashboard-mobile-header-menu-button {
+		@apply text-gray-600;
+	}
+
+	.dashboard-mobile-header-account {
+		@apply absolute right-2 top-10 z-40 w-56 rounded-xl border border-gray-200 bg-white p-4 shadow-lg;
+	}
+
+	.dashboard-mobile-header-account-name {
+		@apply text-sm font-semibold text-gray-800;
+	}
+
+	.dashboard-mobile-header-account-email {
+		@apply mt-0.5 text-xs text-gray-500;
+	}
+
+	.dashboard-mobile-header-account-logout {
+		@apply mt-3 w-full justify-between gap-2 text-gray-700;
+	}
+
+	.dashboard-mobile-content {
+		@apply px-4 pt-2 pb-24;
+	}
+
+	.dashboard-mobile-content-inner {
+		@apply rounded-xl bg-white p-4 shadow-sm;
+	}
+
+	.dashboard-mobile-bottom-bar {
+		@apply fixed bottom-0 left-0 right-0 z-40 grid grid-cols-3 border-t border-gray-200 bg-white px-2 py-2;
+	}
+
+	.dashboard-mobile-tab {
+		@apply flex flex-col items-center justify-center gap-1 rounded-lg py-2 text-gray-500 transition-colors;
+	}
+
+	.dashboard-mobile-tab.active {
+		@apply text-emerald-600;
+	}
+
+	.dashboard-mobile-tab-icon {
+		@apply h-5 w-5;
+	}
+
+	.dashboard-mobile-tab-label {
+		@apply text-xs font-medium;
+	}
+
+	.dashboard-mobile-drawer-overlay {
+		@apply fixed inset-0 z-30 appearance-none border-0 bg-black/30 p-0;
+	}
+
+	.dashboard-mobile-drawer {
+		@apply fixed left-0 right-0 bottom-16 z-40 translate-y-full rounded-t-2xl border border-gray-200 bg-white shadow-lg transition-transform;
+	}
+
+	.dashboard-mobile-drawer.open {
+		@apply translate-y-0;
+	}
+
+	.dashboard-mobile-drawer-header {
+		@apply flex items-center justify-between border-b border-gray-100 px-4 py-3;
+	}
+
+	.dashboard-mobile-drawer-title {
+		@apply text-sm font-semibold text-gray-800;
+	}
+
+	.dashboard-mobile-drawer-close {
+		@apply text-gray-500;
+	}
+
+	.dashboard-mobile-drawer-list {
+		@apply max-h-[55vh] overflow-auto p-2 mb-2;
+	}
+
+	.dashboard-mobile-link {
+		@apply flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-700 transition-colors;
+	}
+
+	.dashboard-mobile-link.active {
+		@apply bg-emerald-50 text-emerald-700;
+	}
+
+	.dashboard-mobile-link:hover {
+		@apply bg-gray-50;
+	}
+}
