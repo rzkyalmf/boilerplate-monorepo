@@ -34,7 +34,7 @@ export const ResultContent = ({ result }: { result: MizajResultSummary }) => {
 	};
 
 	return (
-		<div className="min-h-screen p-10 bg-gradient-to-b from-slate-50 via-white to-white">
+		<div className="min-h-screen p-10 bg-linear-to-b from-slate-50 via-white to-white">
 			<div className="max-w-7xl mx-auto space-y-8 py-8 px-4 sm:px-6 lg:px-8">
 				<div className="flex flex-col gap-2">
 					<div className="flex flex-wrap items-center justify-between gap-3">
@@ -80,7 +80,7 @@ export const ResultContent = ({ result }: { result: MizajResultSummary }) => {
 					</div>
 
 					<div className="lg:col-span-8 space-y-6">
-						<Card className="border-slate-100 bg-gradient-to-br from-slate-50 via-white to-slate-50 shadow-sm w-full">
+						<Card className="border-slate-100 bg-linear-to-br from-slate-50 via-white to-slate-50 shadow-sm w-full">
 							<CardHeader className="pb-3">
 								<CardTitle className="flex items-center gap-2 text-base">
 									<MessageSquareWarning className="w-5 h-5 text-amber-600" />
