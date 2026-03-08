@@ -79,7 +79,7 @@ export function TreatmentFormulaFormDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
+			<DialogContent className="sm:max-w-160 max-h-[90vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle className="text-center text-2xl">{title}</DialogTitle>
 				</DialogHeader>
@@ -115,7 +115,7 @@ export function TreatmentFormulaFormDialog({
 										: "Pilih penyakit yang terkait"}
 								</Button>
 							</DropdownMenuTrigger>
-							<DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)]">
+							<DropdownMenuContent className="w-(--radix-dropdown-menu-trigger-width)">
 								{diseases.length === 0 ? (
 									<div className="px-2 py-1.5 text-sm text-muted-foreground">
 										Tidak ada data penyakit.

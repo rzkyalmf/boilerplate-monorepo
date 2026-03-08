@@ -32,7 +32,7 @@ const DescriptionDialog = ({
 				Lihat Detail
 			</Button>
 		</DialogTrigger>
-		<DialogContent className="sm:max-w-[520px] max-h-[80vh] overflow-y-auto">
+		<DialogContent className="sm:max-w-130 max-h-[80vh] overflow-y-auto">
 			<DialogHeader>
 				<DialogTitle className="text-center text-xl">{title}</DialogTitle>
 			</DialogHeader>

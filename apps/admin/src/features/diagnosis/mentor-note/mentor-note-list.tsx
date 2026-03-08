@@ -190,7 +190,7 @@ export function MentorNoteList({ slug }: MentorNoteListProps) {
 							{(n.waScreenshotPath || n.audioPath) && (
 								<div className="flex flex-wrap gap-4 pt-2 border-t border-dashed">
 									{n.waScreenshotPath && (
-										<div className="flex-1 min-w-[200px]">
+										<div className="flex-1 min-w-50">
 											<p className="text-xs font-medium text-muted-foreground mb-2">
 												Screenshot WhatsApp
 											</p>
@@ -215,7 +215,7 @@ export function MentorNoteList({ slug }: MentorNoteListProps) {
 										</div>
 									)}
 									{n.audioPath && (
-										<div className="flex-1 min-w-[250px]">
+										<div className="flex-1 min-w-62.5">
 											<p className="text-xs font-medium text-muted-foreground mb-2">
 												Audio Respon
 											</p>

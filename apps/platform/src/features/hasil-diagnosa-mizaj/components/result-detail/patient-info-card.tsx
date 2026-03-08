@@ -10,7 +10,7 @@ const InfoItem = ({ label, value }: { label: string; value?: string }) => {
 				<span className="text-xs text-muted-foreground tracking-wide">
 					{label}
 				</span>
-				<span className="text-sm font-semibold text-foreground break-words">
+				<span className="text-sm font-semibold text-foreground wrap-break-word">
 					{value}
 				</span>
 			</div>

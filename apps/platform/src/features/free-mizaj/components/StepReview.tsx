@@ -102,7 +102,7 @@ export const StepReview = () => {
 							<CheckCircle2 className="w-4 h-4 text-blue-600" />
 							Jawaban Kuesioner
 						</CardTitle>
-						<CardDescription className="!mt-1">
+						<CardDescription className="mt-1!">
 							Anda telah menjawab {answers.length} pertanyaan.
 						</CardDescription>
 					</CardHeader>
@@ -150,7 +150,7 @@ export const StepReview = () => {
 							) : null,
 						)}
 						{/* WARNING NOTE */}
-						<div className="!mt-4 text-xs text-yellow-700 bg-yellow-50 border border-yellow-200 p-3 rounded-md">
+						<div className="mt-4! text-xs text-yellow-700 bg-yellow-50 border border-yellow-200 p-3 rounded-md">
 							⚠️ File hanya tersimpan sementara di browser. Jika halaman
 							direfresh sebelum dikirim, file perlu diunggah ulang.
 						</div>

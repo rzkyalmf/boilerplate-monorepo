@@ -254,7 +254,7 @@ export function DiagnosisEdit({ slug }: DiagnosisEditProps) {
 	}
 
 	return (
-		<div className="space-y-8 w-full max-w-[1400px] mx-auto px-4 sm:px-6 pb-12 py-6">
+		<div className="space-y-8 w-full max-w-350 mx-auto px-4 sm:px-6 pb-12 py-6">
 			<DiagnosisEditHeader
 				slug={slug}
 				isPending={isPending}

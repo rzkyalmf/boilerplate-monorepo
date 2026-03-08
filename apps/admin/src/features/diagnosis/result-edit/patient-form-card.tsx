@@ -160,7 +160,7 @@ export const PatientFormCard = ({ data, onChange }: PatientFormCardProps) => {
 						id="complaint"
 						value={data.complaint}
 						onChange={(e) => onChange("complaint", e.target.value)}
-						className="min-h-[80px]"
+						className="min-h-20"
 					/>
 				</div>
 				<div className="space-y-2">
@@ -169,7 +169,7 @@ export const PatientFormCard = ({ data, onChange }: PatientFormCardProps) => {
 						id="treatment"
 						value={data.treatment}
 						onChange={(e) => onChange("treatment", e.target.value)}
-						className="min-h-[80px]"
+						className="min-h-20"
 					/>
 				</div>
 			</CardContent>

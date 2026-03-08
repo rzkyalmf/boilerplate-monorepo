@@ -15,7 +15,7 @@ export const RecommendationsCard = ({
 	return (
 		<div className="space-y-6">
 			<Card className="border-none shadow-md ring-1 ring-border/50 overflow-hidden">
-				<CardHeader className="bg-gradient-to-br from-blue-50 via-sky-50 to-white border-b">
+				<CardHeader className="bg-linear-to-br from-blue-50 via-sky-50 to-white border-b">
 					<CardTitle className="flex items-center gap-2 text-base">
 						<Stethoscope className="w-5 h-5 text-blue-600" />
 						Rekomendasi Formula
@@ -37,7 +37,7 @@ export const RecommendationsCard = ({
 			</Card>
 
 			<Card className="border-none shadow-md ring-1 ring-border/50 overflow-hidden">
-				<CardHeader className="bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-b">
+				<CardHeader className="bg-linear-to-br from-emerald-50 via-teal-50 to-white border-b">
 					<CardTitle className="flex items-center gap-2 text-base">
 						<ClipboardList className="w-5 h-5 text-green-600" />
 						Detail Formula

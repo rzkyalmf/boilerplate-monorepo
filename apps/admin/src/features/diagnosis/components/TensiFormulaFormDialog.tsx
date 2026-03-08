@@ -94,7 +94,7 @@ export function TensiFormulaFormDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
+			<DialogContent className="sm:max-w-160 max-h-[90vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle className="text-center text-2xl">
 						Edit Formula Tensi

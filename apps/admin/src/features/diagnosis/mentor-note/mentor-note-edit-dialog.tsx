@@ -116,7 +116,7 @@ export function MentorNoteEditDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[520px]">
+			<DialogContent className="sm:max-w-130">
 				<DialogHeader>
 					<DialogTitle className="text-center text-2xl">
 						Edit Catatan
@@ -161,7 +161,7 @@ export function MentorNoteEditDialog({
 								defaultValue={parsedDuration.unit || "Hari"}
 								disabled={isPending}
 							>
-								<SelectTrigger className="w-[110px]">
+								<SelectTrigger className="w-27.5">
 									<SelectValue placeholder="Satuan" />
 								</SelectTrigger>
 								<SelectContent>
@@ -178,7 +178,7 @@ export function MentorNoteEditDialog({
 						<Textarea
 							id="medicines"
 							name="medicines"
-							className="min-h-[80px]"
+							className="min-h-20"
 							placeholder="Tulis resep/obat yang dianjurkan"
 							defaultValue={note.medicines || ""}
 							disabled={isPending}
@@ -190,7 +190,7 @@ export function MentorNoteEditDialog({
 						<Textarea
 							id="therapies"
 							name="therapies"
-							className="min-h-[80px]"
+							className="min-h-20"
 							placeholder="Tulis terapi yang disarankan"
 							defaultValue={note.therapies || ""}
 							disabled={isPending}
@@ -202,7 +202,7 @@ export function MentorNoteEditDialog({
 						<Textarea
 							id="patientResponse"
 							name="patientResponse"
-							className="min-h-[80px]"
+							className="min-h-20"
 							placeholder="Tulis respon pasien terhadap pengobatan/terapi"
 							defaultValue={note.patientResponse || ""}
 							disabled={isPending}

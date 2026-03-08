@@ -53,7 +53,7 @@ export const FormulaSelectionDialog = ({
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="max-w-2xl max-h-[85vh] p-0 overflow-hidden flex flex-col gap-0 border-none shadow-2xl">
-				<DialogHeader className="p-6 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/20 dark:to-teal-950/20 border-b">
+				<DialogHeader className="p-6 bg-linear-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/20 dark:to-teal-950/20 border-b">
 					<DialogTitle className="text-xl font-bold text-foreground">
 						Pilih Resep untuk{" "}
 						<span className="text-primary">{patientName}</span>

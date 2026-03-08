@@ -85,7 +85,7 @@ export function MentorNoteForm({ slug }: MentorNoteFormProps) {
 						required
 					/>
 					<Select name="durationUnit" defaultValue="Hari" disabled={isPending}>
-						<SelectTrigger className="w-[110px]">
+						<SelectTrigger className="w-27.5">
 							<SelectValue placeholder="Satuan" />
 						</SelectTrigger>
 						<SelectContent>
@@ -103,7 +103,7 @@ export function MentorNoteForm({ slug }: MentorNoteFormProps) {
 					id="medicines"
 					name="medicines"
 					placeholder="Tulis resep/obat yang dianjurkan"
-					className="min-h-[80px]"
+					className="min-h-20"
 					disabled={isPending}
 				/>
 			</div>
@@ -114,7 +114,7 @@ export function MentorNoteForm({ slug }: MentorNoteFormProps) {
 					id="therapies"
 					name="therapies"
 					placeholder="Tulis terapi yang disarankan"
-					className="min-h-[80px]"
+					className="min-h-20"
 					disabled={isPending}
 				/>
 			</div>
@@ -125,7 +125,7 @@ export function MentorNoteForm({ slug }: MentorNoteFormProps) {
 					id="patientResponse"
 					name="patientResponse"
 					placeholder="Tulis respon pasien terhadap pengobatan/terapi"
-					className="min-h-[80px]"
+					className="min-h-20"
 					disabled={isPending}
 				/>
 			</div>

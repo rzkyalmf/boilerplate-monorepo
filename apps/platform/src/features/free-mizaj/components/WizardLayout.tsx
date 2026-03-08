@@ -56,7 +56,7 @@ export const WizardLayout = ({
 					</div>
 
 					<div className="flex items-center gap-4">
-						<div className="hidden md:flex items-center gap-4 min-w-[200px]">
+						<div className="hidden md:flex items-center gap-4 min-w-50">
 							<Progress value={progress} className="h-2 w-full" />
 							<span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
 								{Math.round(progress)}%
@@ -99,7 +99,7 @@ export const WizardLayout = ({
 							<Button
 								onClick={onNext}
 								disabled={isNextDisabled || isNextLoading}
-								className="gap-2 min-w-[120px] shadow-sm"
+								className="gap-2 min-w-30 shadow-sm"
 							>
 								{isNextLoading ? "Memproses..." : nextLabel}
 								{!isNextLoading && <ArrowRight className="w-4 h-4" />}

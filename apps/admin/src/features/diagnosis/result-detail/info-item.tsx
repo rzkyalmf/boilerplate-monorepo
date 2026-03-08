@@ -17,7 +17,7 @@ export const InfoItem = ({ label, value, icon: Icon }: InfoItemProps) => (
 			<span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
 				{label}
 			</span>
-			<span className="text-sm font-semibold text-foreground break-words">
+			<span className="text-sm font-semibold text-foreground wrap-break-word">
 				{value}
 			</span>
 		</div>

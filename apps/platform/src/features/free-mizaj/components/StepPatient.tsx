@@ -419,7 +419,7 @@ export const StepPatient = () => {
 											<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 										</Button>
 									</PopoverTrigger>
-									<PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
+									<PopoverContent className="w-(--radix-popover-trigger-width) p-0">
 										<Command>
 											<CommandInput placeholder="Cari penyakit..." />
 											<CommandList>
@@ -539,7 +539,7 @@ export const StepPatient = () => {
 												className="flex items-center justify-between text-xs border p-2 rounded-md bg-background"
 											>
 												<div className="flex items-center gap-2 truncate">
-													<FileText className="w-4 h-4 text-primary flex-shrink-0" />
+													<FileText className="w-4 h-4 text-primary shrink-0" />
 													<span className="truncate">{file.name}</span>
 												</div>
 												<button

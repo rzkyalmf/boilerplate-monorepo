@@ -8,7 +8,7 @@ export const AnalysisCard = ({ result }: { result: MizajResultSummary }) => {
 
 	return (
 		<Card className="border-none shadow-lg ring-1 ring-border/50 overflow-hidden">
-			<div className="bg-gradient-to-br from-emerald-50 via-teal-50 to-white dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-background p-6 border-b border-emerald-100 dark:border-emerald-900/50">
+			<div className="bg-linear-to-br from-emerald-50 via-teal-50 to-white dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-background p-6 border-b border-emerald-100 dark:border-emerald-900/50">
 				<div className="flex flex-col gap-4">
 					<div className="space-y-1.5">
 						<div className="flex items-center gap-2">
@@ -23,7 +23,7 @@ export const AnalysisCard = ({ result }: { result: MizajResultSummary }) => {
 					</div>
 
 					<div className="flex items-start gap-3 bg-white/80 dark:bg-black/40 p-4 rounded-xl border border-emerald-100/50 dark:border-emerald-900/30 backdrop-blur-sm shadow-sm">
-						<div className="p-2 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg flex-shrink-0 mt-0.5">
+						<div className="p-2 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg shrink-0 mt-0.5">
 							<Stethoscope className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
 						</div>
 						<div>
