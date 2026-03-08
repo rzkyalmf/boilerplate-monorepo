@@ -1,5 +1,5 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 import { CheckCircle2, FileText, Pill } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RenderHTML } from "./render-html";
 
 interface RecommendationsCardProps {

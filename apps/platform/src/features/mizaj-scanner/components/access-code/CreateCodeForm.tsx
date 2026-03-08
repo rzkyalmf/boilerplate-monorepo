@@ -1,7 +1,7 @@
+import { Button } from "@ithbi/ui/button";
+import { Input } from "@ithbi/ui/input";
+import { Label } from "@ithbi/ui/label";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useMe } from "@/features/auth/api/queries";
 import { useCreateFreeMizajCode } from "../../api/mutations";
 

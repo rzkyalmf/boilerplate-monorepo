@@ -3,8 +3,8 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+} from "@ithbi/ui/accordion";
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 
 export const AccessCodeInfo = () => {
 	return (

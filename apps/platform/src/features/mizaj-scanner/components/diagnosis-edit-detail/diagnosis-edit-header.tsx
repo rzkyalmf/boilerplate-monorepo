@@ -1,6 +1,6 @@
+import { Button } from "@ithbi/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Save } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 interface DiagnosisEditHeaderProps {
 	slug: string;

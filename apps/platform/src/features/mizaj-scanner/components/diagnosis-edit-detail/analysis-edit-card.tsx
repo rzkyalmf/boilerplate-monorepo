@@ -1,14 +1,14 @@
-import { Stethoscope } from "lucide-react";
-import { MinimalTiptapEditor } from "@/components/minimal-tiptap/minimal-tiptap";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
+import { Label } from "@ithbi/ui/label";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/components/ui/select";
+} from "@ithbi/ui/select";
+import { Stethoscope } from "lucide-react";
+import { MinimalTiptapEditor } from "@/components/minimal-tiptap/minimal-tiptap";
 import type { CategoryData, IndicationData } from "../../api/queries";
 import { JiwaDominantType } from "../../types";
 

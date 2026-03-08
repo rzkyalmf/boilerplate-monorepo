@@ -1,13 +1,8 @@
+import { Badge } from "@ithbi/ui/badge";
+import { Button, buttonVariants } from "@ithbi/ui/button";
+import { Card, CardContent, CardFooter, CardHeader } from "@ithbi/ui/card";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Clock, Lock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardFooter,
-	CardHeader,
-} from "@/components/ui/card";
+import { ArrowRight, BookOpen, Clock, Loader, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ClassAccessData } from "../api/queries";
 
@@ -33,7 +28,7 @@ export function PremiumClassCard({ data, href }: PremiumClassCardProps) {
 							{data.batchName}
 						</Badge>
 						{isBanned && (
-							<Badge variant="destructive" className="font-medium">
+							<Badge variant="destructive" className="font-medium text-white">
 								<Lock className="w-3 h-3 mr-1" />
 								Terkunci
 							</Badge>
@@ -91,6 +86,13 @@ export function PremiumClassCard({ data, href }: PremiumClassCardProps) {
 					</Link>
 				)}
 			</CardFooter>
+
+			{isBanned && (
+				<p className="text-sm mx-auto text-slate-500 mb-4 font-medium flex items-center">
+					<Loader className="w-4 h-4 mr-1.5 animate-spin" />
+					Admin sedang memeriksa akses ini
+				</p>
+			)}
 		</Card>
 	);
 }

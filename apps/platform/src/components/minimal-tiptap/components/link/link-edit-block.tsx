@@ -1,9 +1,9 @@
 import * as React from "react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Button } from "@ithbi/ui/button";
+import { Input } from "@ithbi/ui/input";
+import { Label } from "@ithbi/ui/label";
+import { Switch } from "@ithbi/ui/switch";
 import { cn } from "@/lib/utils";
 
 export interface LinkEditorProps extends React.HTMLAttributes<HTMLDivElement> {

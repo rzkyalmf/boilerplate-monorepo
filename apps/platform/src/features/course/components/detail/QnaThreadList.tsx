@@ -1,8 +1,8 @@
+import { Button } from "@ithbi/ui/button";
+import { Card } from "@ithbi/ui/card";
+import { Input } from "@ithbi/ui/input";
 import { Clock, MessageCircle, MessageSquare, Search } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import type { PremiumClassDetail, QnaThread } from "../../api/queries";
 import { CreateAnswersDialog } from "./CreateAnswersDialog";
 import { CreateQuestionForm } from "./CreateQuestionForm";

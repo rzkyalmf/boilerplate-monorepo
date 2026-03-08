@@ -1,5 +1,5 @@
+import { Skeleton } from "@ithbi/ui/skeleton";
 import { useEffect, useState } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useUpdateDiagnosis } from "../api/mutations";
 import {
 	type CategoryData,

@@ -1,3 +1,4 @@
+import { Button } from "@ithbi/ui/button";
 import {
 	ChevronLeft,
 	ChevronRight,
@@ -6,8 +7,6 @@ import {
 	ZoomOut,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-import { Button } from "@/components/ui/button";
 
 // Menggunakan versi 2.16.105 yang lebih stabil untuk penggunaan via CDN script tag
 const PDFJS_VERSION = "3.11.174";

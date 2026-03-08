@@ -1,8 +1,8 @@
+import { Button } from "@ithbi/ui/button";
+import { Input } from "@ithbi/ui/input";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CircleX, Eye, EyeOff, Lock, Mail, Phone, User } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/(auth)/_layout/register/")({
 	component: RouteComponent,

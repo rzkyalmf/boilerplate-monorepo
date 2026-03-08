@@ -1,18 +1,17 @@
-import { useState } from "react";
-import { toast } from "react-hot-toast";
-
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@ithbi/ui/avatar";
+import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { TextWithNewlineSpacing } from "@/components/ui/text-with-newline-spacing";
-import { Textarea } from "@/components/ui/textarea";
+} from "@ithbi/ui/dialog";
+import { Input } from "@ithbi/ui/input";
+import { Label } from "@ithbi/ui/label";
+import { TextWithNewlineSpacing } from "@ithbi/ui/text-with-newline-spacing";
+import { Textarea } from "@ithbi/ui/textarea";
+import { useState } from "react";
+import { toast } from "react-hot-toast";
 import { useMe } from "@/features/auth/api/queries";
 import { useCreateQnaAnswer } from "@/features/course/api/mutations";
 import type { QnaThread } from "@/features/course/api/queries";

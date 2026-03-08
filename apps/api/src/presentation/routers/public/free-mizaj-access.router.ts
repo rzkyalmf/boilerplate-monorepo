@@ -11,18 +11,24 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 	// Verify free diagnosis code (POST /api/v1/free-diagnosis/verify)
 	.post(
 		"/verify",
-		async ({ set, body }) => {
+		async ({ set, body, cookie: { diagnosisToken } }) => {
 			const { code } = body;
 
 			const result = await freeMizajAccessServices.verifyCode(code);
+
+			diagnosisToken.set({
+				value: result,
+				httpOnly: true,
+				path: "/",
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+			});
 
 			set.status = 200;
 			return {
 				status: "success",
 				message: "Kode valid",
-				data: {
-					token: result,
-				},
+				data: result,
 			};
 		},
 		{
@@ -35,6 +41,42 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 		},
 	)
 
+	.get(
+		"/me",
+		async ({ set, cookie: { diagnosisToken } }) => {
+			const value = diagnosisToken.value;
+
+			if (!value) {
+				set.status = 401;
+				throw new Error("Sesi tidak valid");
+			}
+
+			await freeMizajAccessServices.verifyAccessToken(value);
+
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Sesi valid",
+				data: {
+					code: value,
+				},
+			};
+		},
+		{
+			cookie: t.Cookie({
+				diagnosisToken: t.Optional(t.String()),
+			}),
+		},
+	)
+	.post("/logout", async ({ set, cookie: { diagnosisToken } }) => {
+		diagnosisToken.remove();
+		set.status = 200;
+		return {
+			status: "success",
+			message: "Logout berhasil",
+		};
+	})
+
 	.post(
 		"/diagnosis-question/submit",
 		async ({ body, set }) => {
@@ -42,6 +84,7 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 
 			const parsedAnswers = JSON.parse(body.answers);
 			const parsedFormData = JSON.parse(body.formData);
+			const parsedDiseases = JSON.parse(body.diseases);
 
 			// Hanya mendukung SOAL
 			if (method !== "SOAL") {
@@ -64,6 +107,8 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 						? Number(parsedFormData.childrenCount)
 						: null,
 				},
+
+				diseaseIds: parsedDiseases,
 
 				answers: parsedAnswers.map((a: Answer) => ({
 					questionId: a.questionId,
@@ -109,11 +154,18 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 					error: "Answers are required",
 				}),
 
-				tonguePhoto: t.File({
-					format: "image/*",
-					maxSize: 2 * 1024 * 1024, // 2MB
-					error: "Tongue photo must be an image and max 2MB",
+				diseases: t.String({
+					minLength: 1,
+					error: "Diseases are required",
 				}),
+
+				tonguePhoto: t.Optional(
+					t.File({
+						format: "image/*",
+						maxSize: 2 * 1024 * 1024, // 2MB
+						error: "Tongue photo must be an image and max 2MB",
+					}),
+				),
 
 				attachments: t.Optional(
 					t.Union([

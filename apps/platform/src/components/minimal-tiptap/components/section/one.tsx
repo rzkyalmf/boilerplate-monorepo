@@ -9,8 +9,8 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import type { toggleVariants } from "@/components/ui/toggle";
+} from "@ithbi/ui/dropdown-menu";
+import type { toggleVariants } from "@ithbi/ui/toggle";
 import { cn } from "@/lib/utils";
 
 import type { FormatAction } from "../../types";

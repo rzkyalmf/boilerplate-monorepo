@@ -1,5 +1,5 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 import { MessageCircle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ComplaintsCardProps {
 	complaint?: string | null;

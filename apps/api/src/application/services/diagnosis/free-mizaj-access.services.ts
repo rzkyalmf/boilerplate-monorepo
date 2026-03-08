@@ -33,11 +33,36 @@ export class FreeMizajAccessServices {
 				throw new NotFoundError("Kode tidak ditemukan");
 			}
 
+			if (record.points <= 0 && record.isActive === false) {
+				throw new InsufficientBalanceError(
+					"Kode sudah tidak aktif atau kode point telah habis",
+				);
+			}
+
 			const token = await this.jwt.signDiagnosis({
 				code,
 			});
 
 			return token;
+		} catch (error) {
+			if (error instanceof DBError) {
+				throw error;
+			}
+
+			throw error;
+		}
+	}
+
+	async verifyAccessToken(token: string) {
+		try {
+			const payload = await this.jwt.verifyDiagnosis(token);
+			const code = await this.freeMizajAccessRepo.getByCode(payload.code);
+
+			if (!code) {
+				throw new NotFoundError("Kode tidak ditemukan");
+			}
+
+			return code;
 		} catch (error) {
 			if (error instanceof DBError) {
 				throw error;

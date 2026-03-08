@@ -1,8 +1,5 @@
 import { Elysia, t } from "elysia";
-import {
-	freeMizajAccessServices,
-	pointTransactionServices,
-} from "../../../../application/instance.js";
+import { pointTransactionServices } from "../../../../application/instance.js";
 import { authMiddleware } from "../../../middleware/autorization.js";
 
 export const pointTransactionRouter = new Elysia({
@@ -56,7 +53,7 @@ export const pointTransactionRouter = new Elysia({
 		async ({ params, set }) => {
 			const { code } = params as { code: string };
 
-			await freeMizajAccessServices.verifyCode(code);
+			// await freeMizajAccessServices.verifyCode(code);
 
 			const transactions = await pointTransactionServices.getAllByCode(code);
 			set.status = 200;

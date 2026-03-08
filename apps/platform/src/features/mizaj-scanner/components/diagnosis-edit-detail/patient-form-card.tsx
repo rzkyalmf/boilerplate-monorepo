@@ -1,14 +1,14 @@
-import { User } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
+import { Input } from "@ithbi/ui/input";
+import { Label } from "@ithbi/ui/label";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/components/ui/select";
+} from "@ithbi/ui/select";
+import { User } from "lucide-react";
 import { PROVINCES } from "../../types";
 
 interface PatientFormCardProps {

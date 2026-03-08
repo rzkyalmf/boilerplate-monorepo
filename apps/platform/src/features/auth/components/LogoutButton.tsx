@@ -1,5 +1,5 @@
+import { Button } from "@ithbi/ui/button";
 import { LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useLogout } from "@/features/auth/api/mutations";
 
 type LogoutButtonProps = {

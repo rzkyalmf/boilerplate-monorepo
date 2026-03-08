@@ -1,6 +1,6 @@
+import { Skeleton } from "@ithbi/ui/skeleton";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
 
 interface VideoPlayerProps {
 	videoId: string;

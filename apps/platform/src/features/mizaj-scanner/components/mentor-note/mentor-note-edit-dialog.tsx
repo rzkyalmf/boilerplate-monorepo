@@ -1,22 +1,22 @@
-import { Loader2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from "@ithbi/ui/dialog";
+import { Input } from "@ithbi/ui/input";
+import { Label } from "@ithbi/ui/label";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+} from "@ithbi/ui/select";
+import { Textarea } from "@ithbi/ui/textarea";
+import { Loader2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useUpdateMentorNote } from "../../api/mutations";
 import type { MentorNoteData } from "../../api/queries";
 

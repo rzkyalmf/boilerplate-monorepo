@@ -1,14 +1,14 @@
-import { Activity, CheckCircle2, FileText, Loader2, Pill } from "lucide-react";
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@ithbi/ui/badge";
+import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@/components/ui/dialog";
+} from "@ithbi/ui/dialog";
+import { Activity, CheckCircle2, FileText, Loader2, Pill } from "lucide-react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useAssignFormula } from "../../api/mutations";
 import { useGetFormulasByFormId } from "../../api/queries";

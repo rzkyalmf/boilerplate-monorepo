@@ -1,5 +1,3 @@
-import { X } from "lucide-react";
-import { useState } from "react";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -10,8 +8,10 @@ import {
 	AlertDialogHeader,
 	AlertDialogTitle,
 	AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+} from "@ithbi/ui/alert-dialog";
+import { Button } from "@ithbi/ui/button";
+import { X } from "lucide-react";
+import { useState } from "react";
 import { useDeleteAttachment } from "@/features/mizaj-scanner/api/mutations";
 
 interface DeleteAttachmentButtonProps {

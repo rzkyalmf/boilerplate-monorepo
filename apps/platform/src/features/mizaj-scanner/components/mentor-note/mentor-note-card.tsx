@@ -1,6 +1,6 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ithbi/ui/tabs";
 import { MessageSquarePlus } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MentorNoteForm } from "./mentor-note-form";
 import { MentorNoteList } from "./mentor-note-list";
 

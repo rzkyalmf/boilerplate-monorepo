@@ -1,7 +1,7 @@
+import { Button } from "@ithbi/ui/button";
+import { Skeleton } from "@ithbi/ui/skeleton";
 import { Link } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useMe } from "@/features/auth/api/queries";
 import type { DiagnosisResultDetailData } from "../api/queries";
 import { AnalysisResultCard } from "./diagnosis-result-detail/analysis-result-card";

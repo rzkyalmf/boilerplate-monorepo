@@ -1,5 +1,5 @@
+import { Card, CardContent } from "@ithbi/ui/card";
 import { Activity, Info, Stethoscope } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { RenderHTML } from "./render-html";
 
 interface AnalysisResultCardProps {

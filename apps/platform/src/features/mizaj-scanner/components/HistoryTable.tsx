@@ -1,9 +1,9 @@
+import { Badge } from "@ithbi/ui/badge";
+import { Button } from "@ithbi/ui/button";
+import { DataTable } from "@ithbi/ui/data-table";
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, User } from "lucide-react";
 import { useCallback, useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/data-table/data-table";
 import { formatDate } from "@/lib/dates-format";
 
 import {

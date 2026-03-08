@@ -1,8 +1,6 @@
-import { Check, ChevronsUpDown, Stethoscope, X } from "lucide-react";
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@ithbi/ui/badge";
+import { Button } from "@ithbi/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 import {
 	Command,
 	CommandEmpty,
@@ -10,12 +8,10 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/components/ui/command";
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@ithbi/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@ithbi/ui/popover";
+import { Check, ChevronsUpDown, Stethoscope, X } from "lucide-react";
+import { useState } from "react";
 import type { DiseaseData } from "../../api/queries";
 
 interface DiseasesEditCardProps {

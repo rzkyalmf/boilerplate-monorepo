@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@ithbi/ui/button";
 import { useToggleLessonWatched } from "@/features/course/api/mutations";
 
 interface IsWatchedButtonProps {

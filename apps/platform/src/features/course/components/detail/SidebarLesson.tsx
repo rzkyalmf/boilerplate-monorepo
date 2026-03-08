@@ -1,11 +1,11 @@
-import { Link } from "@tanstack/react-router";
-import { CircleCheckBig, ShieldCheck } from "lucide-react";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@ithbi/ui/accordion";
+import { Link } from "@tanstack/react-router";
+import { CircleCheckBig, ShieldCheck } from "lucide-react";
 import type { ChapterDetail } from "@/features/course/api/queries";
 
 interface SidebarLessonProps {
@@ -105,11 +105,10 @@ export const SidebarLesson = ({
 											);
 										})}
 
-										{/* Tambahan: Link Ujian sebagai item list */}
 										<li>
 											{allWatched ? (
 												<Link
-													to={`/ujian/${classSlug}/${chapterSlug}` as never}
+													to={`/exam/${classSlug}/${chapterSlug}` as never}
 													className="lesson-item-exam"
 												>
 													<ShieldCheck className="w-4 h-4 text-green-500" />

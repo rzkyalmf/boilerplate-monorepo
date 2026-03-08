@@ -1,4 +1,4 @@
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@ithbi/ui/button";
 import { useOneEbook } from "@/features/ebook/api/queries";
 import { EbookPurchaseDialogButton } from "@/features/ebook/components/EbookPurchaseDialogButton";
 import { currencyFormat } from "@/lib/currency-format";

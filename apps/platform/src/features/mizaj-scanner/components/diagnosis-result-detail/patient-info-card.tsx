@@ -1,3 +1,4 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 import {
 	Baby,
 	Cloud,
@@ -10,7 +11,6 @@ import {
 	User,
 	UserCheck,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InfoItem } from "./info-item";
 
 interface PatientInfoCardProps {

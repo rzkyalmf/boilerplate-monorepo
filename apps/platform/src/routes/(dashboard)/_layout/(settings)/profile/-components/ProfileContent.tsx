@@ -42,7 +42,7 @@ export function ProfileContent() {
 						<div>
 							<h3 className="profile-content-title">Informasi Akun</h3>
 							<p className="profile-content-subtitle">
-								Detail akun Anda di ANB Academy
+								Detail akun Anda di ITHBI
 							</p>
 						</div>
 						<button type="button" className="profile-edit-btn">
@@ -74,7 +74,7 @@ export function ProfileContent() {
 							<span className="profile-label">Jenis Kelamin</span>
 							<div className="profile-input-wrapper">
 								<VenusAndMars className="profile-input-icon" />
-								<span className="profile-input-value">Ikhwan (Laki-laki)</span>
+								<span className="profile-input-value">....</span>
 							</div>
 						</div>
 

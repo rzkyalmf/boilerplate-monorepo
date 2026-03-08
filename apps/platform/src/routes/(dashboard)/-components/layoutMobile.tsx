@@ -1,8 +1,8 @@
+import { Button } from "@ithbi/ui/button";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, Menu, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { useMe } from "@/features/auth/api/queries";
 import { LogoutButton } from "@/features/auth/components/LogoutButton";
 import { type NavSection, navSections } from "@/types/dashboard-nav";

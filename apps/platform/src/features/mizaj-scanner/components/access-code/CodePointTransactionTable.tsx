@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/data-table/data-table";
+import { Badge } from "@ithbi/ui/badge";
+import { DataTable } from "@ithbi/ui/data-table";
 import { formatDate } from "@/lib/dates-format";
 import type { PointTransactionData } from "../../api/queries";
 

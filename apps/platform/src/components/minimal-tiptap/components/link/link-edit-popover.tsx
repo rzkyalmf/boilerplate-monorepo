@@ -7,8 +7,8 @@ import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@/components/ui/popover";
-import type { toggleVariants } from "@/components/ui/toggle";
+} from "@ithbi/ui/popover";
+import type { toggleVariants } from "@ithbi/ui/toggle";
 
 import { ToolbarButton } from "../toolbar-button";
 import { LinkEditBlock } from "./link-edit-block";

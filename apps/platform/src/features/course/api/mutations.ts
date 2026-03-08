@@ -128,3 +128,85 @@ export const useToggleLessonWatched = () => {
 		},
 	});
 };
+
+export const useSubmitExam = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: async ({
+			examId,
+			answers,
+		}: {
+			examId: string;
+			answers: Array<{ questionId: string; choiceId: string }>;
+		}) => {
+			const { data, error } = await api.api.v1["exam-submission"].post({
+				examId,
+				answers,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					(error.value ? String(error.value) : undefined);
+				throw new Error(message ?? "Gagal mengirim jawaban ujian");
+			}
+
+			return data.data;
+		},
+		onSuccess: (_data, variables) => {
+			queryClient.invalidateQueries({
+				queryKey: ["exam-submission", variables.examId],
+			});
+			toast.success("Hasil ujian berhasil dikirim");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useRequestPremiumClassAccess = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: async ({
+			email,
+			batchPremiumClassId,
+			paymentPlan,
+			installmentMonths,
+		}: {
+			email: string;
+			batchPremiumClassId: string;
+			paymentPlan: "FULL" | "INSTALLMENT";
+			installmentMonths?: number;
+		}) => {
+			const { data, error } = await api.api.v1["transactions-premium-class"][
+				"admin-create-by-email"
+			].post({
+				email,
+				batchPremiumClassId,
+				paymentPlan,
+				installmentMonths,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					(error.value ? String(error.value) : undefined);
+				throw new Error(message ?? "Gagal mengajukan permintaan akses");
+			}
+
+			return data;
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["class-access"],
+			});
+			toast.success("Permintaan akses berhasil dikirim");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};

@@ -1,11 +1,9 @@
-import { Edit2, Loader2, MessageSquare, Pill, Trash2 } from "lucide-react";
-import { useState } from "react";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@ithbi/ui/accordion";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -16,9 +14,11 @@ import {
 	AlertDialogHeader,
 	AlertDialogTitle,
 	AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+} from "@ithbi/ui/alert-dialog";
+import { Badge } from "@ithbi/ui/badge";
+import { Button } from "@ithbi/ui/button";
+import { Edit2, Loader2, MessageSquare, Pill, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { formatDate } from "@/lib/dates-format";
 import { useDeleteMentorNote } from "../../api/mutations";
 import { type MentorNoteData, useGetMentorNotes } from "../../api/queries";

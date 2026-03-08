@@ -1,6 +1,6 @@
+import { Badge } from "@ithbi/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 import { Activity } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormulaSelectionDialog } from "./formula-selection-dialog";
 
 interface DiseasesCardProps {

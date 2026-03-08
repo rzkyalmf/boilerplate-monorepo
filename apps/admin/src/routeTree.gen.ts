@@ -9,50 +9,183 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/_layout'
+import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
+import { Route as dashboardLayoutIndexRouteImport } from './routes/(dashboard)/_layout/index'
+import { Route as dashboardLayoutUsersIndexRouteImport } from './routes/(dashboard)/_layout/users/index'
+import { Route as dashboardLayoutSettingsIndexRouteImport } from './routes/(dashboard)/_layout/settings/index'
+import { Route as dashboardLayoutCoursesIndexRouteImport } from './routes/(dashboard)/_layout/courses/index'
+import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
 
-const IndexRoute = IndexRouteImport.update({
+const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
+  id: '/(dashboard)/_layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authLayoutRoute = authLayoutRouteImport.update({
+  id: '/(auth)/_layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const dashboardLayoutIndexRoute = dashboardLayoutIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardLayoutUsersIndexRoute =
+  dashboardLayoutUsersIndexRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutSettingsIndexRoute =
+  dashboardLayoutSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesIndexRoute =
+  dashboardLayoutCoursesIndexRouteImport.update({
+    id: '/courses/',
+    path: '/courses/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => authLayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof dashboardLayoutIndexRoute
+  '/login/': typeof authLayoutLoginIndexRoute
+  '/courses/': typeof dashboardLayoutCoursesIndexRoute
+  '/settings/': typeof dashboardLayoutSettingsIndexRoute
+  '/users/': typeof dashboardLayoutUsersIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof dashboardLayoutIndexRoute
+  '/login': typeof authLayoutLoginIndexRoute
+  '/courses': typeof dashboardLayoutCoursesIndexRoute
+  '/settings': typeof dashboardLayoutSettingsIndexRoute
+  '/users': typeof dashboardLayoutUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/(auth)/_layout': typeof authLayoutRouteWithChildren
+  '/(dashboard)/_layout': typeof dashboardLayoutRouteWithChildren
+  '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
+  '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
+  '/(dashboard)/_layout/courses/': typeof dashboardLayoutCoursesIndexRoute
+  '/(dashboard)/_layout/settings/': typeof dashboardLayoutSettingsIndexRoute
+  '/(dashboard)/_layout/users/': typeof dashboardLayoutUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/login/' | '/courses/' | '/settings/' | '/users/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/login' | '/courses' | '/settings' | '/users'
+  id:
+    | '__root__'
+    | '/(auth)/_layout'
+    | '/(dashboard)/_layout'
+    | '/(dashboard)/_layout/'
+    | '/(auth)/_layout/login/'
+    | '/(dashboard)/_layout/courses/'
+    | '/(dashboard)/_layout/settings/'
+    | '/(dashboard)/_layout/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  authLayoutRoute: typeof authLayoutRouteWithChildren
+  dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/(dashboard)/_layout': {
+      id: '/(dashboard)/_layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof dashboardLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/_layout': {
+      id: '/(auth)/_layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(dashboard)/_layout/': {
+      id: '/(dashboard)/_layout/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof dashboardLayoutIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/users/': {
+      id: '/(dashboard)/_layout/users/'
+      path: '/users'
+      fullPath: '/users/'
+      preLoaderRoute: typeof dashboardLayoutUsersIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/settings/': {
+      id: '/(dashboard)/_layout/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof dashboardLayoutSettingsIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/': {
+      id: '/(dashboard)/_layout/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof dashboardLayoutCoursesIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(auth)/_layout/login/': {
+      id: '/(auth)/_layout/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof authLayoutLoginIndexRouteImport
+      parentRoute: typeof authLayoutRoute
     }
   }
 }
 
+interface authLayoutRouteChildren {
+  authLayoutLoginIndexRoute: typeof authLayoutLoginIndexRoute
+}
+
+const authLayoutRouteChildren: authLayoutRouteChildren = {
+  authLayoutLoginIndexRoute: authLayoutLoginIndexRoute,
+}
+
+const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
+  authLayoutRouteChildren,
+)
+
+interface dashboardLayoutRouteChildren {
+  dashboardLayoutIndexRoute: typeof dashboardLayoutIndexRoute
+  dashboardLayoutCoursesIndexRoute: typeof dashboardLayoutCoursesIndexRoute
+  dashboardLayoutSettingsIndexRoute: typeof dashboardLayoutSettingsIndexRoute
+  dashboardLayoutUsersIndexRoute: typeof dashboardLayoutUsersIndexRoute
+}
+
+const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
+  dashboardLayoutIndexRoute: dashboardLayoutIndexRoute,
+  dashboardLayoutCoursesIndexRoute: dashboardLayoutCoursesIndexRoute,
+  dashboardLayoutSettingsIndexRoute: dashboardLayoutSettingsIndexRoute,
+  dashboardLayoutUsersIndexRoute: dashboardLayoutUsersIndexRoute,
+}
+
+const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
+  dashboardLayoutRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  authLayoutRoute: authLayoutRouteWithChildren,
+  dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

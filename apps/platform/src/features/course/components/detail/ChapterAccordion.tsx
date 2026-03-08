@@ -1,11 +1,11 @@
-import { Link } from "@tanstack/react-router";
-import { PlayCircle } from "lucide-react";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@ithbi/ui/accordion";
+import { Link } from "@tanstack/react-router";
+import { PlayCircle } from "lucide-react";
 import type { ChapterDetail } from "../../api/queries";
 
 interface ChapterAccordionProps {

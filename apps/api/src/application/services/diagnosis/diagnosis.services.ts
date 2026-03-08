@@ -41,11 +41,11 @@ interface SubmitDiagnosisRequest {
 		questionId: string;
 		choiceId: string;
 	}[];
+	diseaseIds?: string[];
 	method: string;
 	token: string;
-	tonguePhoto: File;
+	tonguePhoto?: File;
 	attachments?: File | File[];
-	diseaseIds?: string[];
 }
 
 @injectable()
