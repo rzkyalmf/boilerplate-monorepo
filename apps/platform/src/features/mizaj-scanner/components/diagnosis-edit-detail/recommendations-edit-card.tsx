@@ -1,8 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
 import { Input } from "@ithbi/ui/input";
 import { Label } from "@ithbi/ui/label";
+import { MinimalTiptapEditor } from "@ithbi/ui/minimal-tiptap";
 import { Pill } from "lucide-react";
-import { MinimalTiptapEditor } from "@/components/minimal-tiptap/minimal-tiptap";
 
 interface RecommendationsEditCardProps {
 	diseaseFormulas: string;

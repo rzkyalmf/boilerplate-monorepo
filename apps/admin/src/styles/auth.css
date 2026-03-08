@@ -1,0 +1,41 @@
+@layer components {
+	.auth-layout {
+		@apply min-h-screen flex flex-col px-4;
+	}
+
+	.auth-layout-main {
+		@apply flex-1 flex flex-col items-center justify-center;
+	}
+
+	.auth-card {
+		@apply w-full max-w-sm rounded-xl bg-white p-8 shadow-sm hover:shadow-emerald-200 space-y-5;
+	}
+
+	.auth-header {
+		@apply flex items-center justify-between;
+	}
+
+	.auth-body {
+		@apply space-y-4;
+	}
+
+	.auth-footer {
+		@apply flex items-center justify-center;
+	}
+
+	.auth-separator {
+		@apply relative;
+	}
+
+	.auth-separator-line-wrapper {
+		@apply absolute inset-0 flex items-center;
+	}
+
+	.auth-separator-line {
+		@apply w-full border-t border-gray-300;
+	}
+
+	.auth-separator-text-wrapper {
+		@apply relative flex justify-center;
+	}
+}

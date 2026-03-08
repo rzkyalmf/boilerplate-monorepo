@@ -1,6 +1,6 @@
+import { Button } from "@ithbi/ui/button";
 import { useRouter } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { Button } from "../ui/button";
 
 export const BackButton = () => {
 	const router = useRouter();

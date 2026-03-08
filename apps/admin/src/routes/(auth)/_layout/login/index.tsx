@@ -1,7 +1,9 @@
-import { Button, Input } from "@ithbi/ui";
+import { Button } from "@ithbi/ui/button";
+import { Input } from "@ithbi/ui/input";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CircleX, Eye, EyeOff, Lock, Mail } from "lucide-react";
-import { type ChangeEvent, useState } from "react";
+import { useState } from "react";
+import { useLogin } from "@/features/auth/api/mutations";
 
 export const Route = createFileRoute("/(auth)/_layout/login/")({
 	component: RouteComponent,
@@ -12,16 +14,19 @@ function RouteComponent() {
 	const [password, setPassword] = useState("");
 	const [showPassword, setShowPassword] = useState(false);
 
+	const submitLogin = useLogin();
+
 	function handleSubmitForm(event: React.FormEvent) {
 		event.preventDefault();
+		submitLogin.mutate({ email, password });
 	}
 
 	return (
 		<>
 			<section className="auth-header">
 				<div>
-					<h1 className="text-2xl font-semibold text-gray-700">Masuk Admin</h1>
-					<p className="text-gray-600">Masuk untuk mengelola aplikasi.</p>
+					<h1 className="text-2xl font-semibold text-gray-700">Masuk</h1>
+					<p className="text-gray-600">Masuk ke akun kamu!</p>
 				</div>
 
 				<div>
@@ -36,20 +41,18 @@ function RouteComponent() {
 			</section>
 
 			<section className="auth-body">
-				<form onSubmit={handleSubmitForm} className="space-y-3">
+				<form onSubmit={handleSubmitForm} className="space-y-2">
 					<div className="relative">
 						<Mail
 							className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 transform text-gray-400"
 							size={20}
 						/>
 						<Input
-							className="pl-11 pr-3 h-11 text-sm text-gray-700 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100"
+							className="pl-11"
 							name="email"
 							placeholder="Email"
 							value={email}
-							onChange={(event: ChangeEvent<HTMLInputElement>) =>
-								setEmail(event.target.value)
-							}
+							onChange={(event) => setEmail(event.target.value)}
 						/>
 					</div>
 
@@ -59,14 +62,12 @@ function RouteComponent() {
 							size={20}
 						/>
 						<Input
-							className="pl-11 pr-10 h-11 text-sm text-gray-700 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100"
+							className="pl-11 pr-10 "
 							name="password"
 							placeholder="Password"
 							type={showPassword ? "text" : "password"}
 							value={password}
-							onChange={(event: ChangeEvent<HTMLInputElement>) =>
-								setPassword(event.target.value)
-							}
+							onChange={(event) => setPassword(event.target.value)}
 						/>
 
 						<button
@@ -81,10 +82,10 @@ function RouteComponent() {
 
 					<Button
 						type="submit"
-						className="w-full h-11"
+						className="w-full"
 						disabled={!email || !password}
 					>
-						Masuk
+						{submitLogin.isPending ? "Sedang masuk..." : "Masuk"}
 					</Button>
 
 					<div>
@@ -96,6 +97,23 @@ function RouteComponent() {
 						</a>
 					</div>
 				</form>
+
+				{submitLogin.isError && (
+					<p className="text-red-500 text-sm font-light">
+						{submitLogin.error?.message}
+					</p>
+				)}
+
+				<div className="auth-separator">
+					<div className="auth-separator-line-wrapper">
+						<div className="auth-separator-line" />
+					</div>
+					<div className="auth-separator-text-wrapper">
+						<span className="bg-white px-2 text-gray-300 text-sm font-light">
+							Atau
+						</span>
+					</div>
+				</div>
 			</section>
 		</>
 	);

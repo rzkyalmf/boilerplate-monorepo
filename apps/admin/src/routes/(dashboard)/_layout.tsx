@@ -4,14 +4,24 @@ import {
 	Outlet,
 	useRouterState,
 } from "@tanstack/react-router";
+import { protectPath } from "@/features/auth/api/protectPath";
+import { useMe } from "@/features/auth/api/queries";
+import { LogoutButton } from "@/features/auth/components/LogoutButton";
 import { adminNavSections } from "@/types/admin-nav";
+import { LayoutMobile } from "./-components/layoutMobile";
 
 export const Route = createFileRoute("/(dashboard)/_layout")({
+	beforeLoad: () => protectPath(),
 	component: RouteComponent,
 });
 
 function RouteComponent() {
 	const { location } = useRouterState();
+	const { data: userRes } = useMe();
+	const user = userRes?.data;
+
+	const displayName = user?.name ?? "Admin";
+	const displayEmail = user?.email ?? "admin@example.com";
 
 	return (
 		<main>
@@ -35,8 +45,12 @@ function RouteComponent() {
 										{section.items.map((item) => {
 											const isActive =
 												location.pathname === item.to ||
+												location.pathname === `/dashboard${item.to}` ||
 												(item.to !== "/" &&
-													location.pathname.startsWith(`${item.to}/`));
+													(location.pathname.startsWith(`${item.to}/`) ||
+														location.pathname.startsWith(
+															`/dashboard${item.to}/`,
+														)));
 
 											const Icon = item.icon;
 
@@ -61,8 +75,20 @@ function RouteComponent() {
 							))}
 						</nav>
 
-						<div className="dashboard-sidebar-footer text-center text-xs text-gray-500">
-							Admin Console
+						<div className="dashboard-sidebar-footer">
+							<div className="text-center">
+								<img
+									src="/avatar.png"
+									alt="avatar"
+									className="h-12 w-12 mx-auto my-3 rounded-full object-cover"
+								/>
+								<p className="text-sm font-semibold text-gray-800">
+									{displayName}
+								</p>
+								<p className="text-xs text-gray-500">{displayEmail}</p>
+							</div>
+
+							<LogoutButton className="w-full justify-between gap-2 text-gray-700" />
 						</div>
 					</aside>
 
@@ -75,50 +101,9 @@ function RouteComponent() {
 			</div>
 
 			<div className="md:hidden">
-				<div className="min-h-screen bg-muted p-4">
-					<div className="mb-4 flex items-center justify-between">
-						<img
-							src="/favicon.ico"
-							alt="logo"
-							className="h-10 w-10 object-contain"
-						/>
-						<span className="text-sm font-semibold text-gray-700">
-							Admin Console
-						</span>
-					</div>
-
-					<nav className="mb-4 grid grid-cols-2 gap-2">
-						{adminNavSections.flatMap((section) =>
-							section.items.map((item) => {
-								const isActive =
-									location.pathname === item.to ||
-									(item.to !== "/" &&
-										location.pathname.startsWith(`${item.to}/`));
-								const Icon = item.icon;
-
-								return (
-									<Link
-										key={`mobile-${item.to}`}
-										to={item.to as never}
-										className={[
-											"flex items-center gap-2 rounded-lg border px-3 py-2 text-sm",
-											isActive
-												? "border-emerald-200 bg-emerald-50 text-emerald-700"
-												: "border-gray-200 bg-white text-gray-600",
-										].join(" ")}
-									>
-										<Icon className="h-4 w-4" />
-										<span>{item.label}</span>
-									</Link>
-								);
-							}),
-						)}
-					</nav>
-
-					<section className="rounded-lg bg-white p-4 shadow-sm">
-						<Outlet />
-					</section>
-				</div>
+				<LayoutMobile>
+					<Outlet />
+				</LayoutMobile>
 			</div>
 		</main>
 	);

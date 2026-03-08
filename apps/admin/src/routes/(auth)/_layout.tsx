@@ -1,6 +1,8 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { redirectIfAuthenticated } from "@/features/auth/api/protectPath";
 
 export const Route = createFileRoute("/(auth)/_layout")({
+	beforeLoad: () => redirectIfAuthenticated(),
 	component: LayoutComponent,
 });
 

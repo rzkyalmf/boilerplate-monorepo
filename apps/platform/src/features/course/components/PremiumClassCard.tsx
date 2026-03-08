@@ -89,7 +89,7 @@ export function PremiumClassCard({ data, href }: PremiumClassCardProps) {
 
 			{isBanned && (
 				<p className="text-sm mx-auto text-slate-500 mb-4 font-medium flex items-center">
-					<Loader className="w-4 h-4 mr-1.5 animate-spin" />
+					<Loader className="w-4 h-4 mr-1.5 animate-spin " />
 					Admin sedang memeriksa akses ini
 				</p>
 			)}
