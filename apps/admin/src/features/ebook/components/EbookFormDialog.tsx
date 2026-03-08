@@ -84,7 +84,7 @@ export function EbookFormDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[560px]">
+			<DialogContent className="sm:max-w-140">
 				<DialogHeader>
 					<DialogTitle className="text-center text-2xl">
 						{mode === "create" ? "Tambah Ebook" : "Edit Ebook"}

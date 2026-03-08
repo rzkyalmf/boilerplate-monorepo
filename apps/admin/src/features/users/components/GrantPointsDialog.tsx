@@ -41,7 +41,7 @@ export function GrantPointsDialog({ email }: GrantPointsDialogProps) {
 					Tambah Poin
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="sm:max-w-[420px]">
+			<DialogContent className="sm:max-w-105">
 				<DialogHeader>
 					<DialogTitle className="text-center text-xl">Tambah Poin</DialogTitle>
 				</DialogHeader>

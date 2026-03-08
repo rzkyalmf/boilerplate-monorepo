@@ -29,7 +29,7 @@ export function UsersSearchSection() {
 		<div className="w-full space-y-6">
 			<form
 				onSubmit={handleSubmit}
-				className="flex max-w-[720px] mx-auto flex-col sm:flex-row gap-3"
+				className="flex max-w-180 mx-auto flex-col sm:flex-row gap-3"
 			>
 				<Input
 					name="email"

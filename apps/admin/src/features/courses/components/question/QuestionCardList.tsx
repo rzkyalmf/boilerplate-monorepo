@@ -23,7 +23,7 @@ export function QuestionCardList({
 	return (
 		<div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2">
 			{data.map((item, index) => (
-				<Card key={item.id} className="mx-auto w-full max-w-[520px]">
+				<Card key={item.id} className="mx-auto w-full max-w-130">
 					<CardHeader>
 						<CardTitle className="text-base font-semibold text-gray-800">
 							Soal #{index + 1}

@@ -76,7 +76,7 @@ export function QuestionFormDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[520px]">
+			<DialogContent className="sm:max-w-130">
 				<DialogHeader>
 					<DialogTitle className="text-center text-xl">
 						Edit Pertanyaan

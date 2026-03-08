@@ -114,7 +114,7 @@ export function CourseFormDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[480px]">
+			<DialogContent className="sm:max-w-120">
 				<DialogHeader>
 					<DialogTitle className="text-center text-2xl">{title}</DialogTitle>
 				</DialogHeader>
