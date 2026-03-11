@@ -57,7 +57,7 @@ export const CreateAnswersDialog = ({
 				title={fileName}
 			>
 				<span className="inline-block w-3.5 h-3.5 text-gray-400">📎</span>
-				<span className="truncate max-w-[180px]">{label}</span>
+				<span className="truncate max-w-45">{label}</span>
 			</a>
 		);
 	};
@@ -94,7 +94,7 @@ export const CreateAnswersDialog = ({
 								</div>
 							</div>
 
-							<div className="mt-2 whitespace-pre-line break-words leading-[1.6]">
+							<div className="mt-2 whitespace-pre-line wrap-break-word leading-[1.6]">
 								<TextWithNewlineSpacing
 									text={thread.content || "(kosong)"}
 									maxLength={200}

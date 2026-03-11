@@ -61,9 +61,9 @@ export function ChapterAccordion({
 											to={
 												`/${basePath}/${classSlug}/${chapterSlug}/${lesson.slug}` as never
 											}
-											className="flex items-center gap-3 p-4 hover:bg-emerald-50 transition-colors w-full text-left relative z-10 cursor-pointer block"
+											className="flex items-center gap-3 p-4 hover:bg-emerald-50 transition-colors w-full text-left relative z-10 cursor-pointer"
 										>
-											<div className="flex-shrink-0">
+											<div className="shrink-0">
 												<PlayCircle className="w-5 h-5 text-emerald-600" />
 											</div>
 											<div className="flex-1 min-w-0">

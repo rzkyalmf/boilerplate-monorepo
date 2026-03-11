@@ -68,7 +68,7 @@ export const CreateQuestionForm = ({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[580px]">
+			<DialogContent className="sm:max-w-145">
 				<DialogHeader>
 					<DialogTitle className="text-center text-2xl">
 						Buat Pertanyaan
