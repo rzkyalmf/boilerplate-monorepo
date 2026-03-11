@@ -29,24 +29,25 @@ export const StepMethod = () => {
 		description,
 		icon,
 		features,
+		disabled,
 	}: {
 		value: DiagnosisMethod;
 		title: string;
 		description: string;
 		icon: React.ReactNode;
 		features: string[];
+		disabled?: boolean;
 	}) => {
 		const isSelected = method === value;
 
 		return (
 			<Card
-				onClick={() => selectMethod(value)}
-				className={`cursor-pointer transition-all duration-200 border relative overflow-hidden
-          ${
-						isSelected
-							? "border-emerald-600 border-2"
-							: "border-border hover:border-primary/50 hover:shadow-md"
-					}`}
+				onClick={disabled ? undefined : () => selectMethod(value)}
+				className={`transition-all duration-200 border relative overflow-hidden ${
+					disabled
+						? "cursor-not-allowed opacity-60"
+						: "cursor-pointer hover:border-primary/50 hover:shadow-md"
+				} ${isSelected ? "border-emerald-600 border-2" : "border-border"}`}
 			>
 				{/* Radio Indicator */}
 				<div className="absolute top-3 right-3">
@@ -89,7 +90,7 @@ export const StepMethod = () => {
 			<MethodCard
 				value="SOAL"
 				title="Kuesioner Gejala"
-				description="Metode Tanya Jawab (Anamnesa)"
+				description="Metode Tanya Jawab"
 				icon={<ClipboardList className="w-8 h-8 text-blue-600" />}
 				features={[
 					"Cocok untuk diagnosis jarak jauh",
@@ -103,6 +104,7 @@ export const StepMethod = () => {
 				title="Diagnosis Tensi"
 				description="Analisis Tekanan Darah & Nadi"
 				icon={<Stethoscope className="w-8 h-8 text-red-600" />}
+				disabled
 				features={[
 					"Memerlukan alat tensimeter",
 					"Lebih akurat untuk kondisi fisik",
