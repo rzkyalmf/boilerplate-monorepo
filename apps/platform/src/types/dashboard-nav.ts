@@ -64,8 +64,8 @@ export const navSections: NavSection[] = [
 		title: "Mizaj Scanner",
 		items: [
 			{
-				to: "/mizaj-analisis-scanner",
-				label: "Mizaj Analisis Scanner",
+				to: "/mizaj-scanner",
+				label: "Mizaj Scanner",
 				icon: Stethoscope,
 			},
 			{

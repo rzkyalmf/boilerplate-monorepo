@@ -25,8 +25,8 @@ function RouteComponent() {
 		<>
 			<section className="auth-header">
 				<div>
-					<h1 className="text-2xl font-semibold text-gray-700">Masuk</h1>
-					<p className="text-gray-600">Masuk ke akun kamu!</p>
+					<h1 className="text-2xl font-semibold text-gray-700">Admin</h1>
+					<p className="text-gray-600">Login khusus Admin ITHBI!</p>
 				</div>
 
 				<div>
@@ -87,15 +87,6 @@ function RouteComponent() {
 					>
 						{submitLogin.isPending ? "Sedang masuk..." : "Masuk"}
 					</Button>
-
-					<div>
-						<a
-							href="/lupa-password"
-							className="block text-gray-500 hover:text-emerald-600 font-light"
-						>
-							Lupa Password?
-						</a>
-					</div>
 				</form>
 
 				{submitLogin.isError && (
@@ -103,17 +94,6 @@ function RouteComponent() {
 						{submitLogin.error?.message}
 					</p>
 				)}
-
-				<div className="auth-separator">
-					<div className="auth-separator-line-wrapper">
-						<div className="auth-separator-line" />
-					</div>
-					<div className="auth-separator-text-wrapper">
-						<span className="bg-white px-2 text-gray-300 text-sm font-light">
-							Atau
-						</span>
-					</div>
-				</div>
 			</section>
 		</>
 	);

@@ -3,6 +3,7 @@ import * as argon2 from "argon2";
 import { NotFoundError } from "elysia";
 import { inject, injectable } from "inversify";
 import "reflect-metadata";
+import { EbookPurchaseStatus } from "../../../../generated/prisma/client.js";
 import { AutorizationError } from "../../../infrastructure/entity/errors.js";
 import { TYPES } from "../../../infrastructure/entity/injection-tokens.js";
 import type { IAffiliateCode } from "../../../infrastructure/entity/interfaces/affiliate/affiliate-code.interface.js";
@@ -10,11 +11,16 @@ import type {
 	ICodeOtp,
 	ITokenBlacklist,
 } from "../../../infrastructure/entity/interfaces/auth/otp.interface.js";
+import type { IPremiumClass } from "../../../infrastructure/entity/interfaces/course/premium-class.interface.js";
+import type { IDiagnosisForm } from "../../../infrastructure/entity/interfaces/diagnosis/diagnosis-form.interface.js";
+import type { IEbook } from "../../../infrastructure/entity/interfaces/ebook/ebook.interface.js";
+import type { IEbookPurchase } from "../../../infrastructure/entity/interfaces/ebook/ebook-purchase.interface.js";
 import type { IUser } from "../../../infrastructure/entity/interfaces/user/user.interface.js";
 import type { IEmailService } from "../../communications/mail/interfaces/email.interface.js";
 import { generateRandomCode } from "../../helpers/crypto/crypto.helpers.js";
 import { JWTError } from "../../security/jwt/errors/jwt.error.js";
 import type { IJWT } from "../../security/jwt/interfaces/jwt.interface.js";
+import { PremiumClassAccessServices } from "../course/premium-class/premium-class-access.services.js";
 
 @injectable()
 export class AuthServices {
@@ -25,6 +31,13 @@ export class AuthServices {
 		@inject(TYPES.jwt) private jwt: IJWT,
 		@inject(TYPES.tokenBlacklist) private tokenBlacklist: ITokenBlacklist,
 		@inject(TYPES.affiliateCodeRepo) private affiliateCodeRepo: IAffiliateCode,
+		@inject(TYPES.premiumClassRepo) private premiumClassRepo: IPremiumClass,
+		@inject(TYPES.ebookRepo) private ebookRepo: IEbook,
+		@inject(TYPES.ebookPurchaseRepo) private ebookPurchaseRepo: IEbookPurchase,
+		@inject(TYPES.diagnosisFormRepo)
+		private diagnosisFormRepo: IDiagnosisForm,
+		@inject(PremiumClassAccessServices)
+		private premiumClassAccessServices: PremiumClassAccessServices,
 	) {}
 
 	async registerUser(
@@ -156,6 +169,7 @@ export class AuthServices {
 
 			return {
 				token,
+				role: user.role,
 			};
 		} catch (error) {
 			if (error instanceof NotFoundError) {
@@ -185,6 +199,84 @@ export class AuthServices {
 				throw new AutorizationError("Verification Error");
 			}
 			throw error;
+		}
+	}
+
+	async getMeProfile(token: string) {
+		try {
+			const user = await this.verifyAccessToken(token);
+			const classAccesses =
+				await this.premiumClassAccessServices.getAllWithUserId(user.id);
+			const classCounts = classAccesses.reduce<{
+				mainClass: number;
+				practicumClass: number;
+				additionalClass: number;
+				totalClass: number;
+			}>(
+				(acc, access) => {
+					const typeClass = (access.typeClass ?? "").toLowerCase();
+					if (typeClass === "intensif") acc.mainClass += 1;
+					if (typeClass === "praktikum") acc.practicumClass += 1;
+					if (typeClass === "tambahan") acc.additionalClass += 1;
+					acc.totalClass += 1;
+					return acc;
+				},
+				{
+					mainClass: 0,
+					practicumClass: 0,
+					additionalClass: 0,
+					totalClass: 0,
+				},
+			);
+
+			const ebookPurchases = await this.ebookPurchaseRepo.getAll({
+				userId: user.id,
+				status: EbookPurchaseStatus.APPROVED,
+			});
+			const patientCount = await this.diagnosisFormRepo.countByUserId(user.id);
+
+			return {
+				user,
+				classCounts,
+				ebookCount: ebookPurchases.length,
+				patientCount,
+			};
+		} catch (error) {
+			if (error instanceof AutorizationError) {
+				throw error;
+			}
+			throw error;
+		}
+	}
+
+	async getAdminSummary(token: string) {
+		try {
+			const user = await this.verifyAccessToken(token);
+			if (user.role !== "ADMIN") {
+				throw new AutorizationError("Admin access required");
+			}
+
+			const [totalClasses, totalActiveUsers, totalPatients, totalEbooks] =
+				await Promise.all([
+					this.premiumClassRepo.countAll(),
+					this.userRepo.countActive(),
+					this.diagnosisFormRepo.countAll(),
+					this.ebookRepo.countAll(),
+				]);
+
+			return {
+				user,
+				stats: {
+					totalClasses,
+					totalActiveUsers,
+					totalPatients,
+					totalEbooks,
+				},
+			};
+		} catch (error) {
+			if (error instanceof AutorizationError) {
+				throw error;
+			}
 		}
 	}
 
@@ -292,6 +384,7 @@ export class AuthServices {
 			if (error instanceof JWTError) {
 				throw new AutorizationError("Verification Error");
 			}
+			throw error;
 		}
 	}
 }

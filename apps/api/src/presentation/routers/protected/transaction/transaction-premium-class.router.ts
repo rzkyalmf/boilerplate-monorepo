@@ -33,19 +33,6 @@ export const transactionPremiumClassRouter = new Elysia({
 		};
 	})
 
-	// Routes get one transaction (/api/v1/transactions-premium-class/:id)
-	.get("/:id", async ({ params, set }) => {
-		const transactions = await transactionPremiumClassServices.getOne(
-			params.id,
-		);
-		set.status = 200;
-		return {
-			status: "success",
-			message: "Success get one transactions",
-			data: transactions,
-		};
-	})
-
 	// Routes get banned transactions by premiumClassId (ADMIN only)
 	.get(
 		"/banned/:premiumClassId",
@@ -76,6 +63,85 @@ export const transactionPremiumClassRouter = new Elysia({
 			}),
 		},
 	)
+
+	// Admin get transaction by email for a class
+	.get(
+		"/admin-by-email",
+		async ({ query, Role, set }) => {
+			if (Role !== "ADMIN") {
+				set.status = 403;
+				return {
+					status: "error",
+					message: "Kamu tidak punya akses melihat data ini",
+				};
+			}
+
+			const { email, premiumClassId } = query;
+			const data =
+				await transactionPremiumClassServices.getByEmailAndPremiumClassId(
+					email,
+					premiumClassId,
+				);
+
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Success get transaction by email",
+				data,
+			};
+		},
+		{
+			query: t.Object({
+				email: t.String({ format: "email" }),
+				premiumClassId: t.String(),
+			}),
+		},
+	)
+
+	// Admin update batch for transaction
+	.patch(
+		"/admin-update-batch",
+		async ({ body, Role, set }) => {
+			if (Role !== "ADMIN") {
+				set.status = 403;
+				return {
+					status: "error",
+					message: "Kamu tidak punya akses memperbarui data ini",
+				};
+			}
+
+			const { transactionId, targetBatchPremiumClassId } = body;
+			await transactionPremiumClassServices.adminUpdateBatch(
+				transactionId,
+				targetBatchPremiumClassId,
+			);
+
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Batch peserta berhasil diperbarui",
+			};
+		},
+		{
+			body: t.Object({
+				transactionId: t.String(),
+				targetBatchPremiumClassId: t.String(),
+			}),
+		},
+	)
+
+	// Routes get one transaction (/api/v1/transactions-premium-class/:id)
+	.get("/:id", async ({ params, set }) => {
+		const transactions = await transactionPremiumClassServices.getOne(
+			params.id,
+		);
+		set.status = 200;
+		return {
+			status: "success",
+			message: "Success get one transactions",
+			data: transactions,
+		};
+	})
 
 	// Routes create transaction (/api/v1/transactions-premium-class/)
 	.post(

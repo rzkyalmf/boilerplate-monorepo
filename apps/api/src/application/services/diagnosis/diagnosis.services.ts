@@ -407,6 +407,17 @@ export class DiagnosisServices {
 		}
 	}
 
+	async getTopUsersByPatientCount(limit = 5) {
+		try {
+			return await this.diagnosisFormRepo.getTopUsersByPatientCount(limit);
+		} catch (error) {
+			if (error instanceof DBError) {
+				throw error;
+			}
+			throw error;
+		}
+	}
+
 	async updateDiagnosisForm(
 		slug: string,
 		dataForm: UpdateDiagnosisForm,

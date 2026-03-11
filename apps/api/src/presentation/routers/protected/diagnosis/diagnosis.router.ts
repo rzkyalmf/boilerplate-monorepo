@@ -92,6 +92,27 @@ export const diagnosisRouter = new Elysia({
 	})
 
 	.get(
+		"/top-users",
+		async ({ query, set }) => {
+			const { limit } = query as { limit?: string };
+			const safeLimit = limit ? Number.parseInt(limit, 10) : 5;
+			const data = await diagnosisServices.getTopUsersByPatientCount(safeLimit);
+
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Top users retrieved successfully",
+				data,
+			};
+		},
+		{
+			query: t.Object({
+				limit: t.Optional(t.String()),
+			}),
+		},
+	)
+
+	.get(
 		"/result/me",
 		async ({ userId, query, set }) => {
 			const {

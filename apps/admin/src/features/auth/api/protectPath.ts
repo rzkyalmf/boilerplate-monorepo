@@ -12,9 +12,11 @@ const getMeServer = async () => {
 export const protectPath = createServerFn({ method: "GET" }).handler(
 	async () => {
 		const user = await getMeServer();
+
 		if (!user || user.role !== "ADMIN") {
 			throw redirect({ to: "/login" });
 		}
+
 		return { isAuthorized: true };
 	},
 );

@@ -26,8 +26,10 @@ import { Route as dashboardLayoutDiagnosisIndicationIndexRouteImport } from './r
 import { Route as dashboardLayoutDiagnosisDiseasesIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/diseases/index'
 import { Route as dashboardLayoutDiagnosisResultTekananDarahIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/tekanan-darah/index'
 import { Route as dashboardLayoutDiagnosisResultQuestionsIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/questions/index'
+import { Route as dashboardLayoutCoursesClassIdDiscussionIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/discussion/index'
 import { Route as dashboardLayoutCoursesClassIdChapterIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/index'
 import { Route as dashboardLayoutCoursesClassIdBatchIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/batch/index'
+import { Route as dashboardLayoutCoursesClassIdAccessIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/access/index'
 import { Route as dashboardLayoutDiagnosisResultTekananDarahSlugIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/index'
 import { Route as dashboardLayoutDiagnosisResultQuestionsSlugIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/questions/$slug/index'
 import { Route as dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/questions/$slug/edit/index'
@@ -131,6 +133,12 @@ const dashboardLayoutDiagnosisResultQuestionsIndexRoute =
     path: '/diagnosis/result/questions/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
+const dashboardLayoutCoursesClassIdDiscussionIndexRoute =
+  dashboardLayoutCoursesClassIdDiscussionIndexRouteImport.update({
+    id: '/courses/$classId/discussion/',
+    path: '/courses/$classId/discussion/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
 const dashboardLayoutCoursesClassIdChapterIndexRoute =
   dashboardLayoutCoursesClassIdChapterIndexRouteImport.update({
     id: '/courses/$classId/chapter/',
@@ -141,6 +149,12 @@ const dashboardLayoutCoursesClassIdBatchIndexRoute =
   dashboardLayoutCoursesClassIdBatchIndexRouteImport.update({
     id: '/courses/$classId/batch/',
     path: '/courses/$classId/batch/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCoursesClassIdAccessIndexRoute =
+  dashboardLayoutCoursesClassIdAccessIndexRouteImport.update({
+    id: '/courses/$classId/access/',
+    path: '/courses/$classId/access/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
 const dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute =
@@ -196,8 +210,10 @@ export interface FileRoutesByFullPath {
   '/diagnosis/result/': typeof dashboardLayoutDiagnosisResultIndexRoute
   '/diagnosis/tensi-formula/': typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
   '/ebook/purchases/': typeof dashboardLayoutEbookPurchasesIndexRoute
+  '/courses/$classId/access/': typeof dashboardLayoutCoursesClassIdAccessIndexRoute
   '/courses/$classId/batch/': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
   '/courses/$classId/chapter/': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  '/courses/$classId/discussion/': typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
   '/diagnosis/result/questions/': typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
   '/diagnosis/result/tekanan-darah/': typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
   '/diagnosis/result/questions/$slug/': typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
@@ -221,8 +237,10 @@ export interface FileRoutesByTo {
   '/diagnosis/result': typeof dashboardLayoutDiagnosisResultIndexRoute
   '/diagnosis/tensi-formula': typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
   '/ebook/purchases': typeof dashboardLayoutEbookPurchasesIndexRoute
+  '/courses/$classId/access': typeof dashboardLayoutCoursesClassIdAccessIndexRoute
   '/courses/$classId/batch': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
   '/courses/$classId/chapter': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  '/courses/$classId/discussion': typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
   '/diagnosis/result/questions': typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
   '/diagnosis/result/tekanan-darah': typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
   '/diagnosis/result/questions/$slug': typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
@@ -249,8 +267,10 @@ export interface FileRoutesById {
   '/(dashboard)/_layout/diagnosis/result/': typeof dashboardLayoutDiagnosisResultIndexRoute
   '/(dashboard)/_layout/diagnosis/tensi-formula/': typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
   '/(dashboard)/_layout/ebook/purchases/': typeof dashboardLayoutEbookPurchasesIndexRoute
+  '/(dashboard)/_layout/courses/$classId/access/': typeof dashboardLayoutCoursesClassIdAccessIndexRoute
   '/(dashboard)/_layout/courses/$classId/batch/': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
   '/(dashboard)/_layout/courses/$classId/chapter/': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  '/(dashboard)/_layout/courses/$classId/discussion/': typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
   '/(dashboard)/_layout/diagnosis/result/questions/': typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
   '/(dashboard)/_layout/diagnosis/result/tekanan-darah/': typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
   '/(dashboard)/_layout/diagnosis/result/questions/$slug/': typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
@@ -276,8 +296,10 @@ export interface FileRouteTypes {
     | '/diagnosis/result/'
     | '/diagnosis/tensi-formula/'
     | '/ebook/purchases/'
+    | '/courses/$classId/access/'
     | '/courses/$classId/batch/'
     | '/courses/$classId/chapter/'
+    | '/courses/$classId/discussion/'
     | '/diagnosis/result/questions/'
     | '/diagnosis/result/tekanan-darah/'
     | '/diagnosis/result/questions/$slug/'
@@ -301,8 +323,10 @@ export interface FileRouteTypes {
     | '/diagnosis/result'
     | '/diagnosis/tensi-formula'
     | '/ebook/purchases'
+    | '/courses/$classId/access'
     | '/courses/$classId/batch'
     | '/courses/$classId/chapter'
+    | '/courses/$classId/discussion'
     | '/diagnosis/result/questions'
     | '/diagnosis/result/tekanan-darah'
     | '/diagnosis/result/questions/$slug'
@@ -328,8 +352,10 @@ export interface FileRouteTypes {
     | '/(dashboard)/_layout/diagnosis/result/'
     | '/(dashboard)/_layout/diagnosis/tensi-formula/'
     | '/(dashboard)/_layout/ebook/purchases/'
+    | '/(dashboard)/_layout/courses/$classId/access/'
     | '/(dashboard)/_layout/courses/$classId/batch/'
     | '/(dashboard)/_layout/courses/$classId/chapter/'
+    | '/(dashboard)/_layout/courses/$classId/discussion/'
     | '/(dashboard)/_layout/diagnosis/result/questions/'
     | '/(dashboard)/_layout/diagnosis/result/tekanan-darah/'
     | '/(dashboard)/_layout/diagnosis/result/questions/$slug/'
@@ -466,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardLayoutDiagnosisResultQuestionsIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
+    '/(dashboard)/_layout/courses/$classId/discussion/': {
+      id: '/(dashboard)/_layout/courses/$classId/discussion/'
+      path: '/courses/$classId/discussion'
+      fullPath: '/courses/$classId/discussion/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdDiscussionIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
     '/(dashboard)/_layout/courses/$classId/chapter/': {
       id: '/(dashboard)/_layout/courses/$classId/chapter/'
       path: '/courses/$classId/chapter'
@@ -478,6 +511,13 @@ declare module '@tanstack/react-router' {
       path: '/courses/$classId/batch'
       fullPath: '/courses/$classId/batch/'
       preLoaderRoute: typeof dashboardLayoutCoursesClassIdBatchIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/courses/$classId/access/': {
+      id: '/(dashboard)/_layout/courses/$classId/access/'
+      path: '/courses/$classId/access'
+      fullPath: '/courses/$classId/access/'
+      preLoaderRoute: typeof dashboardLayoutCoursesClassIdAccessIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
     '/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/': {
@@ -550,8 +590,10 @@ interface dashboardLayoutRouteChildren {
   dashboardLayoutDiagnosisResultIndexRoute: typeof dashboardLayoutDiagnosisResultIndexRoute
   dashboardLayoutDiagnosisTensiFormulaIndexRoute: typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
   dashboardLayoutEbookPurchasesIndexRoute: typeof dashboardLayoutEbookPurchasesIndexRoute
+  dashboardLayoutCoursesClassIdAccessIndexRoute: typeof dashboardLayoutCoursesClassIdAccessIndexRoute
   dashboardLayoutCoursesClassIdBatchIndexRoute: typeof dashboardLayoutCoursesClassIdBatchIndexRoute
   dashboardLayoutCoursesClassIdChapterIndexRoute: typeof dashboardLayoutCoursesClassIdChapterIndexRoute
+  dashboardLayoutCoursesClassIdDiscussionIndexRoute: typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
   dashboardLayoutDiagnosisResultQuestionsIndexRoute: typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
   dashboardLayoutDiagnosisResultTekananDarahIndexRoute: typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
   dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute: typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
@@ -581,10 +623,14 @@ const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
     dashboardLayoutDiagnosisTensiFormulaIndexRoute,
   dashboardLayoutEbookPurchasesIndexRoute:
     dashboardLayoutEbookPurchasesIndexRoute,
+  dashboardLayoutCoursesClassIdAccessIndexRoute:
+    dashboardLayoutCoursesClassIdAccessIndexRoute,
   dashboardLayoutCoursesClassIdBatchIndexRoute:
     dashboardLayoutCoursesClassIdBatchIndexRoute,
   dashboardLayoutCoursesClassIdChapterIndexRoute:
     dashboardLayoutCoursesClassIdChapterIndexRoute,
+  dashboardLayoutCoursesClassIdDiscussionIndexRoute:
+    dashboardLayoutCoursesClassIdDiscussionIndexRoute,
   dashboardLayoutDiagnosisResultQuestionsIndexRoute:
     dashboardLayoutDiagnosisResultQuestionsIndexRoute,
   dashboardLayoutDiagnosisResultTekananDarahIndexRoute:

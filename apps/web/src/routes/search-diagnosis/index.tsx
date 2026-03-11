@@ -3,12 +3,14 @@ import {
 	Card,
 	CardContent,
 	CardDescription,
+	CardFooter,
 	CardHeader,
 	CardTitle,
 } from "@ithbi/ui/card";
 import { Input } from "@ithbi/ui/input";
+import { LandingBackground } from "@ithbi/ui/landing-background";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Loader2, Search } from "lucide-react";
+import { CircleX, Loader2, SearchCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useGetDiagnosisResult } from "@/features/mizaj-scanner/api/queries";
 
@@ -39,19 +41,25 @@ function MizajSearchPage() {
 	};
 
 	return (
-		<div className="min-h-screen bg-background flex items-center justify-center px-4 py-10">
-			<div className="w-full max-w-md">
-				<Card className="rounded-2xl border border-border/60 bg-card shadow-sm">
+		<LandingBackground>
+			<div className="relative mx-auto w-full max-w-md">
+				<Card className="rounded-3xl border border-emerald-100/80 bg-white/80 shadow-[0_20px_60px_-40px_rgba(15,118,110,0.4)] backdrop-blur relative">
+					<Link
+						to="/"
+						className="animate-pulse absolute right-4 top-4 p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+					>
+						<CircleX className="w-5 h-5" />
+					</Link>
 					<CardHeader className="space-y-3 text-center">
-						<div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-yellow-50">
-							<Search className="h-7 w-7 text-yellow-600" />
+						<div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 border border-emerald-100">
+							<SearchCheck className="h-7 w-7 text-emerald-600" />
 						</div>
 						<div className="space-y-1">
-							<CardTitle className="text-xl font-semibold tracking-tight">
+							<CardTitle className="text-xl font-semibold tracking-tight text-gray-900">
 								Cari Hasil Diagnosa
 							</CardTitle>
-							<CardDescription className="text-sm text-muted-foreground">
-								Masukkan slug atau ID hasil untuk melihat laporan.
+							<CardDescription className="text-sm text-gray-600">
+								Masukkan ID hasil diagnosa untuk melihat laporan.
 							</CardDescription>
 						</div>
 					</CardHeader>
@@ -60,51 +68,55 @@ function MizajSearchPage() {
 							<div className="space-y-2">
 								<Input
 									id="slug-search"
-									placeholder="Masukkan slug/ID"
+									placeholder="*******"
 									value={slugInput}
 									onChange={(e) => setSlugInput(e.target.value)}
-									className="h-11 text-center text-base tracking-[0.2em] uppercase font-semibold bg-background/80 focus-visible:ring-primary"
+									className="h-11 text-center text-base tracking-[0.2em] uppercase font-semibold"
 									disabled={isLoading}
 									required
 								/>
 							</div>
 							{isError && (
-								<p className="text-sm text-destructive text-center">
-									{error instanceof Error
-										? error.message
-										: "Hasil tidak ditemukan"}
-								</p>
+								<div className="rounded-lg bg-red-50 p-3 text-center">
+									<p className="text-sm text-red-600 font-medium">
+										{error instanceof Error
+											? error.message
+											: "Hasil tidak ditemukan"}
+									</p>
+								</div>
 							)}
-							<Button
-								type="submit"
-								className="w-full h-11 text-sm sm:text-base font-semibold"
-								disabled={isLoading || !slugInput.trim()}
-							>
-								{isLoading ? (
-									<>
-										<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-										Mencari...
-									</>
-								) : (
-									"Cari Data"
-								)}
-							</Button>
+							<CardFooter className="flex flex-col gap-3 p-0 pt-2 pb-4">
+								<Button
+									type="submit"
+									className="w-full h-11 text-sm sm:text-base font-semibold shadow-lg shadow-emerald-500/20"
+									disabled={isLoading || !slugInput.trim()}
+								>
+									{isLoading ? (
+										<>
+											<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+											Mencari...
+										</>
+									) : (
+										"Cari Data"
+									)}
+								</Button>
+							</CardFooter>
 						</CardContent>
 					</form>
 				</Card>
 
-				<section className="pt-5 text-center">
+				<section className="pt-8 text-center">
 					<p className="font-normal text-sm tracking-normal text-gray-500">
 						Ingin akses Mizaj Scanner ?{" "}
 						<Link
 							to="/mizaj-scanner"
-							className="font-medium hover:text-emerald-600"
+							className="font-medium text-emerald-600 hover:text-emerald-700 underline decoration-emerald-200 underline-offset-4"
 						>
 							Klik Disini!
 						</Link>
 					</p>
 				</section>
 			</div>
-		</div>
+		</LandingBackground>
 	);
 }

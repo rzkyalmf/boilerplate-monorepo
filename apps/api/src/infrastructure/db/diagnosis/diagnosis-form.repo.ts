@@ -95,6 +95,85 @@ export class DiagnosisFormRepository {
 		}
 	}
 
+	async getTopUsersByPatientCount(limit: number) {
+		try {
+			const safeLimit = Math.min(50, Math.max(1, Math.floor(limit || 5)));
+
+			const grouped = await this.prisma.diagnosisForm.groupBy({
+				by: ["userId"],
+				_count: {
+					id: true,
+				},
+				orderBy: {
+					_count: {
+						id: "desc",
+					},
+				},
+				take: safeLimit,
+			});
+
+			const userIds = grouped.map((item) => item.userId);
+			const users = await this.prisma.user.findMany({
+				where: { id: { in: userIds } },
+				select: {
+					id: true,
+					name: true,
+				},
+			});
+
+			const nameById = new Map(users.map((user) => [user.id, user.name]));
+
+			return grouped.map((item) => ({
+				name: nameById.get(item.userId) ?? null,
+				count: item._count.id ?? 0,
+			}));
+		} catch (error) {
+			console.error(
+				`${this.constructor.name}.getTopUsersByPatientCount failed:`,
+				error,
+			);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError(
+					"Failed to retrieve top users by patient count from database",
+				);
+			}
+
+			throw new DBError(
+				"Unexpected error occurred while retrieving top users by patient count",
+			);
+		}
+	}
+
+	async countByUserId(userId: string) {
+		try {
+			if (!userId) return 0;
+			return await this.prisma.diagnosisForm.count({
+				where: { userId },
+			});
+		} catch (error) {
+			console.error(`${this.constructor.name}.countByUserId failed:`, error);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError(
+					"Failed to count diagnosis forms by user from database",
+				);
+			}
+			throw new DBError(
+				"Unexpected error occurred while counting diagnosis forms by user",
+			);
+		}
+	}
+
+	async countAll() {
+		try {
+			return await this.prisma.diagnosisForm.count();
+		} catch (error) {
+			console.error(`${this.constructor.name}.countAll failed:`, error);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError("Failed to count diagnosis forms from database");
+			}
+		}
+	}
+
 	async attachDiseases(formId: string, diseaseIds: string[]) {
 		try {
 			if (!formId || !Array.isArray(diseaseIds) || diseaseIds.length === 0) {

@@ -122,6 +122,24 @@ export const useQuestionsByExamId = (examId: string) => {
 	});
 };
 
+export const useQnaThreadsByClassId = (premiumClassId: string) => {
+	return useQuery({
+		queryKey: ["qna-threads", premiumClassId],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1.qna
+				.threads({ premiumClassId })
+				.get();
+
+			if (error) {
+				throw new Error("Gagal memuat diskusi QnA");
+			}
+
+			return data.data ?? [];
+		},
+		enabled: !!premiumClassId,
+	});
+};
+
 export const useTransactionsByBatchPremiumClassId = (
 	batchPremiumClassId: string,
 ) => {
@@ -141,6 +159,56 @@ export const useTransactionsByBatchPremiumClassId = (
 			return data.data ?? [];
 		},
 		enabled: !!batchPremiumClassId,
+	});
+};
+
+export const useTransactionsByEmailAndClassId = (
+	premiumClassId: string,
+	email: string,
+	enabled = false,
+) => {
+	return useQuery({
+		queryKey: ["transactions-by-email", premiumClassId, email],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1["transactions-premium-class"][
+				"admin-by-email"
+			].get({
+				query: {
+					email,
+					premiumClassId,
+				},
+			});
+
+			if (error) {
+				throw new Error(
+					(error.value as { message?: string })?.message ??
+						"Gagal mencari transaksi",
+				);
+			}
+
+			return data.data ?? [];
+		},
+		enabled: Boolean(enabled && premiumClassId && email),
+		retry: false,
+		refetchOnWindowFocus: false,
+	});
+};
+
+export const useBannedTransactionsByClassId = (premiumClassId: string) => {
+	return useQuery({
+		queryKey: ["transactions-banned", premiumClassId],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1["transactions-premium-class"]
+				.banned({ premiumClassId })
+				.get();
+
+			if (error) {
+				throw new Error("Gagal memuat akses yang diblokir");
+			}
+
+			return data.data ?? [];
+		},
+		enabled: !!premiumClassId,
 	});
 };
 
@@ -168,6 +236,10 @@ export type LessonListItem = NonNullable<
 
 export type QuestionListItem = NonNullable<
 	ReturnType<typeof useQuestionsByExamId>["data"]
+>[number];
+
+export type QnaThreadAdminItem = NonNullable<
+	ReturnType<typeof useQnaThreadsByClassId>["data"]
 >[number];
 
 export type TransactionAdminItem = NonNullable<

@@ -95,6 +95,48 @@ export class TransactionPremiumClassRepository {
 		}
 	}
 
+	async getAllByUserAndPremiumClassId(userId: string, premiumClassId: string) {
+		try {
+			const data = await this.prisma.transactionPremiumClass.findMany({
+				where: {
+					paymentStatus: "PAID",
+					userId,
+					batchPremiumClass: {
+						is: {
+							premiumClassId,
+						},
+					},
+				},
+				include: {
+					user: true,
+					batchPremiumClass: {
+						include: {
+							premiumClassAccess: true,
+							premiumClass: true,
+							batch: true,
+						},
+					},
+				},
+			});
+
+			return data;
+		} catch (error) {
+			console.error(
+				`${this.constructor.name}.getAllByUserAndPremiumClassId failed:`,
+				error,
+			);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError(
+					"Failed to retrieve transaction premium classes from database",
+				);
+			}
+
+			throw new DBError(
+				"Unexpected error occurred while retrieving transaction premium classes",
+			);
+		}
+	}
+
 	async getOne(idOrMayarTransactionId: string) {
 		try {
 			const data = await this.prisma.transactionPremiumClass.findFirst({
@@ -117,6 +159,49 @@ export class TransactionPremiumClassRepository {
 			return data;
 		} catch (error) {
 			console.error(`${this.constructor.name}.getOne failed:`, error);
+			if (error instanceof NotFoundError) {
+				throw error;
+			}
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError(
+					"Failed to retrieve transaction premium class from database",
+				);
+			}
+
+			throw new DBError(
+				"Unexpected error occurred while retrieving transaction premium class",
+			);
+		}
+	}
+
+	async getOneWithRelations(id: string) {
+		try {
+			const data = await this.prisma.transactionPremiumClass.findFirst({
+				where: {
+					id,
+				},
+				include: {
+					user: true,
+					batchPremiumClass: {
+						include: {
+							premiumClass: true,
+							batch: true,
+							premiumClassAccess: true,
+						},
+					},
+				},
+			});
+
+			if (!data) {
+				throw new NotFoundError("Transaction not found");
+			}
+
+			return data;
+		} catch (error) {
+			console.error(
+				`${this.constructor.name}.getOneWithRelations failed:`,
+				error,
+			);
 			if (error instanceof NotFoundError) {
 				throw error;
 			}

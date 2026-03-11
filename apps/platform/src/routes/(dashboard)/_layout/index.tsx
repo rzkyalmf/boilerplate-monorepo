@@ -7,19 +7,10 @@ import {
 	TrendingUp,
 } from "lucide-react";
 import { useMe } from "@/features/auth/api/queries";
-
-type TopUser = {
-	name: string;
-	count: number;
-};
-
-const topMizajUsers: TopUser[] = [
-	{ name: "dr. Aisyah F.", count: 128 },
-	{ name: "Ust. Salman R.", count: 104 },
-	{ name: "dr. Habibullah", count: 96 },
-	{ name: "Terapi Center Al-Hikmah", count: 81 },
-	{ name: "Klinik Sehat Barakah", count: 72 },
-];
+import {
+	type TopUser,
+	useTopMizajUsers,
+} from "@/features/mizaj-scanner/api/queries";
 
 const DASHBOARD_TUTORIAL_VIDEO_URL =
 	"https://www.youtube.com/embed/q7_aD5n1c7k";
@@ -30,8 +21,19 @@ export const Route = createFileRoute("/(dashboard)/_layout/")({
 
 function App() {
 	const { data } = useMe();
+	const { data: topUsers } = useTopMizajUsers();
 	const me = data?.data;
-	const displayName = me?.name ?? "Rizky Alam Firmansyah";
+	const displayName = me?.name ?? "-";
+	const classCounts = me?.classCounts;
+	const mainClassCount = classCounts?.mainClass ?? 0;
+	const practicumClassCount = classCounts?.practicumClass ?? 0;
+	const additionalClassCount = classCounts?.additionalClass ?? 0;
+	const ebookCount = me?.ebookCount ?? 0;
+	const patientCount = me?.patientCount ?? 0;
+	const topMizajUsers: TopUser[] = (topUsers ?? []).map((user) => ({
+		name: user.name ?? "Unknown",
+		count: user.count ?? 0,
+	}));
 
 	return (
 		<div className="home-dashboard">
@@ -52,7 +54,7 @@ function App() {
 								<Sparkles className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
+								<p className="home-dashboard-card-value">{mainClassCount}</p>
 								<p className="home-dashboard-card-label">
 									Kelas Utama Dimiliki
 								</p>
@@ -64,7 +66,9 @@ function App() {
 								<FlaskConical className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
+								<p className="home-dashboard-card-value">
+									{practicumClassCount}
+								</p>
 								<p className="home-dashboard-card-label">
 									Kelas Praktikum Dimiliki
 								</p>
@@ -76,7 +80,9 @@ function App() {
 								<Brain className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
+								<p className="home-dashboard-card-value">
+									{additionalClassCount}
+								</p>
 								<p className="home-dashboard-card-label">
 									Kelas Tambahan Dimiliki
 								</p>
@@ -88,10 +94,20 @@ function App() {
 								<BookOpen className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
+								<p className="home-dashboard-card-value">{ebookCount}</p>
 								<p className="home-dashboard-card-label">
 									Total E-Book Dimiliki
 								</p>
+							</div>
+						</Link>
+
+						<Link to="/history" className="home-dashboard-card">
+							<div className="home-dashboard-card-icon">
+								<TrendingUp className="h-5 w-5" />
+							</div>
+							<div className="home-dashboard-card-body">
+								<p className="home-dashboard-card-value">{patientCount}</p>
+								<p className="home-dashboard-card-label">Total Pasien</p>
 							</div>
 						</Link>
 					</section>

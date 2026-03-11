@@ -8,6 +8,7 @@ import type {
 	CreatePointTransaction,
 	CreateTransactionPremiumClass,
 	TransactionPremiumClassFilters,
+	TransactionPremiumClassWithRelations,
 	UpdateInstallmentPayment,
 	UpdatePointTransaction,
 	UpdateTransactionPremiumClass,
@@ -17,11 +18,18 @@ import type {
 export interface ITransactionPremiumClass {
 	getAll: (
 		filters: TransactionPremiumClassFilters,
-	) => Promise<TransactionPremiumClass[]>;
+	) => Promise<TransactionPremiumClassWithRelations[]>;
 	getAllByPremiumClassId: (
 		premiumClassId: string,
-	) => Promise<TransactionPremiumClass[]>;
+	) => Promise<TransactionPremiumClassWithRelations[]>;
+	getAllByUserAndPremiumClassId: (
+		userId: string,
+		premiumClassId: string,
+	) => Promise<TransactionPremiumClassWithRelations[]>;
 	getOne: (idOrMayarTransactionId: string) => Promise<TransactionPremiumClass>;
+	getOneWithRelations: (
+		id: string,
+	) => Promise<TransactionPremiumClassWithRelations>;
 	create: (
 		data: CreateTransactionPremiumClass,
 	) => Promise<TransactionPremiumClass>;

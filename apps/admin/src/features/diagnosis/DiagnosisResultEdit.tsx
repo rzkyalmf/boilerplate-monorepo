@@ -1,4 +1,5 @@
 import { Skeleton } from "@ithbi/ui/skeleton";
+import type { JiwaDominantType } from "@ithbi/ui/types";
 import { useEffect, useState } from "react";
 import { useUpdateDiagnosis } from "@/features/diagnosis/api/mutations";
 import {
@@ -16,7 +17,6 @@ import { DiagnosisEditHeader } from "@/features/diagnosis/result-edit/diagnosis-
 import { DiseasesEditCard } from "@/features/diagnosis/result-edit/diseases-edit-card";
 import { PatientFormCard } from "@/features/diagnosis/result-edit/patient-form-card";
 import { RecommendationsEditCard } from "@/features/diagnosis/result-edit/recommendations-edit-card";
-import type { JiwaDominantType } from "@/features/diagnosis/types";
 
 interface DiagnosisResultEditProps {
 	slug: string;

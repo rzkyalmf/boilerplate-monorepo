@@ -8,12 +8,12 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@ithbi/ui/select";
+import { JiwaDominantType } from "@ithbi/ui/types";
 import { Stethoscope } from "lucide-react";
 import type {
 	IndicationCategoryItem,
 	MizajCategoryItem,
 } from "@/features/diagnosis/api/queries";
-import { JiwaDominantType } from "@/features/diagnosis/types";
 
 interface AnalysisEditCardProps {
 	categories?: MizajCategoryItem[];

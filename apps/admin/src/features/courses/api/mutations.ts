@@ -211,6 +211,53 @@ export const useCreateBatch = (premiumClassId: string) => {
 	});
 };
 
+export const useCreateQnaAnswer = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationKey: ["qna-answers", "create"],
+		mutationFn: async ({
+			threadId,
+			content,
+			files,
+		}: {
+			threadId: string;
+			content: string;
+			files?: FileList | null;
+		}) => {
+			const attachmentList =
+				files && files.length > 0 ? Array.from(files) : undefined;
+
+			const attachments =
+				attachmentList && attachmentList.length === 1
+					? attachmentList[0]
+					: attachmentList;
+
+			const { data, error } = await api.api.v1.qna.answer.post({
+				threadId,
+				content,
+				attachments: attachments ?? undefined,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					"Gagal mengirim jawaban";
+				throw new Error(message);
+			}
+
+			return data;
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["qna-threads"] });
+			toast.success("Jawaban berhasil dikirim");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
 export const useUpdateBatch = (premiumClassId: string) => {
 	const queryClient = useQueryClient();
 
@@ -533,6 +580,68 @@ export const useCreateManualInstallmentPayment = (
 	});
 };
 
+export const useTogglePremiumClassAccessBannedForClass = (
+	premiumClassId: string,
+) => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationKey: ["transactions-banned", premiumClassId, "toggle"],
+		mutationFn: async (premiumClassAccessId: string) => {
+			const { error } = await api.api.v1["premium-class-access"].banned.patch({
+				id: premiumClassAccessId,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					"Gagal mengubah status peserta";
+				throw new Error(message);
+			}
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["transactions-banned", premiumClassId],
+			});
+			toast.success("Status peserta diperbarui");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useCreateManualInstallmentPaymentForClass = (
+	premiumClassId: string,
+) => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationKey: ["transactions-banned", premiumClassId, "installment"],
+		mutationFn: async (transactionPremiumClassId: string) => {
+			const { error } = await api.api.v1["installment-payment"].manual.post({
+				transactionPremiumClassId,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					"Gagal menambah cicilan";
+				throw new Error(message);
+			}
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["transactions-banned", premiumClassId],
+			});
+			toast.success("Cicilan berhasil diperbarui");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
 export const useCreateTransactionByEmail = (batchPremiumClassId: string) => {
 	const queryClient = useQueryClient();
 
@@ -565,6 +674,45 @@ export const useCreateTransactionByEmail = (batchPremiumClassId: string) => {
 				queryKey: ["transactions", batchPremiumClassId],
 			});
 			toast.success("Transaksi berhasil ditambahkan");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useUpdateTransactionBatchForClass = (premiumClassId: string) => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationKey: ["transactions-batch-update", premiumClassId],
+		mutationFn: async (payload: {
+			transactionId: string;
+			targetBatchPremiumClassId: string;
+		}) => {
+			const { transactionId, targetBatchPremiumClassId } = payload;
+			const { error } = await api.api.v1["transactions-premium-class"][
+				"admin-update-batch"
+			].patch({
+				transactionId,
+				targetBatchPremiumClassId,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					"Gagal memperbarui batch";
+				throw new Error(message);
+			}
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["transactions-by-email", premiumClassId],
+			});
+			queryClient.invalidateQueries({
+				queryKey: ["transactions-banned", premiumClassId],
+			});
+			toast.success("Batch peserta diperbarui");
 		},
 		onError: (error) => {
 			toast.error(error.message);

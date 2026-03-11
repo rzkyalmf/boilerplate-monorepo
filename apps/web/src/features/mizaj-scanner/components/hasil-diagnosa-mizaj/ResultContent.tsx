@@ -34,7 +34,7 @@ export const ResultContent = ({ result }: { result: MizajResultSummary }) => {
 	};
 
 	return (
-		<div className="min-h-screen p-10 bg-linear-to-b from-slate-50 via-white to-white">
+		<div className="min-h-screen rounded-2xl p-10 bg-linear-to-b from-slate-50 via-white to-white">
 			<div className="max-w-7xl mx-auto space-y-8 py-8 px-4 sm:px-6 lg:px-8">
 				<div className="flex flex-col gap-2">
 					<div className="flex flex-wrap items-center justify-between gap-3">
@@ -51,7 +51,7 @@ export const ResultContent = ({ result }: { result: MizajResultSummary }) => {
 								className="gap-2"
 							>
 								<Copy className="h-4 w-4" />
-								Salin Halaman
+								Simpan Halaman
 							</Button>
 							<Button variant="outline" size="sm" asChild className="gap-2">
 								<Link to="/search-diagnosis">
@@ -62,7 +62,7 @@ export const ResultContent = ({ result }: { result: MizajResultSummary }) => {
 						</div>
 					</div>
 
-					<p className="text-sm text-muted-foreground max-w-2xl">
+					<p className="text-sm text-muted-foreground max-w-xl">
 						Ringkasan hasil, rekomendasi, dan penjelasan yang mudah dipahami
 						untuk membantu Anda mengambil langkah berikutnya.
 					</p>

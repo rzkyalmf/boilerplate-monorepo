@@ -44,6 +44,21 @@ export class PremiumClassRepository {
 		}
 	}
 
+	async countAll() {
+		try {
+			return await this.prisma.premiumClass.count();
+		} catch (error) {
+			console.error(`${this.constructor.name}.countAll failed:`, error);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError("Failed to count premium classes from database");
+			}
+
+			throw new DBError(
+				"Unexpected error occurred while counting premium classes",
+			);
+		}
+	}
+
 	async getOne(idOrSlug: string) {
 		try {
 			const data = await this.prisma.premiumClass.findFirst({

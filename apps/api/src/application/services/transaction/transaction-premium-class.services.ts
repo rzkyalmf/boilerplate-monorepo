@@ -1,4 +1,5 @@
 import { inject, injectable } from "inversify";
+import "reflect-metadata";
 import {
 	AutorizationError,
 	DBError,
@@ -17,7 +18,6 @@ import type {
 	TransactionPremiumClassFilters,
 } from "../../../infrastructure/entity/types/transaction/transaction.type.js";
 import { TransactionDTO } from "../../dtos/transaction/transaction-dto.js";
-import "reflect-metadata";
 
 @injectable()
 export class TransactionPremiumClassServices {
@@ -69,10 +69,103 @@ export class TransactionPremiumClassServices {
 		}
 	}
 
+	async getByEmailAndPremiumClassId(email: string, premiumClassId: string) {
+		try {
+			const user = await this.userRepo.getOne(email.toLowerCase());
+
+			if (!user) {
+				throw new NotFoundError("User not found");
+			}
+
+			const transactions =
+				await this.transactionPremiumClassRepo.getAllByUserAndPremiumClassId(
+					user.id,
+					premiumClassId,
+				);
+
+			if (!transactions || transactions.length === 0) {
+				throw new NotFoundError("Transaction not found");
+			}
+
+			return transactions.map((trx) => new TransactionDTO(trx).forAdmin());
+		} catch (error) {
+			if (error instanceof DBError) {
+				throw error;
+			}
+			throw error;
+		}
+	}
+
 	async getOne(id: string) {
 		try {
 			const data = await this.transactionPremiumClassRepo.getOne(id);
 			return data;
+		} catch (error) {
+			if (error instanceof DBError) {
+				throw error;
+			}
+			throw error;
+		}
+	}
+
+	async adminUpdateBatch(
+		transactionId: string,
+		targetBatchPremiumClassId: string,
+	) {
+		try {
+			const currentTransaction =
+				await this.transactionPremiumClassRepo.getOneWithRelations(
+					transactionId,
+				);
+			const currentBatch = currentTransaction.batchPremiumClass;
+			const targetBatch = await this.batchPremiumClassRepo.getOne(
+				targetBatchPremiumClassId,
+			);
+
+			if (!currentBatch) {
+				throw new NotFoundError("Batch Premium Class not found");
+			}
+
+			if (!targetBatch) {
+				throw new NotFoundError("Target batch not found");
+			}
+
+			if (currentBatch.premiumClassId !== targetBatch.premiumClassId) {
+				throw new ValidationError("Batch target tidak sesuai dengan kelas");
+			}
+
+			const existingAccess =
+				await this.premiumClassAccessRepo.findByUserIdAndBatchPremiumClassId(
+					currentTransaction.userId,
+					targetBatchPremiumClassId,
+				);
+
+			if (existingAccess) {
+				throw new AutorizationError("User already has access to target batch");
+			}
+
+			const currentAccess =
+				await this.premiumClassAccessRepo.findByUserIdAndBatchPremiumClassId(
+					currentTransaction.userId,
+					currentTransaction.batchPremiumClassId,
+				);
+
+			if (!currentAccess) {
+				throw new NotFoundError("Premium class access not found");
+			}
+
+			await this.premiumClassAccessRepo.update(currentAccess.id, {
+				batchPremiumClassId: targetBatchPremiumClassId,
+			});
+
+			const updated = await this.transactionPremiumClassRepo.update(
+				transactionId,
+				{
+					batchPremiumClassId: targetBatchPremiumClassId,
+				},
+			);
+
+			return updated;
 		} catch (error) {
 			if (error instanceof DBError) {
 				throw error;

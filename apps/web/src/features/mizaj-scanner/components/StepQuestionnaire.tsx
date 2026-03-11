@@ -107,7 +107,7 @@ export const StepQuestionnaire = () => {
   ===================================================== */
 
 	return (
-		<div className="max-w-xl mx-auto space-y-8">
+		<div className="w-full max-w-3xl mx-auto space-y-8">
 			{/* QUESTION CARD */}
 			<Card className="border-none shadow-none bg-transparent">
 				<CardHeader className="text-center px-0 pb-6 space-y-3">
@@ -133,16 +133,16 @@ export const StepQuestionnaire = () => {
 								<label
 									key={choice.id}
 									htmlFor={choice.id}
-									className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all duration-200 ${
+									className={`flex items-start sm:items-center justify-between p-4 sm:p-5 rounded-xl border cursor-pointer transition-all duration-200 ${
 										selected
 											? "border-emerald-400 bg-emerald-50 shadow-sm"
 											: "border-border bg-card hover:border-primary/30"
 									}`}
 								>
-									<div className="flex items-center gap-4">
+									<div className="flex items-start sm:items-center gap-3 sm:gap-4">
 										<RadioGroupItem value={choice.id} id={choice.id} />
 										<span
-											className={`font-medium ${selected ? "text-primary" : "text-foreground"}`}
+											className={`font-medium text-sm sm:text-base ${selected ? "text-primary" : "text-foreground"}`}
 										>
 											{choice.text}
 										</span>
@@ -156,12 +156,12 @@ export const StepQuestionnaire = () => {
 			</Card>
 
 			{/* INTERNAL NAVIGATION */}
-			<div className="flex justify-between items-center pt-6 border-t">
+			<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-6 border-t">
 				<Button
 					variant="outline"
 					onClick={handleBack}
 					disabled={currentIndex === 0}
-					className="gap-2"
+					className="gap-2 w-full sm:w-auto"
 				>
 					<ArrowLeft className="w-4 h-4" />
 					Sebelumnya
@@ -169,7 +169,7 @@ export const StepQuestionnaire = () => {
 				<Button
 					onClick={handleNext}
 					disabled={currentIndex === total - 1}
-					className="px-8 gap-2"
+					className="px-8 gap-2 w-full sm:w-auto"
 				>
 					Selanjutnya
 					<ArrowRight className="w-4 h-4" />

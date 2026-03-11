@@ -43,7 +43,7 @@ import {
 	patientDataAtom,
 	patientSchema,
 } from "@/features/mizaj-scanner/stores/diagnosis-store";
-import { PROVINCES } from "../types";
+import { PROVINCES } from "../../../../../../packages/ui/src/types";
 
 export const StepPatient = () => {
 	const { data: diseases } = useGetDiseases() as {

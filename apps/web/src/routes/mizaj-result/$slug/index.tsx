@@ -1,3 +1,4 @@
+import { LandingBackground } from "@ithbi/ui/landing-background";
 import { Skeleton } from "@ithbi/ui/skeleton";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertCircle } from "lucide-react";
@@ -12,32 +13,56 @@ function ResultPage() {
 	const { slug } = Route.useParams();
 	const { data, isLoading, isError } = useGetDiagnosisResult(slug);
 
-	const ResultSkeleton = () => (
-		<div className="max-w-3xl mx-auto space-y-6 py-10">
-			<Skeleton className="h-10 w-1/2" />
-			<Skeleton className="h-24 w-full rounded-xl" />
-			<Skeleton className="h-24 w-full rounded-xl" />
-			<Skeleton className="h-24 w-full rounded-xl" />
-		</div>
+	const PageWrapper = ({
+		children,
+		className,
+	}: {
+		children: React.ReactNode;
+		className?: string;
+	}) => (
+		<LandingBackground>
+			<div
+				className={`relative mx-auto w-full z-10 ${className || "max-w-4xl"}`}
+			>
+				{children}
+			</div>
+		</LandingBackground>
 	);
 
 	if (isLoading) {
-		return <ResultSkeleton />;
+		return (
+			<PageWrapper>
+				<div className="max-w-3xl mx-auto space-y-6 rounded-3xl border border-emerald-100/80 bg-white/80 p-8 shadow-[0_20px_60px_-40px_rgba(15,118,110,0.4)] backdrop-blur">
+					<Skeleton className="h-10 w-1/2 bg-emerald-100/50" />
+					<Skeleton className="h-24 w-full rounded-xl bg-emerald-50/50" />
+					<Skeleton className="h-24 w-full rounded-xl bg-emerald-50/50" />
+					<Skeleton className="h-24 w-full rounded-xl bg-emerald-50/50" />
+				</div>
+			</PageWrapper>
+		);
 	}
 
 	if (isError || !data) {
 		return (
-			<div className="min-h-[60vh] flex items-center justify-center text-center">
-				<div className="space-y-4">
-					<AlertCircle className="w-10 h-10 text-red-500 mx-auto" />
-					<p className="text-lg font-semibold">Hasil tidak ditemukan</p>
-					<p className="text-muted-foreground">
+			<PageWrapper className="max-w-md">
+				<div className="rounded-3xl border border-emerald-100/80 bg-white/80 p-10 text-center shadow-[0_20px_60px_-40px_rgba(15,118,110,0.4)] backdrop-blur">
+					<div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+						<AlertCircle className="w-8 h-8 text-red-500" />
+					</div>
+					<h3 className="text-xl font-bold text-gray-900 mb-2">
+						Hasil tidak ditemukan
+					</h3>
+					<p className="text-gray-600">
 						Silakan periksa kembali kode hasil Anda.
 					</p>
 				</div>
-			</div>
+			</PageWrapper>
 		);
 	}
 
-	return <ResultContent result={data} />;
+	return (
+		<PageWrapper className="max-w-5xl">
+			<ResultContent result={data} />
+		</PageWrapper>
+	);
 }

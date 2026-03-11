@@ -34,6 +34,18 @@ export class EbookRepository implements IEbook {
 		}
 	}
 
+	async countAll() {
+		try {
+			return await this.prisma.ebook.count();
+		} catch (error) {
+			console.error(`${this.constructor.name}.countAll failed:`, error);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError("Failed to count ebooks from database");
+			}
+			throw new DBError("Unexpected error occurred while counting ebooks");
+		}
+	}
+
 	async getOne(slugOrId: string) {
 		try {
 			const ebook = await this.prisma.ebook.findFirst({

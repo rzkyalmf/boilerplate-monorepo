@@ -16,6 +16,11 @@ export interface IDiagnosisForm {
 	getOneWithDiseases: (
 		formId: string,
 	) => Promise<(DiagnosisForm & { diseases: Disease[] }) | null>;
+	getTopUsersByPatientCount: (
+		limit: number,
+	) => Promise<Array<{ name: string | null; count: number }>>;
+	countByUserId: (userId: string) => Promise<number>;
+	countAll: () => Promise<number>;
 	removeFilePathReferencesByUser: (
 		userId: string,
 		path: string,

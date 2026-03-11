@@ -8,9 +8,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@ithbi/ui/select";
+import { JiwaDominantType } from "@ithbi/ui/types";
 import { Stethoscope } from "lucide-react";
 import type { CategoryData, IndicationData } from "../../api/queries";
-import { JiwaDominantType } from "../../types";
 
 interface AnalysisEditCardProps {
 	categories?: CategoryData[];

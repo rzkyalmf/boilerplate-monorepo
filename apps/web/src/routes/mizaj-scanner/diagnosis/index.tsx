@@ -240,11 +240,9 @@ function DiagnosisPage() {
 
 	const headerActions = (
 		<Button
-			variant="ghost"
 			size="sm"
 			onClick={logoutSession}
 			disabled={isLogoutPending || isSubmitPending}
-			className="text-destructive hover:text-destructive/80 hover:bg-destructive/10"
 		>
 			{isLogoutPending ? "Keluar..." : "Keluar Sesi"}
 		</Button>

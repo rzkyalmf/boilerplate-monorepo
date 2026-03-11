@@ -54,7 +54,7 @@ export function DiagnosisResultDetail({
 					</p>
 				</div>
 				<Button variant="outline" asChild>
-					<Link to="/mizaj-scanner">Kembali ke Scanner</Link>
+					<Link to="/history">Kembali ke Riwayat Diagnosa</Link>
 				</Button>
 			</div>
 		);

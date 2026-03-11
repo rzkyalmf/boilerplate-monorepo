@@ -9,8 +9,8 @@ import {
 	SelectValue,
 } from "@ithbi/ui/select";
 import { Textarea } from "@ithbi/ui/textarea";
+import { PROVINCES } from "@ithbi/ui/types";
 import { User } from "lucide-react";
-import { PROVINCES } from "@/features/diagnosis/types";
 
 interface PatientFormCardProps {
 	data: {

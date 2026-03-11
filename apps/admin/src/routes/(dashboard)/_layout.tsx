@@ -77,11 +77,9 @@ function RouteComponent() {
 
 						<div className="dashboard-sidebar-footer">
 							<div className="text-center">
-								<img
-									src="/avatar.png"
-									alt="avatar"
-									className="h-12 w-12 mx-auto my-3 rounded-full object-cover"
-								/>
+								<div className="h-12 w-12 mx-auto my-3 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg">
+									{displayName.charAt(0).toUpperCase()}
+								</div>
 								<p className="text-sm font-semibold text-gray-800">
 									{displayName}
 								</p>

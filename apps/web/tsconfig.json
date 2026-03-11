@@ -1,5 +1,10 @@
 {
-	"include": ["**/*.ts", "**/*.tsx", "../../packages/ui/src/back-button.tsx"],
+	"include": [
+		"**/*.ts",
+		"**/*.tsx",
+		"../../packages/ui/src/back-button.tsx",
+		"../../packages/ui/src/types.ts"
+	],
 	"exclude": ["__example"],
 	"compilerOptions": {
 		"target": "ES2022",

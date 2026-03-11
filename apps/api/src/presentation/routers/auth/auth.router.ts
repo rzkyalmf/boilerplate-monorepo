@@ -77,18 +77,33 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/login",
-		async ({ body, set, cookie: { token } }) => {
+		async ({ body, set, cookie: { token, admin_token } }) => {
 			const result = await authServices.loginUser(body.email, body.password);
 
-			token.set({
-				value: result.token,
+			const cookieOptions = {
 				httpOnly: true,
 				path: "/",
+				...(process.env.NODE_ENV === "production" && {
+					domain: ".ithbi.com",
+				}),
 				secure: process.env.NODE_ENV === "production",
-				sameSite: "lax",
-			});
+				sameSite: "lax" as const,
+			};
+
+			if (result.role === "ADMIN") {
+				admin_token.set({
+					value: result.token,
+					...cookieOptions,
+				});
+			} else {
+				token.set({
+					value: result.token,
+					...cookieOptions,
+				});
+			}
 
 			set.status = 200;
+
 			return {
 				status: "success",
 				message: "Login Success",
@@ -104,48 +119,92 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			}),
 			cookie: t.Cookie({
 				token: t.Optional(t.String()),
+				admin_token: t.Optional(t.String()),
 			}),
 		},
 	)
 
 	.get(
 		"/me",
-		async ({ cookie: { token }, set }) => {
-			const value = token.value;
+		async ({ cookie: { token, admin_token }, set }) => {
+			const value = admin_token.value || token.value;
 
 			if (!value) {
 				throw new AutorizationError("Token not provided");
 			}
 
-			const user = await authServices.verifyAccessToken(value);
+			const profile = await authServices.getMeProfile(value);
 
 			set.status = 200;
+
 			return {
 				status: "success",
 				message: "Token Valid",
 				data: {
-					id: user.id,
-					name: user.name,
-					email: user.email,
-					phoneNumber: user.phoneNumber,
-					avatarUrl: user.avatarUrl,
-					role: user.role,
-					points: user.points,
-					affiliateStatus: user.affiliateStatus,
+					id: profile.user.id,
+					name: profile.user.name,
+					email: profile.user.email,
+					phoneNumber: profile.user.phoneNumber,
+					avatarUrl: profile.user.avatarUrl,
+					role: profile.user.role,
+					points: profile.user.points,
+					affiliateStatus: profile.user.affiliateStatus,
+					classCounts: profile.classCounts,
+					ebookCount: profile.ebookCount,
+					patientCount: profile.patientCount,
 				},
 			};
 		},
 		{
 			cookie: t.Cookie({
 				token: t.Optional(t.String()),
+				admin_token: t.Optional(t.String()),
+			}),
+		},
+	)
+
+	.get(
+		"/admin/me",
+		async ({ cookie: { token, admin_token }, set }) => {
+			const value = admin_token.value || token.value;
+
+			if (!value) {
+				throw new AutorizationError("Token not provided");
+			}
+
+			const summary = await authServices.getAdminSummary(value);
+			if (!summary) {
+				throw new AutorizationError("Admin summary not available");
+			}
+
+			set.status = 200;
+
+			return {
+				status: "success",
+				message: "Admin summary retrieved",
+				data: {
+					id: summary.user.id,
+					name: summary.user.name,
+					email: summary.user.email,
+					phoneNumber: summary.user.phoneNumber,
+					avatarUrl: summary.user.avatarUrl,
+					role: summary.user.role,
+					stats: summary.stats,
+				},
+			};
+		},
+		{
+			cookie: t.Cookie({
+				token: t.Optional(t.String()),
+				admin_token: t.Optional(t.String()),
 			}),
 		},
 	)
 
 	.post(
 		"/logout",
-		async ({ cookie: { token }, set }) => {
-			const getToken = token.value;
+		async ({ cookie: { token, admin_token }, set }) => {
+			const getToken = admin_token.value || token.value;
 
 			if (!getToken) {
 				throw new AutorizationError("Token not provided");
@@ -159,6 +218,7 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 		{
 			cookie: t.Cookie({
 				token: t.Optional(t.String()),
+				admin_token: t.Optional(t.String()),
 			}),
 		},
 	)

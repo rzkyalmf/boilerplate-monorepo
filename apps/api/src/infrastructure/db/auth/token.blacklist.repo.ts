@@ -18,26 +18,15 @@ export class TokenBlacklistRepository implements ITokenBlacklist {
 	constructor(@inject(TYPES.prisma) private prisma: PrismaClient) {}
 
 	async isBlacklisted(token: string) {
-		try {
-			const blacklisted = await this.prisma.tokenBlacklist.findFirst({
-				where: {
-					token,
-				},
-			});
+		const blacklisted = await this.prisma.tokenBlacklist.findUnique({
+			where: { token },
+		});
 
-			if (blacklisted) {
-				console.log("token is blacklisted");
-				throw new AutorizationError("token is blacklisted");
-			}
-
-			return false;
-		} catch (error) {
-			console.error(`${this.constructor.name}.isBlacklisted failed:`, error);
-			if (error instanceof NotFoundError) {
-				throw error;
-			}
-			throw new DBError("Failed to check token blacklist status in database");
+		if (blacklisted) {
+			throw new AutorizationError("token is blacklisted");
 		}
+
+		return false;
 	}
 
 	async addToBlacklist(token: string) {

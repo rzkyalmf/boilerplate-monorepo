@@ -16,22 +16,26 @@ import { Route as dashboardLayoutHerbalStoreIndexRouteImport } from './routes/(d
 import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
 import { Route as authLayoutRegisterIndexRouteImport } from './routes/(auth)/_layout/register/index'
 import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
+import { Route as authLayoutForgotPasswordIndexRouteImport } from './routes/(auth)/_layout/forgot-password/index'
 import { Route as dashboardLayoutEbookSlugIndexRouteImport } from './routes/(dashboard)/_layout/ebook/$slug/index'
 import { Route as dashboardLayoutsettingsProfileIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/profile/index'
 import { Route as dashboardLayoutsettingsHelpIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/help/index'
 import { Route as dashboardLayoutsettingsAffiliateIndexRouteImport } from './routes/(dashboard)/_layout/(settings)/affiliate/index'
-import { Route as dashboardLayoutmizajScannerMizajAnalisisScannerIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/mizaj-analisis-scanner/index'
+import { Route as dashboardLayoutmizajScannerMizajScannerIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/index'
 import { Route as dashboardLayoutmizajScannerHistoryIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/history/index'
 import { Route as dashboardLayoutmizajScannerAccessCodeIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/access-code/index'
 import { Route as dashboardLayoutclassPracticumClassIndexRouteImport } from './routes/(dashboard)/_layout/(class)/practicum-class/index'
 import { Route as dashboardLayoutclassMainClassIndexRouteImport } from './routes/(dashboard)/_layout/(class)/main-class/index'
 import { Route as dashboardLayoutclassAdditionalClassIndexRouteImport } from './routes/(dashboard)/_layout/(class)/additional-class/index'
+import { Route as authLayoutRegisterVerifyIndexRouteImport } from './routes/(auth)/_layout/register/verify/index'
+import { Route as authLayoutForgotPasswordVerifyIndexRouteImport } from './routes/(auth)/_layout/forgot-password/verify/index'
 import { Route as dashboardLayoutEbookSlugReadRouteImport } from './routes/(dashboard)/_layout/ebook/$slug/read'
 import { Route as dashboardLayoutmizajScannerAccessCodeCodeRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/access-code/$code'
 import { Route as dashboardLayoutmizajScannerHistorySlugIndexRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/history/$slug/index'
 import { Route as dashboardLayoutclassPracticumClassSlugIndexRouteImport } from './routes/(dashboard)/_layout/(class)/practicum-class/$slug/index'
 import { Route as dashboardLayoutclassMainClassSlugIndexRouteImport } from './routes/(dashboard)/_layout/(class)/main-class/$slug/index'
 import { Route as dashboardLayoutclassAdditionalClassSlugIndexRouteImport } from './routes/(dashboard)/_layout/(class)/additional-class/$slug/index'
+import { Route as authLayoutForgotPasswordVerifyResetIndexRouteImport } from './routes/(auth)/_layout/forgot-password/verify/reset/index'
 import { Route as dashboardLayoutmizajScannerHistorySlugEditRouteImport } from './routes/(dashboard)/_layout/(mizaj-scanner)/history/$slug/edit'
 import { Route as dashboardLayoutclassPracticumClassSlugChapterSlugIndexRouteImport } from './routes/(dashboard)/_layout/(class)/practicum-class/$slug/$chapterSlug/index'
 import { Route as dashboardLayoutclassMainClassSlugChapterSlugIndexRouteImport } from './routes/(dashboard)/_layout/(class)/main-class/$slug/$chapterSlug/index'
@@ -77,6 +81,12 @@ const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
   path: '/login/',
   getParentRoute: () => authLayoutRoute,
 } as any)
+const authLayoutForgotPasswordIndexRoute =
+  authLayoutForgotPasswordIndexRouteImport.update({
+    id: '/forgot-password/',
+    path: '/forgot-password/',
+    getParentRoute: () => authLayoutRoute,
+  } as any)
 const dashboardLayoutEbookSlugIndexRoute =
   dashboardLayoutEbookSlugIndexRouteImport.update({
     id: '/ebook/$slug/',
@@ -101,10 +111,10 @@ const dashboardLayoutsettingsAffiliateIndexRoute =
     path: '/affiliate/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
-const dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute =
-  dashboardLayoutmizajScannerMizajAnalisisScannerIndexRouteImport.update({
-    id: '/(mizaj-scanner)/mizaj-analisis-scanner/',
-    path: '/mizaj-analisis-scanner/',
+const dashboardLayoutmizajScannerMizajScannerIndexRoute =
+  dashboardLayoutmizajScannerMizajScannerIndexRouteImport.update({
+    id: '/(mizaj-scanner)/mizaj-scanner/',
+    path: '/mizaj-scanner/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
 const dashboardLayoutmizajScannerHistoryIndexRoute =
@@ -136,6 +146,18 @@ const dashboardLayoutclassAdditionalClassIndexRoute =
     id: '/(class)/additional-class/',
     path: '/additional-class/',
     getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const authLayoutRegisterVerifyIndexRoute =
+  authLayoutRegisterVerifyIndexRouteImport.update({
+    id: '/register/verify/',
+    path: '/register/verify/',
+    getParentRoute: () => authLayoutRoute,
+  } as any)
+const authLayoutForgotPasswordVerifyIndexRoute =
+  authLayoutForgotPasswordVerifyIndexRouteImport.update({
+    id: '/forgot-password/verify/',
+    path: '/forgot-password/verify/',
+    getParentRoute: () => authLayoutRoute,
   } as any)
 const dashboardLayoutEbookSlugReadRoute =
   dashboardLayoutEbookSlugReadRouteImport.update({
@@ -172,6 +194,12 @@ const dashboardLayoutclassAdditionalClassSlugIndexRoute =
     id: '/(class)/additional-class/$slug/',
     path: '/additional-class/$slug/',
     getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const authLayoutForgotPasswordVerifyResetIndexRoute =
+  authLayoutForgotPasswordVerifyResetIndexRouteImport.update({
+    id: '/forgot-password/verify/reset/',
+    path: '/forgot-password/verify/reset/',
+    getParentRoute: () => authLayoutRoute,
   } as any)
 const dashboardLayoutmizajScannerHistorySlugEditRoute =
   dashboardLayoutmizajScannerHistorySlugEditRouteImport.update({
@@ -234,23 +262,27 @@ const dashboardLayoutclassExamClassSlugChapterSlugIndexIndexRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof dashboardLayoutIndexRoute
+  '/forgot-password/': typeof authLayoutForgotPasswordIndexRoute
   '/login/': typeof authLayoutLoginIndexRoute
   '/register/': typeof authLayoutRegisterIndexRoute
   '/ebook/': typeof dashboardLayoutEbookIndexRoute
   '/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
   '/access-code/$code': typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
   '/ebook/$slug/read': typeof dashboardLayoutEbookSlugReadRoute
+  '/forgot-password/verify/': typeof authLayoutForgotPasswordVerifyIndexRoute
+  '/register/verify/': typeof authLayoutRegisterVerifyIndexRoute
   '/additional-class/': typeof dashboardLayoutclassAdditionalClassIndexRoute
   '/main-class/': typeof dashboardLayoutclassMainClassIndexRoute
   '/practicum-class/': typeof dashboardLayoutclassPracticumClassIndexRoute
   '/access-code/': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   '/history/': typeof dashboardLayoutmizajScannerHistoryIndexRoute
-  '/mizaj-analisis-scanner/': typeof dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute
+  '/mizaj-scanner/': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   '/affiliate/': typeof dashboardLayoutsettingsAffiliateIndexRoute
   '/help/': typeof dashboardLayoutsettingsHelpIndexRoute
   '/profile/': typeof dashboardLayoutsettingsProfileIndexRoute
   '/ebook/$slug/': typeof dashboardLayoutEbookSlugIndexRoute
   '/history/$slug/edit': typeof dashboardLayoutmizajScannerHistorySlugEditRoute
+  '/forgot-password/verify/reset/': typeof authLayoutForgotPasswordVerifyResetIndexRoute
   '/additional-class/$slug/': typeof dashboardLayoutclassAdditionalClassSlugIndexRoute
   '/main-class/$slug/': typeof dashboardLayoutclassMainClassSlugIndexRoute
   '/practicum-class/$slug/': typeof dashboardLayoutclassPracticumClassSlugIndexRoute
@@ -266,23 +298,27 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof dashboardLayoutIndexRoute
+  '/forgot-password': typeof authLayoutForgotPasswordIndexRoute
   '/login': typeof authLayoutLoginIndexRoute
   '/register': typeof authLayoutRegisterIndexRoute
   '/ebook': typeof dashboardLayoutEbookIndexRoute
   '/herbal-store': typeof dashboardLayoutHerbalStoreIndexRoute
   '/access-code/$code': typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
   '/ebook/$slug/read': typeof dashboardLayoutEbookSlugReadRoute
+  '/forgot-password/verify': typeof authLayoutForgotPasswordVerifyIndexRoute
+  '/register/verify': typeof authLayoutRegisterVerifyIndexRoute
   '/additional-class': typeof dashboardLayoutclassAdditionalClassIndexRoute
   '/main-class': typeof dashboardLayoutclassMainClassIndexRoute
   '/practicum-class': typeof dashboardLayoutclassPracticumClassIndexRoute
   '/access-code': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   '/history': typeof dashboardLayoutmizajScannerHistoryIndexRoute
-  '/mizaj-analisis-scanner': typeof dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute
+  '/mizaj-scanner': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   '/affiliate': typeof dashboardLayoutsettingsAffiliateIndexRoute
   '/help': typeof dashboardLayoutsettingsHelpIndexRoute
   '/profile': typeof dashboardLayoutsettingsProfileIndexRoute
   '/ebook/$slug': typeof dashboardLayoutEbookSlugIndexRoute
   '/history/$slug/edit': typeof dashboardLayoutmizajScannerHistorySlugEditRoute
+  '/forgot-password/verify/reset': typeof authLayoutForgotPasswordVerifyResetIndexRoute
   '/additional-class/$slug': typeof dashboardLayoutclassAdditionalClassSlugIndexRoute
   '/main-class/$slug': typeof dashboardLayoutclassMainClassSlugIndexRoute
   '/practicum-class/$slug': typeof dashboardLayoutclassPracticumClassSlugIndexRoute
@@ -301,23 +337,27 @@ export interface FileRoutesById {
   '/(auth)/_layout': typeof authLayoutRouteWithChildren
   '/(dashboard)/_layout': typeof dashboardLayoutRouteWithChildren
   '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
+  '/(auth)/_layout/forgot-password/': typeof authLayoutForgotPasswordIndexRoute
   '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
   '/(auth)/_layout/register/': typeof authLayoutRegisterIndexRoute
   '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
   '/(dashboard)/_layout/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/access-code/$code': typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
   '/(dashboard)/_layout/ebook/$slug/read': typeof dashboardLayoutEbookSlugReadRoute
+  '/(auth)/_layout/forgot-password/verify/': typeof authLayoutForgotPasswordVerifyIndexRoute
+  '/(auth)/_layout/register/verify/': typeof authLayoutRegisterVerifyIndexRoute
   '/(dashboard)/_layout/(class)/additional-class/': typeof dashboardLayoutclassAdditionalClassIndexRoute
   '/(dashboard)/_layout/(class)/main-class/': typeof dashboardLayoutclassMainClassIndexRoute
   '/(dashboard)/_layout/(class)/practicum-class/': typeof dashboardLayoutclassPracticumClassIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/access-code/': typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/history/': typeof dashboardLayoutmizajScannerHistoryIndexRoute
-  '/(dashboard)/_layout/(mizaj-scanner)/mizaj-analisis-scanner/': typeof dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute
+  '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/': typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   '/(dashboard)/_layout/(settings)/affiliate/': typeof dashboardLayoutsettingsAffiliateIndexRoute
   '/(dashboard)/_layout/(settings)/help/': typeof dashboardLayoutsettingsHelpIndexRoute
   '/(dashboard)/_layout/(settings)/profile/': typeof dashboardLayoutsettingsProfileIndexRoute
   '/(dashboard)/_layout/ebook/$slug/': typeof dashboardLayoutEbookSlugIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/history/$slug/edit': typeof dashboardLayoutmizajScannerHistorySlugEditRoute
+  '/(auth)/_layout/forgot-password/verify/reset/': typeof authLayoutForgotPasswordVerifyResetIndexRoute
   '/(dashboard)/_layout/(class)/additional-class/$slug/': typeof dashboardLayoutclassAdditionalClassSlugIndexRoute
   '/(dashboard)/_layout/(class)/main-class/$slug/': typeof dashboardLayoutclassMainClassSlugIndexRoute
   '/(dashboard)/_layout/(class)/practicum-class/$slug/': typeof dashboardLayoutclassPracticumClassSlugIndexRoute
@@ -335,23 +375,27 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/forgot-password/'
     | '/login/'
     | '/register/'
     | '/ebook/'
     | '/herbal-store/'
     | '/access-code/$code'
     | '/ebook/$slug/read'
+    | '/forgot-password/verify/'
+    | '/register/verify/'
     | '/additional-class/'
     | '/main-class/'
     | '/practicum-class/'
     | '/access-code/'
     | '/history/'
-    | '/mizaj-analisis-scanner/'
+    | '/mizaj-scanner/'
     | '/affiliate/'
     | '/help/'
     | '/profile/'
     | '/ebook/$slug/'
     | '/history/$slug/edit'
+    | '/forgot-password/verify/reset/'
     | '/additional-class/$slug/'
     | '/main-class/$slug/'
     | '/practicum-class/$slug/'
@@ -367,23 +411,27 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/forgot-password'
     | '/login'
     | '/register'
     | '/ebook'
     | '/herbal-store'
     | '/access-code/$code'
     | '/ebook/$slug/read'
+    | '/forgot-password/verify'
+    | '/register/verify'
     | '/additional-class'
     | '/main-class'
     | '/practicum-class'
     | '/access-code'
     | '/history'
-    | '/mizaj-analisis-scanner'
+    | '/mizaj-scanner'
     | '/affiliate'
     | '/help'
     | '/profile'
     | '/ebook/$slug'
     | '/history/$slug/edit'
+    | '/forgot-password/verify/reset'
     | '/additional-class/$slug'
     | '/main-class/$slug'
     | '/practicum-class/$slug'
@@ -401,23 +449,27 @@ export interface FileRouteTypes {
     | '/(auth)/_layout'
     | '/(dashboard)/_layout'
     | '/(dashboard)/_layout/'
+    | '/(auth)/_layout/forgot-password/'
     | '/(auth)/_layout/login/'
     | '/(auth)/_layout/register/'
     | '/(dashboard)/_layout/ebook/'
     | '/(dashboard)/_layout/herbal-store/'
     | '/(dashboard)/_layout/(mizaj-scanner)/access-code/$code'
     | '/(dashboard)/_layout/ebook/$slug/read'
+    | '/(auth)/_layout/forgot-password/verify/'
+    | '/(auth)/_layout/register/verify/'
     | '/(dashboard)/_layout/(class)/additional-class/'
     | '/(dashboard)/_layout/(class)/main-class/'
     | '/(dashboard)/_layout/(class)/practicum-class/'
     | '/(dashboard)/_layout/(mizaj-scanner)/access-code/'
     | '/(dashboard)/_layout/(mizaj-scanner)/history/'
-    | '/(dashboard)/_layout/(mizaj-scanner)/mizaj-analisis-scanner/'
+    | '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/'
     | '/(dashboard)/_layout/(settings)/affiliate/'
     | '/(dashboard)/_layout/(settings)/help/'
     | '/(dashboard)/_layout/(settings)/profile/'
     | '/(dashboard)/_layout/ebook/$slug/'
     | '/(dashboard)/_layout/(mizaj-scanner)/history/$slug/edit'
+    | '/(auth)/_layout/forgot-password/verify/reset/'
     | '/(dashboard)/_layout/(class)/additional-class/$slug/'
     | '/(dashboard)/_layout/(class)/main-class/$slug/'
     | '/(dashboard)/_layout/(class)/practicum-class/$slug/'
@@ -488,6 +540,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLayoutLoginIndexRouteImport
       parentRoute: typeof authLayoutRoute
     }
+    '/(auth)/_layout/forgot-password/': {
+      id: '/(auth)/_layout/forgot-password/'
+      path: '/forgot-password'
+      fullPath: '/forgot-password/'
+      preLoaderRoute: typeof authLayoutForgotPasswordIndexRouteImport
+      parentRoute: typeof authLayoutRoute
+    }
     '/(dashboard)/_layout/ebook/$slug/': {
       id: '/(dashboard)/_layout/ebook/$slug/'
       path: '/ebook/$slug'
@@ -516,11 +575,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardLayoutsettingsAffiliateIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
-    '/(dashboard)/_layout/(mizaj-scanner)/mizaj-analisis-scanner/': {
-      id: '/(dashboard)/_layout/(mizaj-scanner)/mizaj-analisis-scanner/'
-      path: '/mizaj-analisis-scanner'
-      fullPath: '/mizaj-analisis-scanner/'
-      preLoaderRoute: typeof dashboardLayoutmizajScannerMizajAnalisisScannerIndexRouteImport
+    '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/': {
+      id: '/(dashboard)/_layout/(mizaj-scanner)/mizaj-scanner/'
+      path: '/mizaj-scanner'
+      fullPath: '/mizaj-scanner/'
+      preLoaderRoute: typeof dashboardLayoutmizajScannerMizajScannerIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
     '/(dashboard)/_layout/(mizaj-scanner)/history/': {
@@ -557,6 +616,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/additional-class/'
       preLoaderRoute: typeof dashboardLayoutclassAdditionalClassIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(auth)/_layout/register/verify/': {
+      id: '/(auth)/_layout/register/verify/'
+      path: '/register/verify'
+      fullPath: '/register/verify/'
+      preLoaderRoute: typeof authLayoutRegisterVerifyIndexRouteImport
+      parentRoute: typeof authLayoutRoute
+    }
+    '/(auth)/_layout/forgot-password/verify/': {
+      id: '/(auth)/_layout/forgot-password/verify/'
+      path: '/forgot-password/verify'
+      fullPath: '/forgot-password/verify/'
+      preLoaderRoute: typeof authLayoutForgotPasswordVerifyIndexRouteImport
+      parentRoute: typeof authLayoutRoute
     }
     '/(dashboard)/_layout/ebook/$slug/read': {
       id: '/(dashboard)/_layout/ebook/$slug/read'
@@ -599,6 +672,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/additional-class/$slug/'
       preLoaderRoute: typeof dashboardLayoutclassAdditionalClassSlugIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(auth)/_layout/forgot-password/verify/reset/': {
+      id: '/(auth)/_layout/forgot-password/verify/reset/'
+      path: '/forgot-password/verify/reset'
+      fullPath: '/forgot-password/verify/reset/'
+      preLoaderRoute: typeof authLayoutForgotPasswordVerifyResetIndexRouteImport
+      parentRoute: typeof authLayoutRoute
     }
     '/(dashboard)/_layout/(mizaj-scanner)/history/$slug/edit': {
       id: '/(dashboard)/_layout/(mizaj-scanner)/history/$slug/edit'
@@ -667,13 +747,23 @@ declare module '@tanstack/react-router' {
 }
 
 interface authLayoutRouteChildren {
+  authLayoutForgotPasswordIndexRoute: typeof authLayoutForgotPasswordIndexRoute
   authLayoutLoginIndexRoute: typeof authLayoutLoginIndexRoute
   authLayoutRegisterIndexRoute: typeof authLayoutRegisterIndexRoute
+  authLayoutForgotPasswordVerifyIndexRoute: typeof authLayoutForgotPasswordVerifyIndexRoute
+  authLayoutRegisterVerifyIndexRoute: typeof authLayoutRegisterVerifyIndexRoute
+  authLayoutForgotPasswordVerifyResetIndexRoute: typeof authLayoutForgotPasswordVerifyResetIndexRoute
 }
 
 const authLayoutRouteChildren: authLayoutRouteChildren = {
+  authLayoutForgotPasswordIndexRoute: authLayoutForgotPasswordIndexRoute,
   authLayoutLoginIndexRoute: authLayoutLoginIndexRoute,
   authLayoutRegisterIndexRoute: authLayoutRegisterIndexRoute,
+  authLayoutForgotPasswordVerifyIndexRoute:
+    authLayoutForgotPasswordVerifyIndexRoute,
+  authLayoutRegisterVerifyIndexRoute: authLayoutRegisterVerifyIndexRoute,
+  authLayoutForgotPasswordVerifyResetIndexRoute:
+    authLayoutForgotPasswordVerifyResetIndexRoute,
 }
 
 const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
@@ -691,7 +781,7 @@ interface dashboardLayoutRouteChildren {
   dashboardLayoutclassPracticumClassIndexRoute: typeof dashboardLayoutclassPracticumClassIndexRoute
   dashboardLayoutmizajScannerAccessCodeIndexRoute: typeof dashboardLayoutmizajScannerAccessCodeIndexRoute
   dashboardLayoutmizajScannerHistoryIndexRoute: typeof dashboardLayoutmizajScannerHistoryIndexRoute
-  dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute: typeof dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute
+  dashboardLayoutmizajScannerMizajScannerIndexRoute: typeof dashboardLayoutmizajScannerMizajScannerIndexRoute
   dashboardLayoutsettingsAffiliateIndexRoute: typeof dashboardLayoutsettingsAffiliateIndexRoute
   dashboardLayoutsettingsHelpIndexRoute: typeof dashboardLayoutsettingsHelpIndexRoute
   dashboardLayoutsettingsProfileIndexRoute: typeof dashboardLayoutsettingsProfileIndexRoute
@@ -728,8 +818,8 @@ const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
     dashboardLayoutmizajScannerAccessCodeIndexRoute,
   dashboardLayoutmizajScannerHistoryIndexRoute:
     dashboardLayoutmizajScannerHistoryIndexRoute,
-  dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute:
-    dashboardLayoutmizajScannerMizajAnalisisScannerIndexRoute,
+  dashboardLayoutmizajScannerMizajScannerIndexRoute:
+    dashboardLayoutmizajScannerMizajScannerIndexRoute,
   dashboardLayoutsettingsAffiliateIndexRoute:
     dashboardLayoutsettingsAffiliateIndexRoute,
   dashboardLayoutsettingsHelpIndexRoute: dashboardLayoutsettingsHelpIndexRoute,

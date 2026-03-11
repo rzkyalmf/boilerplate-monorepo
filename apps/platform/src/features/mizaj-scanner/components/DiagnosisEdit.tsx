@@ -1,4 +1,5 @@
 import { Skeleton } from "@ithbi/ui/skeleton";
+import type { JiwaDominantType } from "@ithbi/ui/types";
 import { useEffect, useState } from "react";
 import { useUpdateDiagnosis } from "../api/mutations";
 import {
@@ -10,7 +11,6 @@ import {
 	useGetIndicationCategories,
 	useGetMizajCategories,
 } from "../api/queries";
-import type { JiwaDominantType } from "../types";
 import { AnalysisEditCard } from "./diagnosis-edit-detail/analysis-edit-card";
 import { AttachmentsEditCard } from "./diagnosis-edit-detail/attachments-edit-card";
 import { DiagnosisEditHeader } from "./diagnosis-edit-detail/diagnosis-edit-header";

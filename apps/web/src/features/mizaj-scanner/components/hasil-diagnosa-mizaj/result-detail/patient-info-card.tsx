@@ -34,7 +34,7 @@ const censorWhatsapp = (value?: string) => {
 	if (!value) return "";
 	const digits = value.replace(/\D/g, "");
 	if (digits.length <= 2) return digits;
-	return `${"*".repeat(digits.length - 4)}${digits.slice(-4)}`;
+	return `${"+62*****"}${digits.slice(-4)}`;
 };
 
 export const PatientInfoCard = ({ result }: { result: MizajResultSummary }) => {
@@ -62,14 +62,7 @@ export const PatientInfoCard = ({ result }: { result: MizajResultSummary }) => {
 					label="WhatsApp"
 					value={censorWhatsapp(result.patient.whatsapp ?? "")}
 				/>
-				<InfoItem
-					label="Tanggal Diagnosa"
-					value={new Date(result.createdAt).toLocaleDateString("id-ID", {
-						day: "numeric",
-						month: "short",
-						year: "numeric",
-					})}
-				/>
+
 				<InfoItem label="ID" value={`#${result.slug}`} />
 				<InfoItem
 					label="Metode"
@@ -87,8 +80,16 @@ export const PatientInfoCard = ({ result }: { result: MizajResultSummary }) => {
 						}
 					/>
 				)}
-				<InfoItem label="Provinsi" value={result.patient.province ?? ""} />
 				<InfoItem label="Musim" value={result.patient.season ?? ""} />
+				<InfoItem label="Provinsi" value={result.patient.province ?? ""} />
+				<InfoItem
+					label="Tanggal Diagnosa"
+					value={new Date(result.createdAt).toLocaleDateString("id-ID", {
+						day: "numeric",
+						month: "short",
+						year: "numeric",
+					})}
+				/>
 			</CardContent>
 		</Card>
 	);

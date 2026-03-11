@@ -1,19 +1,11 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@ithbi/ui/avatar";
-import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
 } from "@ithbi/ui/dialog";
-import { Input } from "@ithbi/ui/input";
-import { Label } from "@ithbi/ui/label";
 import { TextWithNewlineSpacing } from "@ithbi/ui/text-with-newline-spacing";
-import { Textarea } from "@ithbi/ui/textarea";
-import { useState } from "react";
-import { toast } from "react-hot-toast";
-import { useMe } from "@/features/auth/api/queries";
-import { useCreateQnaAnswer } from "@/features/course/api/mutations";
 import type { QnaThread } from "@/features/course/api/queries";
 import { formatRelativeOrAbsolute } from "@/utils/date";
 
@@ -34,52 +26,10 @@ export const CreateAnswersDialog = ({
 	premiumClassTitle,
 	premiumClassLevel,
 }: CreateAnswersDialogProps) => {
-	const { data: auth } = useMe();
-	const isAdmin = (auth?.data?.role ?? "").toLowerCase() === "admin";
-
-	const [answerText, setAnswerText] = useState("");
-	const { mutate: createAnswer, isPending } = useCreateQnaAnswer();
-
 	const answers: QnaAnswer[] = thread?.answers ?? [];
 
 	const handleClose = () => {
 		onOpenChange(false);
-		setAnswerText("");
-	};
-
-	const handleSubmit = (e: React.FormEvent) => {
-		e.preventDefault();
-		if (!isAdmin) {
-			toast.error("Akses terbatas: hanya admin yang dapat membalas.");
-			return;
-		}
-		if (answers.length > 0) {
-			toast.error("Pertanyaan ini sudah memiliki balasan.");
-			return;
-		}
-		if (!thread) return;
-
-		// Get file input for attachments
-		const form = e.target as HTMLFormElement;
-		const fileInput = form.querySelector(
-			'input[name="files"]',
-		) as HTMLInputElement;
-		const files = fileInput?.files;
-
-		createAnswer(
-			{
-				threadId: thread.id,
-				content: answerText,
-				files: files,
-			},
-			{
-				onSuccess: () => {
-					setAnswerText("");
-					if (fileInput) fileInput.value = "";
-					// onOpenChange(false); // Optional: close dialog on success
-				},
-			},
-		);
 	};
 
 	const askerName = thread?.askerName ?? "Pengguna";
@@ -213,45 +163,6 @@ export const CreateAnswersDialog = ({
 								})
 							)}
 						</div>
-
-						{/* Answer Form (Admin Only) */}
-						{isAdmin && answers.length === 0 && (
-							<div className="pt-4 space-y-3">
-								<h4 className="text-sm font-semibold text-gray-700">
-									Balas Pertanyaan
-								</h4>
-								<form onSubmit={handleSubmit} className="space-y-3">
-									<Textarea
-										placeholder="Tulis jawaban Anda..."
-										rows={4}
-										value={answerText}
-										onChange={(e) => setAnswerText(e.target.value)}
-										required
-									/>
-
-									<div className="space-y-1">
-										<Label htmlFor="files">Lampiran (opsional)</Label>
-										<Input id="files" name="files" type="file" multiple />
-										<p className="text-xs text-muted-foreground">
-											Opsional: lampirkan materi atau catatan.
-										</p>
-									</div>
-
-									<div className="flex justify-end">
-										<Button type="submit" disabled={isPending}>
-											{isPending ? "Mengirim..." : "Kirim Jawaban"}
-										</Button>
-									</div>
-								</form>
-							</div>
-						)}
-
-						{/* If admin and already answered, maybe show message or allow edit (edit not requested yet but good to have context) */}
-						{isAdmin && answers.length > 0 && (
-							<p className="text-xs text-gray-400 text-right">
-								Anda sudah menjawab pertanyaan ini.
-							</p>
-						)}
 					</div>
 				) : (
 					<div className="py-10 text-center text-gray-500">

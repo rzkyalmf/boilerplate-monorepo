@@ -8,6 +8,7 @@ import type { CreateUser, UpdateUser } from "../../types/user/user.type.js";
 export interface IUser {
 	getOne: (userIdOrEmail: string) => Promise<User>;
 	getAllByAffiliateStatus: (status: AffiliateStatus) => Promise<User[]>;
+	countActive: () => Promise<number>;
 	checkEmailExists: (email: string) => Promise<User | null>;
 	create: (data: CreateUser) => Promise<User>;
 	update: (id: string, data: UpdateUser) => Promise<User>;

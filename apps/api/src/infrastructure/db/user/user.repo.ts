@@ -78,6 +78,25 @@ export class UserRepository implements IUser {
 		}
 	}
 
+	async countActive() {
+		try {
+			return await this.prisma.user.count({
+				where: {
+					isVerified: true,
+					onBanned: false,
+				},
+			});
+		} catch (error) {
+			console.error(`${this.constructor.name}.countActive failed:`, error);
+			if (error instanceof Prisma.PrismaClientKnownRequestError) {
+				throw new DBError("Failed to count active users from database");
+			}
+			throw new DBError(
+				"Unexpected error occurred while counting active users",
+			);
+		}
+	}
+
 	async checkEmailExists(email: string) {
 		try {
 			const user = await this.prisma.user.findFirst({

@@ -8,7 +8,13 @@ import {
 	DropdownMenuTrigger,
 } from "@ithbi/ui/dropdown-menu";
 import { Link } from "@tanstack/react-router";
-import { BookOpen, Layers3, MoreHorizontal } from "lucide-react";
+import {
+	BookOpen,
+	KeyRound,
+	Layers3,
+	MessageCircle,
+	MoreHorizontal,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import type { PremiumClassListItem } from "@/features/courses/api/queries";
 
@@ -127,6 +133,26 @@ export function CourseTable({
 											Batch
 										</Link>
 									</DropdownMenuItem>
+									<DropdownMenuItem asChild>
+										<Link
+											to="/courses/$classId/discussion"
+											params={{ classId: item.id }}
+											className="flex items-center gap-2"
+										>
+											<MessageCircle className="h-4 w-4" />
+											Diskusi
+										</Link>
+									</DropdownMenuItem>
+									<DropdownMenuItem asChild>
+										<Link
+											to="/courses/$classId/access"
+											params={{ classId: item.id }}
+											className="flex items-center gap-2"
+										>
+											<KeyRound className="h-4 w-4" />
+											Akses
+										</Link>
+									</DropdownMenuItem>
 								</DropdownMenuContent>
 							</DropdownMenu>
 							<Button size="sm" variant="outline" onClick={() => onEdit(item)}>
@@ -192,6 +218,26 @@ export function CourseTable({
 									>
 										<Layers3 className="h-4 w-4" />
 										Batch
+									</Link>
+								</DropdownMenuItem>
+								<DropdownMenuItem asChild>
+									<Link
+										to="/courses/$classId/discussion"
+										params={{ classId: item.id }}
+										className="flex items-center gap-2"
+									>
+										<MessageCircle className="h-4 w-4" />
+										Diskusi
+									</Link>
+								</DropdownMenuItem>
+								<DropdownMenuItem asChild>
+									<Link
+										to="/courses/$classId/access"
+										params={{ classId: item.id }}
+										className="flex items-center gap-2"
+									>
+										<KeyRound className="h-4 w-4" />
+										Akses
 									</Link>
 								</DropdownMenuItem>
 							</DropdownMenuContent>

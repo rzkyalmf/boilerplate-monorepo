@@ -13,6 +13,7 @@ import type {
 // Interface Premium Class
 export interface IPremiumClass {
 	getAll: () => Promise<PremiumClass[]>;
+	countAll: () => Promise<number>;
 	getOne: (id: string) => Promise<PremiumClass>;
 	getOneBySlug: (slug: string) => Promise<PremiumClass>;
 	create: (data: CreatePremiumClass) => Promise<PremiumClass>;

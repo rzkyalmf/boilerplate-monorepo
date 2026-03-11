@@ -1,25 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import {
-	BookOpen,
-	Brain,
-	FlaskConical,
-	Sparkles,
-	TrendingUp,
-} from "lucide-react";
-import { useMe } from "@/features/auth/api/queries";
-
-type TopUser = {
-	name: string;
-	count: number;
-};
-
-const topMizajUsers: TopUser[] = [
-	{ name: "dr. Aisyah F.", count: 128 },
-	{ name: "Ust. Salman R.", count: 104 },
-	{ name: "dr. Habibullah", count: 96 },
-	{ name: "Terapi Center Al-Hikmah", count: 81 },
-	{ name: "Klinik Sehat Barakah", count: 72 },
-];
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpen, Brain, FlaskConical, Sparkles } from "lucide-react";
+import { useAdminMe } from "@/features/auth/api/queries";
 
 const DASHBOARD_TUTORIAL_VIDEO_URL =
 	"https://www.youtube.com/embed/q7_aD5n1c7k";
@@ -29,9 +10,14 @@ export const Route = createFileRoute("/(dashboard)/_layout/")({
 });
 
 function App() {
-	const { data } = useMe();
+	const { data } = useAdminMe();
 	const me = data?.data;
-	const displayName = me?.name ?? "Rizky Alam Firmansyah";
+	const displayName = me?.name ?? "Admin";
+	const stats = me?.stats;
+	const totalClasses = stats?.totalClasses ?? 0;
+	const totalActiveUsers = stats?.totalActiveUsers ?? 0;
+	const totalPatients = stats?.totalPatients ?? 0;
+	const totalEbooks = stats?.totalEbooks ?? 0;
 
 	return (
 		<div className="home-dashboard">
@@ -47,53 +33,45 @@ function App() {
 			<div className="home-dashboard-main">
 				<div className="home-dashboard-main-content">
 					<section className="home-dashboard-stats">
-						<a href="/main-class" className="home-dashboard-card">
+						<Link to="/courses" className="home-dashboard-card">
 							<div className="home-dashboard-card-icon">
 								<Sparkles className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
-								<p className="home-dashboard-card-label">
-									Kelas Utama Dimiliki
-								</p>
+								<p className="home-dashboard-card-value">{totalClasses}</p>
+								<p className="home-dashboard-card-label">Total Kelas</p>
 							</div>
-						</a>
+						</Link>
 
-						<a href="/practicum-class" className="home-dashboard-card">
+						<Link to="/users" className="home-dashboard-card">
 							<div className="home-dashboard-card-icon">
 								<FlaskConical className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
-								<p className="home-dashboard-card-label">
-									Kelas Praktikum Dimiliki
-								</p>
+								<p className="home-dashboard-card-value">{totalActiveUsers}</p>
+								<p className="home-dashboard-card-label">User Aktif</p>
 							</div>
-						</a>
+						</Link>
 
-						<a href="/additional-class" className="home-dashboard-card">
+						<Link to="/diagnosis" className="home-dashboard-card">
 							<div className="home-dashboard-card-icon">
 								<Brain className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
-								<p className="home-dashboard-card-label">
-									Kelas Tambahan Dimiliki
-								</p>
+								<p className="home-dashboard-card-value">{totalPatients}</p>
+								<p className="home-dashboard-card-label">Total Pasien Mizaj</p>
 							</div>
-						</a>
+						</Link>
 
-						<a href="/ebook" className="home-dashboard-card">
+						<Link to="/ebook" className="home-dashboard-card">
 							<div className="home-dashboard-card-icon">
 								<BookOpen className="h-5 w-5" />
 							</div>
 							<div className="home-dashboard-card-body">
-								<p className="home-dashboard-card-value">0</p>
-								<p className="home-dashboard-card-label">
-									Total E-Book Dimiliki
-								</p>
+								<p className="home-dashboard-card-value">{totalEbooks}</p>
+								<p className="home-dashboard-card-label">Total E-Book</p>
 							</div>
-						</a>
+						</Link>
 					</section>
 				</div>
 
@@ -119,37 +97,6 @@ function App() {
 								allowFullScreen
 								title="Intro Dashboard & Mizaj Scanner"
 							/>
-						</div>
-					</section>
-
-					<section className="home-dashboard-panel">
-						<div className="home-dashboard-panel-header">
-							<div>
-								<p className="home-dashboard-panel-title">
-									Top praktisi Mizaj Scanner
-								</p>
-								<p className="home-dashboard-panel-subtitle">
-									5 praktisi dengan jumlah pasien analisis terbanyak.
-								</p>
-							</div>
-							<TrendingUp className="h-4 w-4 text-emerald-500" />
-						</div>
-
-						<div className="home-dashboard-user-list">
-							{topMizajUsers.map((user, index) => (
-								<div key={user.name} className="home-dashboard-user-item">
-									<div className="home-dashboard-user-info">
-										<div className="home-dashboard-user-rank">{index + 1}</div>
-										<div>
-											<p className="home-dashboard-user-name">{user.name}</p>
-											<p className="home-dashboard-user-count">
-												{user.count} pasien dianalisis
-											</p>
-										</div>
-									</div>
-									<p className="home-dashboard-user-score">{user.count}</p>
-								</div>
-							))}
 						</div>
 					</section>
 				</aside>

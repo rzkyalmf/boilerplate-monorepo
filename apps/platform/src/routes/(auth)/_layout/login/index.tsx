@@ -90,7 +90,7 @@ function RouteComponent() {
 
 					<div>
 						<a
-							href="/lupa-password"
+							href="/forgot-password"
 							className="block text-gray-500 hover:text-emerald-600 font-light"
 						>
 							Lupa Password?
@@ -118,7 +118,7 @@ function RouteComponent() {
 
 			<section className="auth-footer">
 				<p className="font-light tracking-normal text-gray-500">
-					Belum punya akun?{" "}
+					Belum punya akun ?{" "}
 					<Link to="/register" className="font-normal hover:text-emerald-600">
 						Daftar
 					</Link>

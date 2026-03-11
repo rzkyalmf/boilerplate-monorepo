@@ -101,6 +101,23 @@ export const useGetDiagnosisResult = (slug: string) => {
 	});
 };
 
+export const useTopMizajUsers = (limit = 5) => {
+	return useQuery({
+		queryKey: ["top-mizaj-users", limit],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1.diagnosis["top-users"].get({
+				query: { limit: String(limit) },
+			});
+
+			if (error) {
+				throw new Error("Gagal mengambil top pengguna");
+			}
+
+			return data.data ?? [];
+		},
+	});
+};
+
 export const useGetMizajCategories = () => {
 	return useQuery({
 		queryKey: ["mizaj-categories"],
@@ -218,4 +235,8 @@ export type FormulaData = NonNullable<
 
 export type MentorNoteData = NonNullable<
 	ReturnType<typeof useGetMentorNotes>["data"]
+>[number];
+
+export type TopUser = NonNullable<
+	ReturnType<typeof useTopMizajUsers>["data"]
 >[number];

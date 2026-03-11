@@ -8,8 +8,8 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@ithbi/ui/select";
+import { PROVINCES } from "@ithbi/ui/types";
 import { User } from "lucide-react";
-import { PROVINCES } from "../../types";
 
 interface PatientFormCardProps {
 	data: {

@@ -1,5 +1,6 @@
-import { injectable } from "inversify";
+import { inject, injectable } from "inversify";
 import { resend } from "../../../infrastructure/communications/mail/resend.config.js";
+import { TYPES } from "../../../infrastructure/entity/injection-tokens.js";
 import type { IUser } from "../../../infrastructure/entity/interfaces/user/user.interface.js";
 import type { IJWT } from "../../security/jwt/interfaces/jwt.interface.js";
 import { EmailError } from "./errors/email.error.js";
@@ -8,8 +9,8 @@ import type { IEmailService } from "./interfaces/email.interface.js";
 @injectable()
 export class EmailServices implements IEmailService {
 	constructor(
-		private userRepo: IUser,
-		private jwt: IJWT,
+		@inject(TYPES.userRepo) private userRepo: IUser,
+		@inject(TYPES.jwt) private jwt: IJWT,
 	) {}
 
 	async sendVerificationCode(token: string, code: string) {

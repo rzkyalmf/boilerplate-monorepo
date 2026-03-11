@@ -17,3 +17,19 @@ export const useMe = () => {
 		retry: false,
 	});
 };
+
+export const useAdminMe = () => {
+	return useQuery({
+		queryKey: ["admin-me"],
+		queryFn: async () => {
+			const { data, error } = await api.api.v1.admin.me.get();
+
+			if (error) {
+				throw new Error("Unauthenticated");
+			}
+
+			return data;
+		},
+		retry: false,
+	});
+};

@@ -1,6 +1,7 @@
 import type {
 	InstallmentPayment,
 	PointTransaction,
+	Prisma,
 	TransactionPremiumClass,
 } from "../../../../../generated/prisma/client.js";
 
@@ -22,6 +23,20 @@ export type CreateTransactionPremiumClass = Pick<
 	isFullyPaid?: boolean;
 };
 export type UpdateTransactionPremiumClass = Partial<TransactionPremiumClass>;
+
+export type TransactionPremiumClassWithRelations =
+	Prisma.TransactionPremiumClassGetPayload<{
+		include: {
+			user: true;
+			batchPremiumClass: {
+				include: {
+					premiumClass: true;
+					batch: true;
+					premiumClassAccess: true;
+				};
+			};
+		};
+	}>;
 
 // Filter options for getAll method
 export interface TransactionPremiumClassFilters {

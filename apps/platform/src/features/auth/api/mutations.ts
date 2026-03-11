@@ -8,6 +8,28 @@ type LoginSchema = {
 	password: string;
 };
 
+type RegisterSchema = {
+	name: string;
+	email: string;
+	phoneNumber: string;
+	password: string;
+	referralCode?: string;
+};
+
+type EmailPayload = {
+	email: string;
+};
+
+type VerifyOtpPayload = {
+	token: string;
+	code: string;
+};
+
+type ResetPasswordPayload = {
+	token: string;
+	password: string;
+};
+
 export const useLogin = () => {
 	const navigate = useNavigate();
 
@@ -63,6 +85,152 @@ export const useLogout = () => {
 					? error.message
 					: "Logout gagal",
 			);
+		},
+	});
+};
+
+export const useRegister = () => {
+	return useMutation({
+		mutationKey: ["register"],
+		mutationFn: async ({
+			name,
+			email,
+			phoneNumber,
+			password,
+			referralCode,
+		}: RegisterSchema) => {
+			const { data, error } = await api.api.v1.register.post({
+				name,
+				email,
+				phoneNumber,
+				password,
+				referralCode,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ?? "Register gagal";
+				throw new Error(message);
+			}
+
+			return data.data?.token ?? "";
+		},
+		onSuccess: () => {
+			toast.success("Kode verifikasi dikirim ke email");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useForgotPassword = () => {
+	return useMutation({
+		mutationKey: ["forgot-password"],
+		mutationFn: async ({ email }: EmailPayload) => {
+			const { data, error } = await api.api.v1["forgot-password"].post({
+				email,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					"Gagal mengirim email reset";
+				throw new Error(message);
+			}
+
+			return data.data?.token ?? "";
+		},
+		onSuccess: () => {
+			toast.success("Kode verifikasi dikirim ke email");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useVerifyForgotPassword = () => {
+	return useMutation({
+		mutationKey: ["verify-forgot-password"],
+		mutationFn: async ({ token, code }: VerifyOtpPayload) => {
+			const { data, error } = await api.api.v1["verify-forgot-password"].post({
+				token,
+				code,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ?? "Verifikasi gagal";
+				throw new Error(message);
+			}
+
+			return data.data?.token ?? "";
+		},
+		onSuccess: () => {
+			toast.success("Kode verifikasi valid");
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useResetPassword = () => {
+	const navigate = useNavigate();
+
+	return useMutation({
+		mutationKey: ["reset-password"],
+		mutationFn: async ({ token, password }: ResetPasswordPayload) => {
+			const { data, error } = await api.api.v1["reset-password"].post({
+				token,
+				password,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ??
+					"Gagal mereset password";
+				throw new Error(message);
+			}
+
+			return data;
+		},
+		onSuccess: () => {
+			toast.success("Password berhasil diubah");
+			navigate({ to: "/login" });
+		},
+		onError: (error) => {
+			toast.error(error.message);
+		},
+	});
+};
+
+export const useVerifyRegister = () => {
+	const navigate = useNavigate();
+
+	return useMutation({
+		mutationKey: ["verify-register"],
+		mutationFn: async ({ token, code }: VerifyOtpPayload) => {
+			const { data, error } = await api.api.v1.verify.post({
+				token,
+				code,
+			});
+
+			if (error) {
+				const message =
+					(error.value as { message?: string })?.message ?? "Verifikasi gagal";
+				throw new Error(message);
+			}
+
+			return data;
+		},
+		onSuccess: () => {
+			toast.success("Akun berhasil diverifikasi");
+			navigate({ to: "/login" });
+		},
+		onError: (error) => {
+			toast.error(error.message);
 		},
 	});
 };

@@ -1,8 +1,8 @@
+import type { JiwaDominantType } from "@ithbi/ui/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { sanitizeHTML } from "@/lib/utils";
 import { api } from "@/utils/api";
-import type { JiwaDominantType } from "../types";
 import type { DiagnosisResultDetailData } from "./queries";
 
 // --- Update Diagnosis ---

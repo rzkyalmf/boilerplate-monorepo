@@ -10,7 +10,7 @@ interface PremiumClassAccess {
 
 interface PremiumClassInfo {
 	title: string;
-	level: string;
+	level: string | null;
 }
 
 interface BatchInfo {
@@ -52,6 +52,7 @@ export class TransactionDTO {
 			installmentDueDate: this.trx.installmentDueDate ?? null,
 
 			batchPremiumClassId: this.trx.batchPremiumClassId,
+			batchName: this.trx.batchPremiumClass?.batch?.batchName ?? null,
 			premiumClassAccessId: access?.id ?? null,
 			onBanned: access?.onBanned ?? false,
 		};
