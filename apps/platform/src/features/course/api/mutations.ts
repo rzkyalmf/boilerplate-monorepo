@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
-import { api } from "@/utils/api";
+import { api } from "@/lib/api";
 
 export const useCreateQnaThread = () => {
 	const queryClient = useQueryClient();

@@ -1,9 +1,8 @@
+import { VideoPlayer } from "@ithbi/ui/video-player";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Brain, FlaskConical, Sparkles } from "lucide-react";
 import { useAdminMe } from "@/features/auth/api/queries";
-
-const DASHBOARD_TUTORIAL_VIDEO_URL =
-	"https://www.youtube.com/embed/q7_aD5n1c7k";
+import { useContentLink } from "@/features/content/api/queries";
 
 export const Route = createFileRoute("/(dashboard)/_layout/")({
 	component: App,
@@ -18,6 +17,8 @@ function App() {
 	const totalActiveUsers = stats?.totalActiveUsers ?? 0;
 	const totalPatients = stats?.totalPatients ?? 0;
 	const totalEbooks = stats?.totalEbooks ?? 0;
+	const { data: adminVideo } = useContentLink("ADMIN_GUIDE_VIDEO");
+	const adminVideoUrl = adminVideo?.url ?? "";
 
 	return (
 		<div className="home-dashboard">
@@ -88,16 +89,10 @@ function App() {
 							</div>
 						</div>
 
-						<div className="home-dashboard-video-thumbnail">
-							<iframe
-								src={DASHBOARD_TUTORIAL_VIDEO_URL}
-								className="absolute inset-0 h-full w-full"
-								frameBorder="0"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								allowFullScreen
-								title="Intro Dashboard & Mizaj Scanner"
-							/>
-						</div>
+						<VideoPlayer
+							videoUrl={adminVideoUrl}
+							title="Intro Dashboard & Mizaj Scanner"
+						/>
 					</section>
 				</aside>
 			</div>

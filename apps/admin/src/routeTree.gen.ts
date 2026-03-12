@@ -17,6 +17,7 @@ import { Route as dashboardLayoutSettingsIndexRouteImport } from './routes/(dash
 import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
 import { Route as dashboardLayoutDiagnosisIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/index'
 import { Route as dashboardLayoutCoursesIndexRouteImport } from './routes/(dashboard)/_layout/courses/index'
+import { Route as dashboardLayoutContentIndexRouteImport } from './routes/(dashboard)/_layout/content/index'
 import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
 import { Route as dashboardLayoutEbookPurchasesIndexRouteImport } from './routes/(dashboard)/_layout/ebook/purchases/index'
 import { Route as dashboardLayoutDiagnosisTensiFormulaIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/tensi-formula/index'
@@ -78,6 +79,12 @@ const dashboardLayoutCoursesIndexRoute =
   dashboardLayoutCoursesIndexRouteImport.update({
     id: '/courses/',
     path: '/courses/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutContentIndexRoute =
+  dashboardLayoutContentIndexRouteImport.update({
+    id: '/content/',
+    path: '/content/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
 const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
@@ -199,6 +206,7 @@ const dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRout
 export interface FileRoutesByFullPath {
   '/': typeof dashboardLayoutIndexRoute
   '/login/': typeof authLayoutLoginIndexRoute
+  '/content/': typeof dashboardLayoutContentIndexRoute
   '/courses/': typeof dashboardLayoutCoursesIndexRoute
   '/diagnosis/': typeof dashboardLayoutDiagnosisIndexRoute
   '/ebook/': typeof dashboardLayoutEbookIndexRoute
@@ -226,6 +234,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof dashboardLayoutIndexRoute
   '/login': typeof authLayoutLoginIndexRoute
+  '/content': typeof dashboardLayoutContentIndexRoute
   '/courses': typeof dashboardLayoutCoursesIndexRoute
   '/diagnosis': typeof dashboardLayoutDiagnosisIndexRoute
   '/ebook': typeof dashboardLayoutEbookIndexRoute
@@ -256,6 +265,7 @@ export interface FileRoutesById {
   '/(dashboard)/_layout': typeof dashboardLayoutRouteWithChildren
   '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
   '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
+  '/(dashboard)/_layout/content/': typeof dashboardLayoutContentIndexRoute
   '/(dashboard)/_layout/courses/': typeof dashboardLayoutCoursesIndexRoute
   '/(dashboard)/_layout/diagnosis/': typeof dashboardLayoutDiagnosisIndexRoute
   '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login/'
+    | '/content/'
     | '/courses/'
     | '/diagnosis/'
     | '/ebook/'
@@ -312,6 +323,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/content'
     | '/courses'
     | '/diagnosis'
     | '/ebook'
@@ -341,6 +353,7 @@ export interface FileRouteTypes {
     | '/(dashboard)/_layout'
     | '/(dashboard)/_layout/'
     | '/(auth)/_layout/login/'
+    | '/(dashboard)/_layout/content/'
     | '/(dashboard)/_layout/courses/'
     | '/(dashboard)/_layout/diagnosis/'
     | '/(dashboard)/_layout/ebook/'
@@ -427,6 +440,13 @@ declare module '@tanstack/react-router' {
       path: '/courses'
       fullPath: '/courses/'
       preLoaderRoute: typeof dashboardLayoutCoursesIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/content/': {
+      id: '/(dashboard)/_layout/content/'
+      path: '/content'
+      fullPath: '/content/'
+      preLoaderRoute: typeof dashboardLayoutContentIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
     '/(auth)/_layout/login/': {
@@ -579,6 +599,7 @@ const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
 
 interface dashboardLayoutRouteChildren {
   dashboardLayoutIndexRoute: typeof dashboardLayoutIndexRoute
+  dashboardLayoutContentIndexRoute: typeof dashboardLayoutContentIndexRoute
   dashboardLayoutCoursesIndexRoute: typeof dashboardLayoutCoursesIndexRoute
   dashboardLayoutDiagnosisIndexRoute: typeof dashboardLayoutDiagnosisIndexRoute
   dashboardLayoutEbookIndexRoute: typeof dashboardLayoutEbookIndexRoute
@@ -606,6 +627,7 @@ interface dashboardLayoutRouteChildren {
 
 const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
   dashboardLayoutIndexRoute: dashboardLayoutIndexRoute,
+  dashboardLayoutContentIndexRoute: dashboardLayoutContentIndexRoute,
   dashboardLayoutCoursesIndexRoute: dashboardLayoutCoursesIndexRoute,
   dashboardLayoutDiagnosisIndexRoute: dashboardLayoutDiagnosisIndexRoute,
   dashboardLayoutEbookIndexRoute: dashboardLayoutEbookIndexRoute,

@@ -4,6 +4,7 @@ import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { KeyRound } from "lucide-react";
 import { useState } from "react";
 import { useVerifyForgotPassword } from "@/features/auth/api/mutations";
+import { useAdminWhatsappLink } from "@/features/content/api/use-admin-whatsapp-link";
 
 export const Route = createFileRoute("/(auth)/_layout/forgot-password/verify/")(
 	{
@@ -16,6 +17,11 @@ function RouteComponent() {
 	const token = new URLSearchParams(location.search).get("token") ?? "";
 	const [code, setCode] = useState("");
 	const { mutate: verifyCode, isPending } = useVerifyForgotPassword();
+	const adminWhatsappLink = useAdminWhatsappLink(
+		"Halo Admin, saya [masukkan email anda] mengalami kendala tidak menerima kode OTP di halaman verifikasi lupa password (" +
+			window.location.href +
+			")",
+	);
 
 	const handleSubmit = (event: React.FormEvent) => {
 		event.preventDefault();
@@ -68,11 +74,7 @@ function RouteComponent() {
 				<p className="font-light tracking-normal text-gray-500">
 					Belum menerima kode ?{" "}
 					<a
-						href={`https://wa.me/6287794543529?text=${encodeURIComponent(
-							"Halo Admin, saya mengalami kendala tidak menerima kode OTP di halaman verifikasi lupa password (" +
-								window.location.href +
-								"). Email saya adalah: [masukkan email anda]",
-						)}`}
+						href={adminWhatsappLink}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="font-normal hover:text-emerald-600 cursor-pointer"

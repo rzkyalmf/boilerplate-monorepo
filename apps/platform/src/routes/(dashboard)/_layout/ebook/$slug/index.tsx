@@ -1,9 +1,8 @@
-import { buttonVariants } from "@ithbi/ui/button";
 import { useOneEbook } from "@/features/ebook/api/queries";
 import { EbookPurchaseDialogButton } from "@/features/ebook/components/EbookPurchaseDialogButton";
-import { currencyFormat } from "@/lib/currency-format";
 import { cn } from "@/lib/utils";
 import "@/styles/course-layout.css";
+import { buttonVariants } from "@ithbi/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	ArrowLeft,
@@ -12,6 +11,7 @@ import {
 	FileText,
 	UserRound,
 } from "lucide-react";
+import { currencyFormat } from "@/utils/currency-format";
 
 export const Route = createFileRoute("/(dashboard)/_layout/ebook/$slug/")({
 	component: RouteComponent,

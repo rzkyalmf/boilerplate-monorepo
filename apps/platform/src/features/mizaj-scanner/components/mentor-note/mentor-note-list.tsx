@@ -19,7 +19,7 @@ import { Badge } from "@ithbi/ui/badge";
 import { Button } from "@ithbi/ui/button";
 import { Edit2, Loader2, MessageSquare, Pill, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 import { useDeleteMentorNote } from "../../api/mutations";
 import { type MentorNoteData, useGetMentorNotes } from "../../api/queries";
 import { MentorNoteEditDialog } from "./mentor-note-edit-dialog";

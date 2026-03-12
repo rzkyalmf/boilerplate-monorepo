@@ -4,7 +4,7 @@ import { DataTable } from "@ithbi/ui/data-table";
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, User } from "lucide-react";
 import { useCallback, useState } from "react";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 
 import {
 	type HistoryAnalysisData,

@@ -10,6 +10,7 @@ import {
 	Users,
 } from "lucide-react";
 import { useState } from "react";
+import { useContentLink } from "@/features/content/api/queries";
 
 export const Route = createFileRoute("/")({
 	component: App,
@@ -17,6 +18,12 @@ export const Route = createFileRoute("/")({
 
 function App() {
 	const [showPrograms, setShowPrograms] = useState(false);
+	const { data: pengantarLink } = useContentLink("LANDING_CLASS_PENGANTAR");
+	const { data: basicLink } = useContentLink("LANDING_CLASS_BASIC");
+	const { data: advanceLink } = useContentLink("LANDING_CLASS_ADVANCE");
+	const pengantarUrl = pengantarLink?.url ?? "/program/kelas-pengantar";
+	const basicUrl = basicLink?.url ?? "/program/kelas-basic";
+	const advanceUrl = advanceLink?.url ?? "/program/kelas-advance";
 
 	return (
 		<LandingBackground>
@@ -116,7 +123,7 @@ function App() {
 
 							<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 								<a
-									href="/program/kelas-pengantar"
+									href={pengantarUrl}
 									className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:border-emerald-300 hover:bg-emerald-50 text-left"
 								>
 									<span className="w-fit rounded-full bg-emerald-100/50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700 border border-emerald-200">
@@ -136,7 +143,7 @@ function App() {
 								</a>
 
 								<a
-									href="/program/kelas-basic"
+									href={basicUrl}
 									className="group flex flex-col rounded-2xl border border-sky-200 bg-sky-50/50 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:border-sky-300 hover:bg-sky-50 text-left"
 								>
 									<span className="w-fit rounded-full bg-sky-100/50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 border border-sky-200">
@@ -155,7 +162,7 @@ function App() {
 								</a>
 
 								<a
-									href="/program/kelas-advance"
+									href={advanceUrl}
 									className="group flex flex-col rounded-2xl border border-violet-200 bg-violet-50/50 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:border-violet-300 hover:bg-violet-50 text-left"
 								>
 									<span className="w-fit rounded-full bg-violet-100/50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-violet-700 border border-violet-200">

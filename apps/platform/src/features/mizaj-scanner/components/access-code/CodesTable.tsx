@@ -3,7 +3,7 @@ import { Button } from "@ithbi/ui/button";
 import { DataTable } from "@ithbi/ui/data-table";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 
 import {
 	type FreeMizajCodeData,

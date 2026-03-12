@@ -1,6 +1,6 @@
 import { Badge } from "@ithbi/ui/badge";
 import { DataTable } from "@ithbi/ui/data-table";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 import type { PointTransactionData } from "../../api/queries";
 
 interface PointTransactionTableProps {

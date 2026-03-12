@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api } from "@/utils/api";
+import { api } from "@/lib/api";
 
 export const useGetFreeMizajCodes = (page = 1, limit = 10) => {
 	return useQuery({

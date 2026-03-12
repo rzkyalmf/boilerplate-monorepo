@@ -24,7 +24,7 @@ import {
 	type MentorNoteItem,
 	useMentorNotes,
 } from "@/features/diagnosis/api/queries";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 import { MentorNoteEditDialog } from "./mentor-note-edit-dialog";
 
 interface MentorNoteListProps {

@@ -1,6 +1,7 @@
 import {
 	BookOpen,
 	Brain,
+	FileText,
 	LayoutGrid,
 	Settings,
 	Stethoscope,
@@ -36,6 +37,11 @@ export const adminNavSections: AdminNavSection[] = [
 				label: "Users",
 				to: "/users",
 				icon: Users,
+			},
+			{
+				label: "Content",
+				to: "/content",
+				icon: FileText,
 			},
 			{
 				label: "Courses",

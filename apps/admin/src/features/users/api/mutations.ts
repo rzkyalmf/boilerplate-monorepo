@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { api } from "@/utils/api";
+import { api } from "@/lib/api";
 
 export const useGrantUserPoints = () => {
 	return useMutation({

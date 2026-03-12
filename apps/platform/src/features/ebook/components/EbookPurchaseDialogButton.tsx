@@ -10,7 +10,7 @@ import {
 import { Input } from "@ithbi/ui/input";
 import { Label } from "@ithbi/ui/label";
 import { useState } from "react";
-import { currencyFormat } from "@/lib/currency-format";
+import { currencyFormat } from "@/utils/currency-format";
 import { useRequestEbook } from "../api/mutations";
 
 interface EbookPurchaseDialogButtonProps {

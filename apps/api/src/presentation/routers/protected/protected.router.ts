@@ -1,5 +1,6 @@
 import { Elysia } from "elysia";
 import { affiliateRouter } from "./affiliate/affiliate.router.js";
+import { contentLinkRouter } from "./content/content-link.router.js";
 import { batchRouter } from "./course/batch/batch.router.js";
 import { batchPremiumClassRouter } from "./course/batch/batch-premium-class.router.js";
 import { chapterRouter } from "./course/chapter/chapter.router.js";
@@ -62,4 +63,5 @@ export const protectedRouter = new Elysia({ prefix: "/v1" })
 	.use(indicationCategoryRouter)
 	.use(diseaseRouter)
 	.use(freeMizajAccessProtectedRouter)
-	.use(affiliateRouter);
+	.use(affiliateRouter)
+	.use(contentLinkRouter);

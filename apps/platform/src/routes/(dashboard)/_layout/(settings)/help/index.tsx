@@ -1,12 +1,17 @@
 import { Button } from "@ithbi/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircleQuestionMark } from "lucide-react";
+import { useAdminWhatsappLink } from "@/features/content/api/use-admin-whatsapp-link";
 
 export const Route = createFileRoute("/(dashboard)/_layout/(settings)/help/")({
 	component: RouteComponent,
 });
 
 function RouteComponent() {
+	const adminWhatsappLink = useAdminWhatsappLink(
+		"Halo Admin, saya butuh bantuan terkait aplikasi platform ITHBI. Akun saya: [Email Anda]",
+	);
+
 	return (
 		<div className="flex flex-col items-center justify-center min-h-[60vh] text-center max-w-lg mx-auto">
 			<div className="h-16 w-16 rounded-2xl bg-emerald-50 flex items-center justify-center mb-6">
@@ -24,12 +29,7 @@ function RouteComponent() {
 			<Button
 				size="lg"
 				onClick={() => {
-					window.open(
-						`https://wa.me/6287794543529?text=${encodeURIComponent(
-							"Halo Admin, saya butuh bantuan terkait aplikasi platform ITHBI. Akun saya: [Email Anda]",
-						)}`,
-						"_blank",
-					);
+					window.open(adminWhatsappLink, "_blank");
 				}}
 			>
 				Hubungi Admin via WhatsApp

@@ -1,3 +1,4 @@
+import { VideoPlayer } from "@ithbi/ui/video-player";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	BookOpen,
@@ -7,13 +8,11 @@ import {
 	TrendingUp,
 } from "lucide-react";
 import { useMe } from "@/features/auth/api/queries";
+import { useContentLink } from "@/features/content/api/queries";
 import {
 	type TopUser,
 	useTopMizajUsers,
 } from "@/features/mizaj-scanner/api/queries";
-
-const DASHBOARD_TUTORIAL_VIDEO_URL =
-	"https://www.youtube.com/embed/q7_aD5n1c7k";
 
 export const Route = createFileRoute("/(dashboard)/_layout/")({
 	component: App,
@@ -30,6 +29,8 @@ function App() {
 	const additionalClassCount = classCounts?.additionalClass ?? 0;
 	const ebookCount = me?.ebookCount ?? 0;
 	const patientCount = me?.patientCount ?? 0;
+	const { data: dashboardVideo } = useContentLink("PLATFORM_GUIDE_VIDEO");
+	const dashboardVideoUrl = dashboardVideo?.url ?? "";
 	const topMizajUsers: TopUser[] = (topUsers ?? []).map((user) => ({
 		name: user.name ?? "Unknown",
 		count: user.count ?? 0,
@@ -126,16 +127,10 @@ function App() {
 							</div>
 						</div>
 
-						<div className="home-dashboard-video-thumbnail">
-							<iframe
-								src={DASHBOARD_TUTORIAL_VIDEO_URL}
-								className="absolute inset-0 h-full w-full"
-								frameBorder="0"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								allowFullScreen
-								title="Intro Dashboard & Mizaj Scanner"
-							/>
-						</div>
+						<VideoPlayer
+							videoUrl={dashboardVideoUrl}
+							title="Intro Dashboard ITHBI"
+						/>
 					</section>
 
 					<section className="home-dashboard-panel">

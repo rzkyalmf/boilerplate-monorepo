@@ -107,6 +107,17 @@ enum RoleDiagnosis {
   KONSULTAN
 }
 
+// =================== CONTENT ===================
+enum ContentKey {
+  PLATFORM_GUIDE_VIDEO
+  ADMIN_GUIDE_VIDEO
+  MIZAJ_SCANNER_GUIDE_VIDEO
+  LANDING_CLASS_BASIC
+  LANDING_CLASS_PENGANTAR
+  LANDING_CLASS_ADVANCE
+  ADMIN_WHATSAPP
+}
+
 // =================== USER ===================
 model User {
   id String @id @default(cuid())
@@ -800,4 +811,12 @@ model TreatmentFormula {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model ContentLink {
+  id        String     @id @default(cuid())
+  key       ContentKey @unique
+  url       String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 }

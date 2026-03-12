@@ -9,7 +9,7 @@ import {
 	usePremiumClass,
 	useQnaThreadsByClassId,
 } from "@/features/courses/api/queries";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 
 export const Route = createFileRoute(
 	"/(dashboard)/_layout/courses/$classId/discussion/",

@@ -9,7 +9,7 @@ import {
 	type DiagnosisResultAdminItem,
 	useDiagnosisResultsAdmin,
 } from "@/features/diagnosis/api/queries";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 
 export const Route = createFileRoute(
 	"/(dashboard)/_layout/diagnosis/result/questions/",

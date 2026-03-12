@@ -1,6 +1,6 @@
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { api } from "@/utils/api";
+import { api } from "@/lib/api";
 import { getServerHeaders } from "@/utils/serverAuth";
 
 const getMeServer = async () => {

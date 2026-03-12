@@ -1,7 +1,7 @@
 import { Button } from "@ithbi/ui/button";
 import { DataTable } from "@ithbi/ui/data-table";
 import type { TransactionAdminItem } from "@/features/courses/api/queries";
-import { formatDate } from "@/lib/dates-format";
+import { formatDate } from "@/utils/dates-format";
 
 type TransactionRow = TransactionAdminItem & { rowIndex: number };
 
