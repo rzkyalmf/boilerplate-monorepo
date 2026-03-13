@@ -5,6 +5,8 @@ services:
     image: postgres:16
     env_file:
       - ./.env
+    ports:
+      - "5434:5432"
     volumes:
       - ithbi_db_restore:/var/lib/postgresql/data
     restart: always
@@ -28,7 +30,7 @@ services:
     env_file:
       - ./.env
     ports:
-      - "3003:3000"
+      - "3003:3003"
     depends_on:
       - api
     restart: always
@@ -52,7 +54,7 @@ services:
     env_file:
       - ./.env
     ports:
-      - "3001:3000"
+      - "3001:3001"
     depends_on:
       - api
     restart: always

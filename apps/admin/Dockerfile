@@ -1,35 +1,34 @@
-# ===== Build Stage =====
-FROM node:20-alpine AS builder
-
+# === Base Image ===
+FROM node:20-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-
 RUN corepack enable && corepack prepare pnpm@10.20.0 --activate
-
 WORKDIR /app
 
-# copy workspace config
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/admin/package.json ./apps/admin/
+# === Build Stage ===
+FROM base AS builder
 
-# install dependencies
+# Copy seluruh file project
+COPY . .
+
+# Install dependencies (termasuk workspace dependencies)
 RUN pnpm install --frozen-lockfile
 
-# copy source
-COPY . .
+# Build aplikasi
+WORKDIR /app/apps/admin
+RUN pnpm run build
+
+# === Run Stage ===
+FROM base AS runner
+WORKDIR /app
+
+# Copy seluruh file dari builder (termasuk node_modules dan hasil build)
+COPY --from=builder /app .
 
 WORKDIR /app/apps/admin
 
-# build vite
-RUN pnpm build
+# Expose port 3003
+EXPOSE 3003
 
-
-# ===== Production Stage =====
-FROM nginx:alpine
-
-# copy hasil build
-COPY --from=builder /app/apps/admin/dist /usr/share/nginx/html
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+# Jalankan preview dengan host flag dan port yang benar
+CMD ["pnpm", "run", "preview", "--", "--port", "3003", "--host"]
