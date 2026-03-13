@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    env_file:
+      - ./.env
+    ports:
+      - "5434:5432"
+    volumes:
+      - ithbi_db_restore:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "8001:8001"
+    depends_on:
+      - db
+
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "3001:80"
+    depends_on:
+      - api
+
+  platform:
+    build:
+      context: .
+      dockerfile: apps/platform/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "3002:80"
+    depends_on:
+      - api
+
+volumes:
+  ithbi_db_restore:
+    external: true

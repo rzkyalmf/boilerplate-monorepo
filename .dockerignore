@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+**/dist
+**/build
+.git
+.gitignore
+.DS_Store
+*.log
+pnpm-debug.log
+**/.turbo
+**/.next
+**/.output
+**/.cache
+coverage
