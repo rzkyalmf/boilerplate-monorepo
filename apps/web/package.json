@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "pnpm with-env vite dev --port 3002",
+		"dev": "pnpm with-env vite dev --port 3001",
 		"build": "vite build",
 		"preview": "vite preview",
 		"test": "vitest run",

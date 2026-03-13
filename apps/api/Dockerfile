@@ -35,6 +35,6 @@ COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
 
 RUN apt-get update -y && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
 
-EXPOSE 8001
+EXPOSE 8000
 
 CMD ["pnpm", "--filter", "api", "start"]

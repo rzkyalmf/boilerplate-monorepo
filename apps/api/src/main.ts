@@ -55,7 +55,7 @@ const app = new Elysia({ adapter: node() })
 	.group("/api", (app) =>
 		app.use(authRouter).use(publicRouter).use(protectedRouter),
 	)
-	.listen(8001);
+	.listen(8000);
 
 export type App = typeof app;
 
