@@ -20,6 +20,5 @@ RUN pnpm --filter platform build
 FROM nginx:1.27-alpine AS runner
 
 COPY --from=builder /app/apps/platform/dist /usr/share/nginx/html
-COPY apps/platform/nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
