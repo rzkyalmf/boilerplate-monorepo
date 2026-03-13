@@ -10,6 +10,10 @@
 		"with-env": "dotenv -e ../../.env --"
 	},
 	"dependencies": {
+		"@elysiajs/eden": "^1.4.6",
+		"@ithbi/diagnosis-ui": "workspace:*",
+		"@ithbi/shared-utils": "workspace:*",
+		"@ithbi/ui": "workspace:*",
 		"@tailwindcss/vite": "^4.0.6",
 		"@tanstack/react-devtools": "^0.7.0",
 		"@tanstack/react-query": "^5.66.5",
@@ -19,11 +23,8 @@
 		"@tanstack/react-router-ssr-query": "^1.131.7",
 		"@tanstack/react-start": "^1.132.0",
 		"@tanstack/router-plugin": "^1.132.0",
-		"@ithbi/api-client": "workspace:*",
-		"@ithbi/diagnosis-ui": "workspace:*",
-		"@ithbi/ui": "workspace:*",
-		"@ithbi/shared-utils": "workspace:*",
 		"dotenv": "^17.2.4",
+		"elysia": "^1.4.22",
 		"html-react-parser": "^5.2.17",
 		"jotai": "^2.18.0",
 		"lucide-react": "^0.561.0",

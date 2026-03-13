@@ -27,8 +27,12 @@ services:
     build:
       context: .
       dockerfile: apps/admin/Dockerfile
+      args:
+        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL}
     env_file:
       - ./.env
+    environment:
+      - INTERNAL_API_URL=http://api:8000
     ports:
       - "3003:3003"
     depends_on:
@@ -39,8 +43,12 @@ services:
     build:
       context: .
       dockerfile: apps/platform/Dockerfile
+      args:
+        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL}
     env_file:
       - ./.env
+    environment:
+      - INTERNAL_API_URL=http://api:8000
     ports:
       - "3000:3000"
     depends_on:
@@ -51,8 +59,12 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL}
     env_file:
       - ./.env
+    environment:
+      - INTERNAL_API_URL=http://api:8000
     ports:
       - "3001:3001"
     depends_on:

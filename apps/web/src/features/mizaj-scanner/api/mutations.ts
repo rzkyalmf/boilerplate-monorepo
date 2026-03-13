@@ -29,8 +29,9 @@ export const useSubmitDiagnosis = () => {
 
 			requestData.append("token", token);
 
+			const baseUrl = import.meta.env.VITE_API_EDEN_URL;
 			const res = await fetch(
-				`${import.meta.env.VITE_API_URL}/public/free-diagnosis/diagnosis-question/submit`,
+				`${baseUrl}/api/v1/public/free-diagnosis/diagnosis-question/submit`,
 				{
 					method: "POST",
 					body: requestData,

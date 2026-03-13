@@ -14,6 +14,10 @@ COPY . .
 # Install dependencies (termasuk workspace dependencies)
 RUN pnpm install --frozen-lockfile
 
+# Build args
+ARG VITE_API_EDEN_URL
+ENV VITE_API_EDEN_URL=$VITE_API_EDEN_URL
+
 # Build aplikasi
 WORKDIR /app/apps/web
 RUN pnpm run build
