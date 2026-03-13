@@ -19,6 +19,6 @@ RUN pnpm --filter admin build
 
 FROM nginx:1.27-alpine AS runner
 
-COPY --from=builder /app/apps/admin/dist /usr/share/nginx/html
+COPY --from=builder /app/apps/admin/dist/client /usr/share/nginx/html
 
 EXPOSE 80

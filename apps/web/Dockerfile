@@ -19,6 +19,6 @@ RUN pnpm --filter web build
 
 FROM nginx:1.27-alpine AS runner
 
-COPY --from=builder /app/apps/web/dist /usr/share/nginx/html
+COPY --from=builder /app/apps/web/dist/client /usr/share/nginx/html
 
 EXPOSE 80
