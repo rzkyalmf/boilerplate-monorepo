@@ -19,6 +19,9 @@ RUN pnpm --filter platform build
 
 FROM nginx:1.27-alpine AS runner
 
+# hapus file default nginx
+RUN rm -rf /usr/share/nginx/html/*
+
 COPY --from=builder /app/apps/platform/dist/client /usr/share/nginx/html
 
 EXPOSE 80
