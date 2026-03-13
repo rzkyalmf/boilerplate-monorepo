@@ -9,7 +9,12 @@ const getDiagnosisSessionServer = async () => {
 		headers,
 	});
 
-	return res.status === 200 && res.data ? res.data : null;
+	// Check if response has error or status is not 200
+	if (res.error || res.status !== 200) {
+		return null;
+	}
+
+	return res.data ? res.data : null;
 };
 
 export const protectDiagnosisPath = createServerFn({ method: "GET" }).handler(
