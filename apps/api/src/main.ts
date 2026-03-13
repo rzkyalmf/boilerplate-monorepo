@@ -7,6 +7,8 @@ import { authRouter } from "./presentation/routers/auth/auth.router.js";
 import { protectedRouter } from "./presentation/routers/protected/protected.router.js";
 import { publicRouter } from "./presentation/routers/public/public.router.js";
 
+const port = Number(process.env.PORT ?? 8000);
+
 const app = new Elysia({ adapter: node() })
 	.onError(({ code, error, set }) => {
 		console.log(
@@ -55,10 +57,10 @@ const app = new Elysia({ adapter: node() })
 	.group("/api", (app) =>
 		app.use(authRouter).use(publicRouter).use(protectedRouter),
 	)
-	.listen(8000);
+	.listen(port);
 
 export type App = typeof app;
 
-console.log("🚀 Server is running on port 8001");
-console.log("📍 Local: http://localhost:8001");
-console.log("📖 API Docs: http://localhost:8001/docs");
+console.log(`🚀 Server is running on port ${port}`);
+console.log(`📍 Local: http://localhost:${port}`);
+console.log(`📖 API Docs: http://localhost:${port}/docs`);
