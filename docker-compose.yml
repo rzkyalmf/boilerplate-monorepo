@@ -28,7 +28,7 @@ services:
     env_file:
       - ./.env
     ports:
-      - "3003:80"
+      - "3003:3003"
     depends_on:
       - api
 
@@ -39,7 +39,7 @@ services:
     env_file:
       - ./.env
     ports:
-      - "3000:80"
+      - "3000:3000"
     depends_on:
       - api
 
@@ -50,7 +50,7 @@ services:
     env_file:
       - ./.env
     ports:
-      - "3001:80"
+      - "3001:3001"
     depends_on:
       - api
 

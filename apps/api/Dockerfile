@@ -33,13 +33,12 @@ RUN corepack enable
 COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/
 COPY packages ./packages
+COPY --from=builder /pnpm/store /pnpm/store
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
 COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
 
 RUN apk add --no-cache openssl
-
-RUN pnpm install --frozen-lockfile --prod
-RUN pnpm --filter api db:generate
 
 EXPOSE 8000
 
