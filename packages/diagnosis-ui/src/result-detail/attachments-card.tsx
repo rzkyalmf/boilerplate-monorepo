@@ -1,0 +1,73 @@
+import { Button } from "@ithbi/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
+import { FileText } from "lucide-react";
+
+interface AttachmentsCardProps {
+	tonguePhotoPath?: string | null;
+	attachmentPaths?: string[] | null;
+	getAttachmentUrl?: (path: string) => string;
+}
+
+export const AttachmentsCard = ({
+	tonguePhotoPath,
+	attachmentPaths,
+	getAttachmentUrl,
+}: AttachmentsCardProps) => {
+	if (!tonguePhotoPath && (!attachmentPaths || attachmentPaths.length === 0)) {
+		return null;
+	}
+	const resolveAttachmentUrl = getAttachmentUrl ?? ((path: string) => path);
+
+	return (
+		<Card className="border border-border/50 shadow-sm">
+			<CardHeader className="pb-3 border-b bg-muted/10">
+				<CardTitle className="text-base font-semibold flex items-center gap-2">
+					<FileText className="w-4 h-4 text-primary" />
+					Lampiran
+				</CardTitle>
+			</CardHeader>
+			<CardContent className="p-4 space-y-3">
+				{tonguePhotoPath && (
+					<Button
+						variant="outline"
+						className="w-full justify-start h-auto py-3 px-4 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all group"
+						asChild
+					>
+						<a
+							href={resolveAttachmentUrl(tonguePhotoPath)}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<div className="p-1.5 bg-blue-100 rounded-md mr-3 group-hover:bg-blue-200 transition-colors">
+								<FileText className="w-4 h-4 text-blue-600" />
+							</div>
+							<div className="flex flex-col items-start">
+								<span className="font-medium text-sm">Foto Lidah</span>
+								<span className="text-xs text-muted-foreground group-hover:text-blue-500">
+									Klik untuk melihat
+								</span>
+							</div>
+						</a>
+					</Button>
+				)}
+				{attachmentPaths?.map((p: string, idx: number) => {
+					const href = resolveAttachmentUrl(p);
+					const label = p.split("/").pop() ?? `Lampiran ${String(idx + 1)}`;
+					return (
+						<Button
+							key={p}
+							variant="ghost"
+							className="w-full justify-start h-auto py-2 px-3 text-sm font-normal border border-dashed hover:border-solid hover:bg-muted"
+							asChild
+						>
+							<a href={href} target="_blank" rel="noopener noreferrer">
+								<FileText className="w-4 h-4 mr-2 text-muted-foreground" />
+								<span className="truncate">{label}</span>
+							</a>
+						</Button>
+					);
+				})}
+			</CardContent>
+		</Card>
+	);
+};

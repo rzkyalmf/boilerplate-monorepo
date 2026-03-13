@@ -1,8 +1,9 @@
 import { useOneEbook } from "@/features/ebook/api/queries";
 import { EbookPurchaseDialogButton } from "@/features/ebook/components/EbookPurchaseDialogButton";
-import { cn } from "@/lib/utils";
 import "@/styles/course-layout.css";
+import { currencyFormat } from "@ithbi/shared-utils";
 import { buttonVariants } from "@ithbi/ui/button";
+import { cn } from "@ithbi/ui/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	ArrowLeft,
@@ -11,7 +12,6 @@ import {
 	FileText,
 	UserRound,
 } from "lucide-react";
-import { currencyFormat } from "@/utils/currency-format";
 
 export const Route = createFileRoute("/(dashboard)/_layout/ebook/$slug/")({
 	component: RouteComponent,
@@ -86,7 +86,7 @@ function RouteComponent() {
 				<div className="lg:grid lg:grid-cols-2 lg:gap-10 p-6 lg:p-8">
 					{/* Left Column: Cover */}
 					<div className="mb-8 lg:mb-0 space-y-4">
-						<div className="aspect-[2/3] bg-gray-100 rounded-xl overflow-hidden ring-1 ring-gray-100">
+						<div className="aspect-2/3 bg-gray-100 rounded-xl overflow-hidden ring-1 ring-gray-100">
 							{coverHref ? (
 								<img
 									src={coverHref}

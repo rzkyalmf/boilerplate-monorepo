@@ -1,7 +1,19 @@
+import {
+	AnalysisEditCard,
+	AttachmentsEditCard,
+	DeleteAttachmentButton,
+	DiagnosisEditHeader,
+	DiseasesEditCard,
+	PatientFormCard,
+	RecommendationsEditCard,
+} from "@ithbi/diagnosis-ui";
+import type { JiwaDominantType } from "@ithbi/shared-utils";
 import { Skeleton } from "@ithbi/ui/skeleton";
-import type { JiwaDominantType } from "@ithbi/ui/types";
 import { useEffect, useState } from "react";
-import { useUpdateDiagnosis } from "@/features/diagnosis/api/mutations";
+import {
+	useDeleteAttachment,
+	useUpdateDiagnosis,
+} from "@/features/diagnosis/api/mutations";
 import {
 	type DiseaseItem,
 	type IndicationCategoryItem,
@@ -11,12 +23,6 @@ import {
 	useIndicationCategories,
 	useMizajCategories,
 } from "@/features/diagnosis/api/queries";
-import { AnalysisEditCard } from "@/features/diagnosis/result-edit/analysis-edit-card";
-import { AttachmentsEditCard } from "@/features/diagnosis/result-edit/attachments-edit-card";
-import { DiagnosisEditHeader } from "@/features/diagnosis/result-edit/diagnosis-edit-header";
-import { DiseasesEditCard } from "@/features/diagnosis/result-edit/diseases-edit-card";
-import { PatientFormCard } from "@/features/diagnosis/result-edit/patient-form-card";
-import { RecommendationsEditCard } from "@/features/diagnosis/result-edit/recommendations-edit-card";
 
 interface DiagnosisResultEditProps {
 	slug: string;
@@ -38,6 +44,28 @@ export function DiagnosisResultEdit({
 		data: DiseaseItem[] | undefined;
 	};
 	const { mutate: updateDiagnosis, isPending } = useUpdateDiagnosis();
+	const { mutate: deleteAttachment, isPending: isDeletingAttachment } =
+		useDeleteAttachment();
+	const renderDeleteAttachmentButton = (args: {
+		path: string;
+		ariaLabel?: string;
+	}) => (
+		<DeleteAttachmentButton
+			{...args}
+			isPending={isDeletingAttachment}
+			onDelete={(path) =>
+				new Promise<void>((resolve, reject) => {
+					deleteAttachment(
+						{ path },
+						{
+							onSuccess: () => resolve(),
+							onError: (error) => reject(error),
+						},
+					);
+				})
+			}
+		/>
+	);
 
 	const [name, setName] = useState("");
 	const [age, setAge] = useState<number | string>("");
@@ -284,6 +312,7 @@ export function DiagnosisResultEdit({
 						attachmentPaths={result.patient.attachmentPaths}
 						onTonguePhotoChange={setTonguePhoto}
 						onAttachmentsChange={setAttachments}
+						renderDeleteAttachmentButton={renderDeleteAttachmentButton}
 					/>
 				</div>
 

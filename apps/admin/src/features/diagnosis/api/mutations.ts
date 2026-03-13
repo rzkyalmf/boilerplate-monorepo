@@ -1,8 +1,7 @@
-import type { JiwaDominantType } from "@ithbi/ui/types";
+import { type JiwaDominantType, sanitizeHTML } from "@ithbi/shared-utils";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
-import { sanitizeHTML } from "@/lib/utils";
 import type { DiagnosisResultDetailData, TensiFormulaItem } from "./queries";
 
 type UpdateTensiFormulaPayload = {

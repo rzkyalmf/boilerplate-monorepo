@@ -1,38 +1,55 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@ithbi/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ithbi/ui/tabs";
-import { MessageSquarePlus } from "lucide-react";
-import { MentorNoteForm } from "./mentor-note-form";
-import { MentorNoteList } from "./mentor-note-list";
+import { MentorNoteCard as SharedMentorNoteCard } from "@ithbi/diagnosis-ui";
+import {
+	useCreateMentorNote,
+	useDeleteMentorNote,
+	useUpdateMentorNote,
+} from "../../api/mutations";
+import { useGetMentorNotes } from "../../api/queries";
 
 interface MentorNoteCardProps {
 	slug: string;
 }
 
 export function MentorNoteCard({ slug }: MentorNoteCardProps) {
+	const { data: notes, isLoading } = useGetMentorNotes(slug);
+	const { mutate: createNote, isPending: isCreating } = useCreateMentorNote();
+	const { mutate: updateNote, isPending: isUpdating } = useUpdateMentorNote();
+	const { mutate: deleteNote, isPending: isDeleting } = useDeleteMentorNote();
+
+	const getAssetUrl = (path: string) =>
+		path.startsWith("http") ? path : `${import.meta.env.VITE_S3_URL}/${path}`;
+
 	return (
-		<Card className="border-none shadow-sm ring-1 ring-border">
-			<CardHeader className="bg-muted/10 pb-4 border-b">
-				<CardTitle className="text-base flex items-center gap-2">
-					<MessageSquarePlus className="w-4 h-4 text-primary" />
-					Catatan Progres
-				</CardTitle>
-			</CardHeader>
-			<CardContent className="p-4">
-				<Tabs defaultValue="list" className="w-full">
-					<TabsList className="grid w-full grid-cols-2 mb-4">
-						<TabsTrigger value="list">Riwayat</TabsTrigger>
-						<TabsTrigger value="add">Tambah Baru</TabsTrigger>
-					</TabsList>
-					<TabsContent value="list" className="space-y-4">
-						<MentorNoteList slug={slug} />
-					</TabsContent>
-					<TabsContent value="add">
-						<div className="border rounded-lg p-4">
-							<MentorNoteForm slug={slug} />
-						</div>
-					</TabsContent>
-				</Tabs>
-			</CardContent>
-		</Card>
+		<SharedMentorNoteCard
+			notes={notes}
+			isLoading={isLoading}
+			isCreating={isCreating}
+			isUpdating={isUpdating}
+			isDeleting={isDeleting}
+			onCreate={(input) =>
+				new Promise<void>((resolve, reject) => {
+					createNote(
+						{ slug, ...input },
+						{
+							onSuccess: () => resolve(),
+							onError: (error) => reject(error),
+						},
+					);
+				})
+			}
+			onUpdate={(input) =>
+				new Promise<void>((resolve, reject) => {
+					updateNote(
+						{ slug, ...input },
+						{
+							onSuccess: () => resolve(),
+							onError: (error) => reject(error),
+						},
+					);
+				})
+			}
+			onDelete={(noteId) => deleteNote({ slug, noteId })}
+			getAssetUrl={getAssetUrl}
+		/>
 	);
 }

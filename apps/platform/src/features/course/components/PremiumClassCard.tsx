@@ -1,9 +1,9 @@
 import { Badge } from "@ithbi/ui/badge";
 import { Button, buttonVariants } from "@ithbi/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@ithbi/ui/card";
+import { cn } from "@ithbi/ui/utils";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Clock, Loader, Lock } from "lucide-react";
-import { cn } from "@/lib/utils";
 import type { ClassAccessData } from "../api/queries";
 
 type ClassItem = ClassAccessData[number];

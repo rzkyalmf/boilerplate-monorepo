@@ -1,3 +1,4 @@
+import { formatDate } from "@ithbi/shared-utils";
 import { Button } from "@ithbi/ui/button";
 import { Textarea } from "@ithbi/ui/textarea";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -9,7 +10,6 @@ import {
 	usePremiumClass,
 	useQnaThreadsByClassId,
 } from "@/features/courses/api/queries";
-import { formatDate } from "@/utils/dates-format";
 
 export const Route = createFileRoute(
 	"/(dashboard)/_layout/courses/$classId/discussion/",

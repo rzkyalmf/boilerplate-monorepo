@@ -1,7 +1,7 @@
+import { getServerHeaders } from "@ithbi/shared-utils";
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { api } from "@/utils/api";
-import { getServerHeaders } from "@/utils/serverAuth";
+import { api } from "@/lib/api";
 
 const getDiagnosisSessionServer = async () => {
 	const headers = await getServerHeaders();

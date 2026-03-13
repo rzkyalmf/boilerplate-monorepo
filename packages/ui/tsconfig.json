@@ -2,7 +2,8 @@
 	"include": [
 		"src/**/*.ts",
 		"src/**/*.tsx",
-		"../../apps/platform/src/components/layout/back-button.tsx"
+		"../../apps/platform/src/components/layout/back-button.tsx",
+		"../shared-utils/src/types/index.ts"
 	],
 	"compilerOptions": {
 		"target": "ES2022",

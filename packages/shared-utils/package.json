@@ -1,0 +1,21 @@
+{
+	"name": "@ithbi/shared-utils",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"types": "./src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./lib/*": "./src/lib/*.ts",
+		"./utils/*": "./src/utils/*.ts",
+		"./types": "./src/types/index.ts"
+	},
+	"dependencies": {
+		"@tanstack/react-start": "^1.132.0",
+		"dompurify": "^3.3.1",
+		"tailwind-merge": "^3.4.0"
+	},
+	"devDependencies": {
+		"@types/dompurify": "^3.2.0"
+	}
+}

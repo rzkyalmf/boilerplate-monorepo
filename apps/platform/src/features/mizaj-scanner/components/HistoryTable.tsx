@@ -1,10 +1,10 @@
+import { formatDate } from "@ithbi/shared-utils";
 import { Badge } from "@ithbi/ui/badge";
 import { Button } from "@ithbi/ui/button";
 import { DataTable } from "@ithbi/ui/data-table";
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, User } from "lucide-react";
 import { useCallback, useState } from "react";
-import { formatDate } from "@/utils/dates-format";
 
 import {
 	type HistoryAnalysisData,

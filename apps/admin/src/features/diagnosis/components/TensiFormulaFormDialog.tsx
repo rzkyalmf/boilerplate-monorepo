@@ -1,3 +1,4 @@
+import { sanitizeHTML } from "@ithbi/shared-utils";
 import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
@@ -17,7 +18,6 @@ import {
 } from "@ithbi/ui/select";
 import { useEffect, useState } from "react";
 import type { TensiFormulaItem } from "@/features/diagnosis/api/queries";
-import { sanitizeHTML } from "@/lib/utils";
 
 type TensiFormulaFormDialogProps = {
 	open: boolean;

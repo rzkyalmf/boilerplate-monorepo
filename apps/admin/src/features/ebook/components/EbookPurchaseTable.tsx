@@ -1,8 +1,8 @@
+import { formatDate } from "@ithbi/shared-utils";
 import { Badge } from "@ithbi/ui/badge";
 import { Button } from "@ithbi/ui/button";
 import { DataTable } from "@ithbi/ui/data-table";
 import type { EbookPurchaseAdminItem } from "@/features/ebook/api/queries";
-import { formatDate } from "@/utils/dates-format";
 
 type EbookPurchaseTableProps = {
 	data: EbookPurchaseAdminItem[];

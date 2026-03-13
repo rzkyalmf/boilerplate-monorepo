@@ -1,3 +1,4 @@
+import { formatRelativeOrAbsolute } from "@ithbi/shared-utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@ithbi/ui/avatar";
 import {
 	Dialog,
@@ -7,7 +8,6 @@ import {
 } from "@ithbi/ui/dialog";
 import { TextWithNewlineSpacing } from "@ithbi/ui/text-with-newline-spacing";
 import type { QnaThread } from "@/features/course/api/queries";
-import { formatRelativeOrAbsolute } from "@/utils/date";
 
 type QnaAnswer = QnaThread["answers"][number];
 

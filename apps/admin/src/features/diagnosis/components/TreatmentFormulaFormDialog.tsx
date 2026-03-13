@@ -1,3 +1,4 @@
+import { sanitizeHTML } from "@ithbi/shared-utils";
 import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
@@ -19,7 +20,6 @@ import type {
 	DiseaseItem,
 	TreatmentFormulaItem,
 } from "@/features/diagnosis/api/queries";
-import { sanitizeHTML } from "@/lib/utils";
 
 type TreatmentFormulaFormDialogProps = {
 	open: boolean;

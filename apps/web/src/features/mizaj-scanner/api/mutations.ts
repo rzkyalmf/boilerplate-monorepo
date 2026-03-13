@@ -6,7 +6,7 @@ import {
 	diagnosisTokenAtom,
 	resetDiagnosisStateAtom,
 } from "@/features/mizaj-scanner/stores/diagnosis-store";
-import { api } from "@/utils/api";
+import { api } from "@/lib/api";
 
 export const useSubmitDiagnosis = () => {
 	const navigate = useNavigate();

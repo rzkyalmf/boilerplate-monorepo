@@ -1,4 +1,4 @@
-import type { ContentKey } from "@ithbi/ui/types";
+import type { ContentKey } from "@ithbi/shared-utils";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 

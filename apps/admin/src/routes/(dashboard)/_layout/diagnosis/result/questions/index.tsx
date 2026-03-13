@@ -1,3 +1,4 @@
+import { formatDate } from "@ithbi/shared-utils";
 import { Badge } from "@ithbi/ui/badge";
 import { Button } from "@ithbi/ui/button";
 import { DataTable } from "@ithbi/ui/data-table";
@@ -9,7 +10,6 @@ import {
 	type DiagnosisResultAdminItem,
 	useDiagnosisResultsAdmin,
 } from "@/features/diagnosis/api/queries";
-import { formatDate } from "@/utils/dates-format";
 
 export const Route = createFileRoute(
 	"/(dashboard)/_layout/diagnosis/result/questions/",

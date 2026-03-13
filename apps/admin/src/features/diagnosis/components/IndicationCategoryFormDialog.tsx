@@ -1,3 +1,4 @@
+import { sanitizeHTML } from "@ithbi/shared-utils";
 import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
@@ -10,7 +11,6 @@ import { Label } from "@ithbi/ui/label";
 import { MinimalTiptapEditor } from "@ithbi/ui/minimal-tiptap";
 import { useEffect, useState } from "react";
 import type { IndicationCategoryItem } from "@/features/diagnosis/api/queries";
-import { sanitizeHTML } from "@/lib/utils";
 
 type IndicationCategoryFormDialogProps = {
 	open: boolean;

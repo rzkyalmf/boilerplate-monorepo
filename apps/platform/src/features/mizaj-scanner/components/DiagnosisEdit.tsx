@@ -1,7 +1,16 @@
+import {
+	AnalysisEditCard,
+	AttachmentsEditCard,
+	DeleteAttachmentButton,
+	DiagnosisEditHeader,
+	DiseasesEditCard,
+	PatientFormCard,
+	RecommendationsEditCard,
+} from "@ithbi/diagnosis-ui";
+import type { JiwaDominantType } from "@ithbi/shared-utils";
 import { Skeleton } from "@ithbi/ui/skeleton";
-import type { JiwaDominantType } from "@ithbi/ui/types";
 import { useEffect, useState } from "react";
-import { useUpdateDiagnosis } from "../api/mutations";
+import { useDeleteAttachment, useUpdateDiagnosis } from "../api/mutations";
 import {
 	type CategoryData,
 	type DiseaseData,
@@ -11,12 +20,6 @@ import {
 	useGetIndicationCategories,
 	useGetMizajCategories,
 } from "../api/queries";
-import { AnalysisEditCard } from "./diagnosis-edit-detail/analysis-edit-card";
-import { AttachmentsEditCard } from "./diagnosis-edit-detail/attachments-edit-card";
-import { DiagnosisEditHeader } from "./diagnosis-edit-detail/diagnosis-edit-header";
-import { DiseasesEditCard } from "./diagnosis-edit-detail/diseases-edit-card";
-import { PatientFormCard } from "./diagnosis-edit-detail/patient-form-card";
-import { RecommendationsEditCard } from "./diagnosis-edit-detail/recommendations-edit-card";
 
 interface DiagnosisEditProps {
 	slug: string;
@@ -34,6 +37,28 @@ export function DiagnosisEdit({ slug }: DiagnosisEditProps) {
 		data: DiseaseData[] | undefined;
 	};
 	const { mutate: updateDiagnosis, isPending } = useUpdateDiagnosis();
+	const { mutate: deleteAttachment, isPending: isDeletingAttachment } =
+		useDeleteAttachment();
+	const renderDeleteAttachmentButton = (args: {
+		path: string;
+		ariaLabel?: string;
+	}) => (
+		<DeleteAttachmentButton
+			{...args}
+			isPending={isDeletingAttachment}
+			onDelete={(path) =>
+				new Promise<void>((resolve, reject) => {
+					deleteAttachment(
+						{ path },
+						{
+							onSuccess: () => resolve(),
+							onError: (error) => reject(error),
+						},
+					);
+				})
+			}
+		/>
+	);
 
 	// Patient States
 	const [name, setName] = useState("");
@@ -256,7 +281,7 @@ export function DiagnosisEdit({ slug }: DiagnosisEditProps) {
 	return (
 		<div className="space-y-8 w-full max-w-350 mx-auto px-4 sm:px-6 pb-12 py-6">
 			<DiagnosisEditHeader
-				slug={slug}
+				backHref={`/history/${slug}`}
 				isPending={isPending}
 				onSubmit={handleSubmit}
 			/>
@@ -285,6 +310,7 @@ export function DiagnosisEdit({ slug }: DiagnosisEditProps) {
 						attachmentPaths={result.patient.attachmentPaths}
 						onTonguePhotoChange={setTonguePhoto}
 						onAttachmentsChange={setAttachments}
+						renderDeleteAttachmentButton={renderDeleteAttachmentButton}
 					/>
 				</div>
 

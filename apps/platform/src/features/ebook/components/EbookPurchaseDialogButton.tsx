@@ -1,3 +1,4 @@
+import { currencyFormat } from "@ithbi/shared-utils";
 import { Button } from "@ithbi/ui/button";
 import {
 	Dialog,
@@ -10,7 +11,6 @@ import {
 import { Input } from "@ithbi/ui/input";
 import { Label } from "@ithbi/ui/label";
 import { useState } from "react";
-import { currencyFormat } from "@/utils/currency-format";
 import { useRequestEbook } from "../api/mutations";
 
 interface EbookPurchaseDialogButtonProps {

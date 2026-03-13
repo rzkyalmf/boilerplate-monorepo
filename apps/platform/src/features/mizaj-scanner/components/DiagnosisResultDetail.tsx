@@ -1,17 +1,22 @@
+import {
+	AnalysisResultCard,
+	AttachmentsCard,
+	ComplaintsCard,
+	DiagnosisHeader,
+	DiseasesCard,
+	FormulaSelectionDialog,
+	PatientInfoCard,
+	RecommendationsCard,
+	TreatmentHistoryCard,
+} from "@ithbi/diagnosis-ui";
 import { Button } from "@ithbi/ui/button";
 import { Skeleton } from "@ithbi/ui/skeleton";
 import { Link } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 import { useMe } from "@/features/auth/api/queries";
-import type { DiagnosisResultDetailData } from "../api/queries";
-import { AnalysisResultCard } from "./diagnosis-result-detail/analysis-result-card";
-import { AttachmentsCard } from "./diagnosis-result-detail/attachments-card";
-import { ComplaintsCard } from "./diagnosis-result-detail/complaints-card";
-import { DiagnosisHeader } from "./diagnosis-result-detail/diagnosis-header";
-import { DiseasesCard } from "./diagnosis-result-detail/diseases-card";
-import { PatientInfoCard } from "./diagnosis-result-detail/patient-info-card";
-import { RecommendationsCard } from "./diagnosis-result-detail/recommendations-card";
-import { TreatmentHistoryCard } from "./diagnosis-result-detail/treatment-history-card";
+import { useAssignFormula } from "../api/mutations";
+import type { DiagnosisResultDetailData, FormulaData } from "../api/queries";
+import { useGetFormulasByFormId } from "../api/queries";
 import { MentorNoteCard } from "./mentor-note/mentor-note-card";
 
 interface DiagnosisResultDetailProps {
@@ -25,6 +30,23 @@ export function DiagnosisResultDetail({
 }: DiagnosisResultDetailProps) {
 	const { data: userRes } = useMe();
 	const mentorName = userRes?.data?.name ?? "Pembimbing";
+	const getAttachmentUrl = (path: string) =>
+		path.startsWith("http") ? path : `${import.meta.env.VITE_S3_URL}/${path}`;
+	const slugValue = result?.slug ?? "";
+	const { data: formulas, isLoading: isFormulasLoading } =
+		useGetFormulasByFormId(slugValue);
+	const { mutate: assignFormula, isPending: isAssigningFormula } =
+		useAssignFormula();
+	const handleAssignFormula = (formulaId: string) =>
+		new Promise<void>((resolve, reject) => {
+			assignFormula(
+				{ slug: slugValue, formulaId },
+				{
+					onSuccess: () => resolve(),
+					onError: (error) => reject(error),
+				},
+			);
+		});
 
 	if (isLoading) {
 		return (
@@ -70,6 +92,8 @@ export function DiagnosisResultDetail({
 				slug={slug}
 				method={method}
 				mentorName={mentorName}
+				backHref="/history"
+				editHref={`/history/${slug}/edit`}
 			/>
 
 			<div className="grid gap-6 grid-cols-1 lg:grid-cols-12 items-start">
@@ -79,6 +103,7 @@ export function DiagnosisResultDetail({
 					<AttachmentsCard
 						tonguePhotoPath={patient.tonguePhotoPath}
 						attachmentPaths={patient.attachmentPaths}
+						getAttachmentUrl={getAttachmentUrl}
 					/>
 					<MentorNoteCard slug={slug} />
 				</div>
@@ -94,8 +119,15 @@ export function DiagnosisResultDetail({
 					<TreatmentHistoryCard treatment={patient.treatment} />
 					<DiseasesCard
 						diseases={patient.diseases}
-						slug={slug}
-						patientName={patient.name}
+						actions={
+							<FormulaSelectionDialog
+								patientName={patient.name}
+								formulas={formulas as FormulaData[] | undefined}
+								isLoading={isFormulasLoading}
+								isPending={isAssigningFormula}
+								onAssign={handleAssignFormula}
+							/>
+						}
 					/>
 					<RecommendationsCard
 						diseaseFormulas={diagnosis.diseaseFormulas}

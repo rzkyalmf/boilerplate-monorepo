@@ -3,7 +3,7 @@
 		"**/*.ts",
 		"**/*.tsx",
 		"../../packages/ui/src/back-button.tsx",
-		"../../packages/ui/src/types.ts"
+		"../../packages/shared-utils/src/types/index.ts"
 	],
 	"exclude": ["__example"],
 	"compilerOptions": {
