@@ -24,9 +24,6 @@ importers:
       '@elysiajs/eden':
         specifier: ^1.4.6
         version: 1.4.6(elysia@1.4.22(@sinclair/typebox@0.34.48)(exact-mirror@0.2.6(@sinclair/typebox@0.34.48))(file-type@21.3.0)(openapi-types@12.1.3)(typescript@5.9.3))
-      '@ithbi/api-client':
-        specifier: workspace:*
-        version: link:../../packages/api-client
       '@ithbi/diagnosis-ui':
         specifier: workspace:*
         version: link:../../packages/diagnosis-ui
@@ -221,9 +218,6 @@ importers:
       '@elysiajs/eden':
         specifier: ^1.4.6
         version: 1.4.6(elysia@1.4.22(@sinclair/typebox@0.34.48)(exact-mirror@0.2.6(@sinclair/typebox@0.34.48))(file-type@21.3.0)(openapi-types@12.1.3)(typescript@5.9.3))
-      '@ithbi/api-client':
-        specifier: workspace:*
-        version: link:../../packages/api-client
       '@ithbi/diagnosis-ui':
         specifier: workspace:*
         version: link:../../packages/diagnosis-ui
@@ -345,9 +339,6 @@ importers:
       '@elysiajs/eden':
         specifier: ^1.4.6
         version: 1.4.6(elysia@1.4.22(@sinclair/typebox@0.34.48)(exact-mirror@0.2.6(@sinclair/typebox@0.34.48))(file-type@21.3.0)(openapi-types@12.1.3)(typescript@5.9.3))
-      '@ithbi/api-client':
-        specifier: workspace:*
-        version: link:../../packages/api-client
       '@ithbi/shared-utils':
         specifier: workspace:*
         version: link:../../packages/shared-utils
@@ -460,15 +451,6 @@ importers:
       web-vitals:
         specifier: ^5.1.0
         version: 5.1.0
-
-  packages/api-client:
-    dependencies:
-      '@elysiajs/eden':
-        specifier: ^1.4.6
-        version: 1.4.6(elysia@1.4.22(@sinclair/typebox@0.34.48)(exact-mirror@0.2.6(@sinclair/typebox@0.34.48))(file-type@21.3.0)(openapi-types@12.1.3)(typescript@5.9.3))
-      elysia:
-        specifier: ^1.4.22
-        version: 1.4.22(@sinclair/typebox@0.34.48)(exact-mirror@0.2.6(@sinclair/typebox@0.34.48))(file-type@21.3.0)(openapi-types@12.1.3)(typescript@5.9.3)
 
   packages/diagnosis-ui:
     dependencies:

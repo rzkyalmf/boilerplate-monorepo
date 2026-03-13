@@ -14,7 +14,7 @@ function RouteComponent() {
 
 	return (
 		<main className="min-h-full flex flex-col items-center justify-center bg-white p-6">
-			<div className="space-y-10 w-full max-w-[1400px]">
+			<div className="space-y-10 w-full max-w-350">
 				{/* Section 2 - Result Display */}
 				<section className="w-full">
 					<DiagnosisResultDetail result={result} isLoading={isLoading} />

@@ -45,7 +45,7 @@ export const EbookCard = ({ ebook }: EbookCardProps) => {
 			to={`/ebook/${slugOrId}` as never}
 			className="group bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden flex flex-col h-full"
 		>
-			<div className="aspect-[3/4] bg-gray-100 overflow-hidden">
+			<div className="aspect-3/4 bg-gray-100 overflow-hidden">
 				{coverHref ? (
 					<img
 						src={coverHref}
