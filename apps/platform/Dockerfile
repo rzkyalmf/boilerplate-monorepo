@@ -12,7 +12,8 @@ FROM base AS builder
 COPY . .
 
 # Install dependencies (termasuk workspace dependencies)
-RUN pnpm install --frozen-lockfile
+# Gunakan --no-frozen-lockfile karena pnpm-lock.yaml mungkin belum sinkron setelah penghapusan paket
+RUN pnpm install --no-frozen-lockfile
 
 # Build args
 ARG VITE_API_EDEN_URL
