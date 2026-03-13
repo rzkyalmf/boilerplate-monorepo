@@ -1,47 +1,51 @@
+# === Base Image ===
+FROM node:20-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+# Enable corepack
+RUN corepack enable && corepack prepare pnpm@10.20.0 --activate
+WORKDIR /app
+
 # === Build Stage ===
-FROM node:20-alpine AS builder
+FROM base AS builder
 
-WORKDIR /app
-
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-
-RUN corepack enable
-
-COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
-COPY apps/api/package.json apps/api/
-COPY packages ./packages
-
-RUN pnpm install --frozen-lockfile
-
-COPY apps/api ./apps/api
-
-RUN pnpm --filter api db:generate
-RUN pnpm --filter api build
-
-# === Run Stage ===
-FROM node:20-alpine AS runner
-
-WORKDIR /app
-
-ENV NODE_ENV="production"
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-
-RUN corepack enable
-
-COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
-COPY apps/api/package.json apps/api/
-COPY packages ./packages
-COPY --from=builder /app/apps/api/dist ./apps/api/dist
-COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
-
+# Install system dependencies needed for Prisma/OpenSSL
 RUN apk add --no-cache openssl
 
-ENV HUSKY=0
-RUN pnpm install --frozen-lockfile --prod
-RUN pnpm --filter api db:generate
+WORKDIR /app
 
+# Copy root config files
+COPY package.json pnpm-workspace.yaml ./
+COPY pnpm-lock.yaml* ./
+
+# Copy source code
+COPY . .
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Generate Prisma Client
+WORKDIR /app/apps/api
+RUN pnpm run db:generate
+
+# Build the app
+RUN pnpm run build
+
+# === Run Stage ===
+FROM base AS runner
+
+# Install system dependencies needed for Prisma/OpenSSL
+RUN apk add --no-cache openssl
+
+WORKDIR /app
+
+# Copy everything from builder (including node_modules and built files)
+COPY --from=builder /app .
+
+WORKDIR /app/apps/api
+
+# Expose port 8000
 EXPOSE 8000
 
-CMD ["pnpm", "--filter", "api", "start"]
+# Start the application
+CMD ["node", "dist/src/main.js"]

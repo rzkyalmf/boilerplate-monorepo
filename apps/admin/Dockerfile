@@ -1,40 +1,36 @@
-# === Build Stage ====
-FROM node:20-alpine AS builder
-
-WORKDIR /app
-
+# === Base Image ===
+FROM node:20-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-
-RUN corepack enable
-
-COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
-COPY apps/admin/package.json apps/admin/
-COPY packages ./packages
-
-RUN pnpm install --frozen-lockfile
-
-COPY apps/admin ./apps/admin
-RUN pnpm --filter admin build
-
-# === Run Stage ====
-FROM node:20-alpine AS runner
-
+# Enable corepack untuk menggunakan versi pnpm yang sesuai dengan project
+RUN corepack enable && corepack prepare pnpm@10.20.0 --activate
 WORKDIR /app
 
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
+# === Build Stage ===
+FROM base AS builder
 
-RUN corepack enable
+# Copy seluruh file project
+COPY . .
 
-COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
-COPY apps/admin/package.json apps/admin/
-COPY packages ./packages
-
+# Install dependencies (termasuk workspace dependencies)
 RUN pnpm install --frozen-lockfile
 
-COPY --from=builder /app/apps/admin/dist ./apps/admin/dist
+# Build aplikasi
+WORKDIR /app/apps/admin
+RUN pnpm run build
 
-EXPOSE 3003
+# === Run Stage ===
+FROM base AS runner
+WORKDIR /app
 
-CMD ["pnpm", "--filter", "admin", "preview", "--host", "0.0.0.0", "--port", "3003"]
+# Copy seluruh file dari builder (termasuk node_modules dan hasil build)
+# Kita butuh ini karena 'vite preview' memerlukan vite yang ada di node_modules
+COPY --from=builder /app .
+
+WORKDIR /app/apps/admin
+
+# Expose port 3000 (sesuai mapping di docker-compose)
+EXPOSE 3000
+
+# Jalankan preview dengan host flag
+CMD ["pnpm", "run", "preview", "--", "--port", "3000", "--host"]
