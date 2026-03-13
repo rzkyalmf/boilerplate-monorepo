@@ -22,6 +22,9 @@ const config = defineConfig({
 		tanstackStart(),
 		viteReact(),
 	],
+	preview: {
+		allowedHosts: ["app.ithbi.com", "localhost"],
+	},
 });
 
 export default config;
