@@ -3,7 +3,8 @@ export const getServerCookie = async () => {
 		(import.meta as { env?: { SSR?: boolean } }).env?.SSR,
 	);
 	if (!isServer) return "";
-	const { getRequest } = await import("@tanstack/react-start/server");
+	const moduleId = "@tanstack/react-start/server";
+	const { getRequest } = await import(moduleId);
 	return getRequest()?.headers.get("cookie") || "";
 };
 
