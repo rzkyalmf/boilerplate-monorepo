@@ -14,7 +14,11 @@ FROM base AS deps
 
 RUN apk add --no-cache openssl
 
+# copy workspace config
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+# copy package.json tiap app
+COPY apps/api/package.json ./apps/api/
 
 RUN pnpm install --frozen-lockfile
 
@@ -37,11 +41,11 @@ RUN apk add --no-cache openssl
 
 WORKDIR /app
 
-COPY --from=builder /app/apps/api/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/apps/api/dist ./dist
 COPY --from=builder /app/apps/api/package.json ./package.json
 COPY --from=builder /app/apps/api/prisma ./prisma
 
 EXPOSE 8000
 
-CMD ["node", "dist/src/main.js"]
+CMD ["node","dist/src/main.js"]
