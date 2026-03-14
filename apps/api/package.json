@@ -4,10 +4,10 @@
 	"type": "module",
 	"scripts": {
 		"dev": "pnpm with-env tsx watch ./src/main.ts",
-		"start": "node dist/src/main.js",
-		"build": "tsc -p tsconfig.json",
-		"db:migrate": "pnpm prisma migrate dev",
-		"db:generate": "pnpm prisma generate",
+		"start": "pnpm with-env node dist/src/main.js",
+		"build": "pnpm with-env tsc -p tsconfig.json",
+		"db:migrate": "pnpm with-env prisma migrate dev",
+		"db:generate": "pnpm with-env prisma generate",
 		"with-env": "dotenv -e ../../.env --"
 	},
 	"prisma": {
