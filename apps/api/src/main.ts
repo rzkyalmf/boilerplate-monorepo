@@ -46,7 +46,36 @@ const app = new Elysia({ adapter: node() })
 		};
 	})
 
-	.use(cors())
+	.use(
+		cors({
+			origin: (request): boolean => {
+				const origin = request.headers.get("origin");
+
+				if (!origin) {
+					return false;
+				}
+
+				// Allow all local development origins
+				if (
+					origin.includes("localhost") ||
+					origin.includes("127.0.0.1") ||
+					origin.includes("0.0.0.0")
+				) {
+					return true;
+				}
+
+				// Allow all ithbi.com subdomains (admin.ithbi.com, app.ithbi.com, www.ithbi.com, etc)
+				if (origin.endsWith(".ithbi.com") || origin === "https://ithbi.com") {
+					return true;
+				}
+
+				return false;
+			},
+			credentials: true,
+			allowedHeaders: ["Content-Type", "Authorization"],
+			methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
+		}),
+	)
 	.use(cookie())
 	.use(
 		swagger({
