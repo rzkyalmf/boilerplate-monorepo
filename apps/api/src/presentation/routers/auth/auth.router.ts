@@ -78,17 +78,29 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 	.post(
 		"/login",
 		async ({ body, set, cookie: { token } }) => {
-			console.log(body.email, body.password);
 			const result = await authServices.loginUser(body.email, body.password);
+
+			const cookieOptions =
+				process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none" as const,
+							path: "/",
+							httpOnly: true,
+						}
+					: {
+							sameSite: "lax" as const,
+							path: "/",
+							httpOnly: true,
+						};
 
 			token.set({
 				value: result.token,
-				httpOnly: true,
-				path: "/",
-				sameSite: "lax",
+				...cookieOptions,
 			});
 
-			console.log(result);
+			console.log("Setting cookie with options:", cookieOptions);
 
 			set.status = 200;
 
@@ -124,12 +136,27 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				};
 			}
 
+			const cookieOptions =
+				process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none" as const,
+							path: "/",
+							httpOnly: true,
+						}
+					: {
+							sameSite: "lax" as const,
+							path: "/",
+							httpOnly: true,
+						};
+
 			admin_token.set({
 				value: result.token,
-				httpOnly: true,
-				path: "/",
-				sameSite: "lax",
+				...cookieOptions,
 			});
+
+			console.log("Setting admin cookie with options:", cookieOptions);
 
 			set.status = 200;
 
