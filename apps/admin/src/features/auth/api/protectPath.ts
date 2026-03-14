@@ -5,7 +5,8 @@ import { api } from "@/lib/api";
 
 const getMeServer = async () => {
 	const headers = await getServerHeaders();
-	const res = await api.api.v1.me.get({ headers });
+	// Gunakan endpoint admin/me untuk pengecekan session admin
+	const res = await api.api.v1.admin.me.get({ headers });
 	return res.status === 200 && res.data?.data ? res.data.data : null;
 };
 

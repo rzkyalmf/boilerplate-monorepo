@@ -20,8 +20,12 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 				value: result,
 				httpOnly: true,
 				path: "/",
+				...(process.env.NODE_ENV === "production"
+					? { domain: ".ithbi.com" }
+					: {}),
 				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax",
+				maxAge: 24 * 60 * 60, // 1 day
 			});
 
 			set.status = 200;
@@ -37,6 +41,9 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 					minLength: 1,
 					error: "Code is required",
 				}),
+			}),
+			cookie: t.Cookie({
+				diagnosisToken: t.Optional(t.String()),
 			}),
 		},
 	)
@@ -68,14 +75,32 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 			}),
 		},
 	)
-	.post("/logout", async ({ set, cookie: { diagnosisToken } }) => {
-		diagnosisToken.remove();
-		set.status = 200;
-		return {
-			status: "success",
-			message: "Logout berhasil",
-		};
-	})
+	.post(
+		"/logout",
+		async ({ set, cookie: { diagnosisToken } }) => {
+			// @ts-expect-error - suppress linter error for remove with options
+
+			diagnosisToken.remove({
+				path: "/",
+				...(process.env.NODE_ENV === "production"
+					? { domain: ".ithbi.com" }
+					: {}),
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+			});
+
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Logout berhasil",
+			};
+		},
+		{
+			cookie: t.Cookie({
+				diagnosisToken: t.Optional(t.String()),
+			}),
+		},
+	)
 
 	.post(
 		"/diagnosis-question/submit",

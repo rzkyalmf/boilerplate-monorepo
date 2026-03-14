@@ -77,47 +77,20 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/login",
-		async ({ body, set, cookie: { token, admin_token }, headers }) => {
+		async ({ body, set, cookie: { token } }) => {
 			const result = await authServices.loginUser(body.email, body.password);
-			const origin = headers.origin || headers.referer || "";
-			const isAdminDomain = origin.includes("admin.ithbi.com");
 
-			// Jika login dari admin domain, user HARUS role ADMIN
-			if (isAdminDomain && result.role !== "ADMIN") {
-				set.status = 403;
-				return {
-					status: "error",
-					message: "Access Denied: Only admins can login here",
-				};
-			}
-
-			const cookieOptions = {
+			token.set({
+				value: result.token,
 				httpOnly: true,
 				path: "/",
-				// Set domain to .ithbi.com to allow sharing across subdomains (app.ithbi.com, admin.ithbi.com)
-				// Only skip this if running on localhost
-				...(process.env.NODE_ENV === "production" ||
-				!process.env.VITE_API_EDEN_URL?.includes("localhost")
+				...(process.env.NODE_ENV === "production"
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
-				sameSite: "lax" as const,
-			};
-
-			if (isAdminDomain) {
-				// Login dari admin.ithbi.com -> Set admin_token
-				admin_token.set({
-					value: result.token,
-					...cookieOptions,
-				});
-			} else {
-				// Login dari app.ithbi.com (atau lainnya) -> Set token biasa
-				// Admin pun akan login sebagai user biasa jika lewat sini
-				token.set({
-					value: result.token,
-					...cookieOptions,
-				});
-			}
+				sameSite: "lax",
+				maxAge: 7 * 24 * 60 * 60, // 7 days
+			});
 
 			set.status = 200;
 
@@ -136,6 +109,51 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			}),
 			cookie: t.Cookie({
 				token: t.Optional(t.String()),
+			}),
+		},
+	)
+
+	.post(
+		"/admin/login",
+		async ({ body, set, cookie: { admin_token } }) => {
+			const result = await authServices.loginUser(body.email, body.password);
+
+			if (result.role !== "ADMIN") {
+				set.status = 403;
+				return {
+					status: "error",
+					message: "Access Denied: Only admins can login here",
+				};
+			}
+
+			admin_token.set({
+				value: result.token,
+				httpOnly: true,
+				path: "/",
+				...(process.env.NODE_ENV === "production"
+					? { domain: ".ithbi.com" }
+					: {}),
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+				maxAge: 7 * 24 * 60 * 60, // 7 days
+			});
+
+			set.status = 200;
+
+			return {
+				status: "success",
+				message: "Admin Login Success",
+			};
+		},
+		{
+			body: t.Object({
+				email: t.String({ format: "email", error: "Format email tidak valid" }),
+				password: t.String({
+					minLength: 1,
+					error: "Password tidak boleh kosong",
+				}),
+			}),
+			cookie: t.Cookie({
 				admin_token: t.Optional(t.String()),
 			}),
 		},
@@ -143,8 +161,8 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.get(
 		"/me",
-		async ({ cookie: { token, admin_token }, set }) => {
-			const value = admin_token.value || token.value;
+		async ({ cookie: { token }, set }) => {
+			const value = token.value;
 
 			if (!value) {
 				throw new AutorizationError("Token not provided");
@@ -175,15 +193,14 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 		{
 			cookie: t.Cookie({
 				token: t.Optional(t.String()),
-				admin_token: t.Optional(t.String()),
 			}),
 		},
 	)
 
 	.get(
 		"/admin/me",
-		async ({ cookie: { token, admin_token }, set }) => {
-			const value = admin_token.value || token.value;
+		async ({ cookie: { admin_token }, set }) => {
+			const value = admin_token.value;
 
 			if (!value) {
 				throw new AutorizationError("Token not provided");
@@ -212,7 +229,6 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 		},
 		{
 			cookie: t.Cookie({
-				token: t.Optional(t.String()),
 				admin_token: t.Optional(t.String()),
 			}),
 		},
@@ -220,42 +236,63 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/logout",
-		async ({ cookie: { token, admin_token }, set }) => {
-			const getToken = admin_token.value || token.value;
+		async ({ cookie: { token }, set }) => {
+			const getToken = token.value;
 
-			if (!getToken) {
-				throw new AutorizationError("Token not provided");
+			if (getToken) {
+				await authServices.logout(getToken);
 			}
 
-			await authServices.logout(getToken);
-
-			const cookieOptions = {
-				httpOnly: true,
+			// @ts-expect-error - suppress linter error for remove with options
+			token.remove({
 				path: "/",
-				// Set domain to .ithbi.com to allow sharing across subdomains (app.ithbi.com, admin.ithbi.com)
-				// Only skip this if running on localhost
-				...(process.env.NODE_ENV === "production" ||
-				!process.env.VITE_API_EDEN_URL?.includes("localhost")
+				...(process.env.NODE_ENV === "production"
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
-				sameSite: "lax" as const,
-				maxAge: 0, // Expire immediately
-			};
+				sameSite: "lax",
+			});
 
-			token.set({
-				value: "",
-				...cookieOptions,
-			});
-			admin_token.set({
-				value: "",
-				...cookieOptions,
-			});
-			set.status = 204;
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Logout Success",
+			};
 		},
 		{
 			cookie: t.Cookie({
 				token: t.Optional(t.String()),
+			}),
+		},
+	)
+
+	.post(
+		"/admin/logout",
+		async ({ cookie: { admin_token }, set }) => {
+			const getToken = admin_token.value;
+
+			if (getToken) {
+				await authServices.logout(getToken);
+			}
+
+			// @ts-expect-error - suppress linter error for remove with options
+			admin_token.remove({
+				path: "/",
+				...(process.env.NODE_ENV === "production"
+					? { domain: ".ithbi.com" }
+					: {}),
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+			});
+
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Admin Logout Success",
+			};
+		},
+		{
+			cookie: t.Cookie({
 				admin_token: t.Optional(t.String()),
 			}),
 		},

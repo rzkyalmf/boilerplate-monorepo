@@ -14,7 +14,10 @@ export const useLogin = () => {
 	return useMutation({
 		mutationKey: ["login"],
 		mutationFn: async ({ email, password }: LoginSchema) => {
-			const { data, error } = await api.api.v1.login.post({ email, password });
+			const { data, error } = await api.api.v1.admin.login.post({
+				email,
+				password,
+			});
 
 			if (error) {
 				const message =
@@ -46,7 +49,7 @@ export const useLogout = () => {
 	return useMutation({
 		mutationKey: ["logout"],
 		mutationFn: async () => {
-			const { error } = await api.api.v1.logout.post();
+			const { error } = await api.api.v1.admin.logout.post();
 
 			if (error) {
 				throw new Error("Logout gagal");
