@@ -20,8 +20,16 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 				value: result,
 				httpOnly: true,
 				path: "/",
-				sameSite: "lax",
 				maxAge: 1 * 60 * 60, // 1 hour
+				...(process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none",
+						}
+					: {
+							sameSite: "lax",
+						}),
 			});
 
 			set.status = 200;
@@ -77,7 +85,15 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 			// @ts-expect-error - suppress linter error for remove with options
 			diagnosisToken.remove({
 				path: "/",
-				sameSite: "lax",
+				...(process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none",
+						}
+					: {
+							sameSite: "lax",
+						}),
 			});
 
 			set.status = 200;

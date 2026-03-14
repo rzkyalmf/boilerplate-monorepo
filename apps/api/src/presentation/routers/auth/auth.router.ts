@@ -84,7 +84,15 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				value: result.token,
 				httpOnly: true,
 				path: "/",
-				sameSite: "lax",
+				...(process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none",
+						}
+					: {
+							sameSite: "lax",
+						}),
 			});
 
 			set.status = 200;
@@ -125,7 +133,15 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				value: result.token,
 				httpOnly: true,
 				path: "/",
-				sameSite: "lax",
+				...(process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none",
+						}
+					: {
+							sameSite: "lax",
+						}),
 			});
 
 			set.status = 200;
@@ -236,7 +252,15 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			token.remove({
 				path: "/",
-				sameSite: "lax",
+				...(process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none",
+						}
+					: {
+							sameSite: "lax",
+						}),
 			});
 
 			set.status = 200;
@@ -264,7 +288,15 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			admin_token.remove({
 				path: "/",
-				sameSite: "lax",
+				...(process.env.NODE_ENV === "production"
+					? {
+							domain: ".ithbi.com",
+							secure: true,
+							sameSite: "none",
+						}
+					: {
+							sameSite: "lax",
+						}),
 			});
 
 			set.status = 200;
