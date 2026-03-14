@@ -227,10 +227,31 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				throw new AutorizationError("Token not provided");
 			}
 
-			set.status = 204;
 			await authServices.logout(getToken);
 
-			token.remove();
+			const cookieOptions = {
+				httpOnly: true,
+				path: "/",
+				// Set domain to .ithbi.com to allow sharing across subdomains (app.ithbi.com, admin.ithbi.com)
+				// Only skip this if running on localhost
+				...(process.env.NODE_ENV === "production" ||
+				!process.env.VITE_API_EDEN_URL?.includes("localhost")
+					? { domain: ".ithbi.com" }
+					: {}),
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax" as const,
+				maxAge: 0, // Expire immediately
+			};
+
+			token.set({
+				value: "",
+				...cookieOptions,
+			});
+			admin_token.set({
+				value: "",
+				...cookieOptions,
+			});
+			set.status = 204;
 		},
 		{
 			cookie: t.Cookie({
