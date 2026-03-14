@@ -257,6 +257,10 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				domain: ".ithbi.com",
 			});
 
+			// Force overwrite with expired cookie as fallback
+			set.headers["Set-Cookie"] =
+				"token=; Path=/; Domain=.ithbi.com; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; SameSite=None; HttpOnly";
+
 			set.status = 200;
 			return {
 				status: "success",
@@ -286,6 +290,10 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				secure: true,
 				domain: ".ithbi.com",
 			});
+
+			// Force overwrite with expired cookie as fallback
+			set.headers["Set-Cookie"] =
+				"admin_token=; Path=/; Domain=.ithbi.com; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; SameSite=None; HttpOnly";
 
 			set.status = 200;
 			return {

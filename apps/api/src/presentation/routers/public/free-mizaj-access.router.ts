@@ -29,12 +29,13 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 				...cookieOptions,
 			});
 
-			console.log("Setting admin cookie with options:", cookieOptions);
+			console.log("Setting diagnosisToken cookie with options:", cookieOptions);
 
 			set.status = 200;
 			return {
 				status: "success",
 				message: "Kode valid",
+				data: result,
 			};
 		},
 		{
@@ -87,6 +88,10 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 				secure: true,
 				domain: "ithbi.com",
 			});
+
+			// Force overwrite with expired cookie as fallback
+			set.headers["Set-Cookie"] =
+				"diagnosisToken=; Path=/; Domain=ithbi.com; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; SameSite=None; HttpOnly";
 
 			set.status = 200;
 			return {
