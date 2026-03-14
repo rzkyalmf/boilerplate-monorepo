@@ -77,25 +77,42 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/login",
-		async ({ body, set, cookie: { token, admin_token } }) => {
+		async ({ body, set, cookie: { token, admin_token }, headers }) => {
 			const result = await authServices.loginUser(body.email, body.password);
+			const origin = headers.origin || headers.referer || "";
+			const isAdminDomain = origin.includes("admin.ithbi.com");
+
+			// Jika login dari admin domain, user HARUS role ADMIN
+			if (isAdminDomain && result.role !== "ADMIN") {
+				set.status = 403;
+				return {
+					status: "error",
+					message: "Access Denied: Only admins can login here",
+				};
+			}
 
 			const cookieOptions = {
 				httpOnly: true,
 				path: "/",
-				...(process.env.NODE_ENV === "production" && {
-					domain: ".ithbi.com",
-				}),
+				// Set domain to .ithbi.com to allow sharing across subdomains (app.ithbi.com, admin.ithbi.com)
+				// Only skip this if running on localhost
+				...(process.env.NODE_ENV === "production" ||
+				!process.env.VITE_API_EDEN_URL?.includes("localhost")
+					? { domain: ".ithbi.com" }
+					: {}),
 				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax" as const,
 			};
 
-			if (result.role === "ADMIN") {
+			if (isAdminDomain) {
+				// Login dari admin.ithbi.com -> Set admin_token
 				admin_token.set({
 					value: result.token,
 					...cookieOptions,
 				});
 			} else {
+				// Login dari app.ithbi.com (atau lainnya) -> Set token biasa
+				// Admin pun akan login sebagai user biasa jika lewat sini
 				token.set({
 					value: result.token,
 					...cookieOptions,
