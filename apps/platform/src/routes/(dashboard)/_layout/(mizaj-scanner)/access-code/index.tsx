@@ -12,7 +12,7 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
 	return (
-		<main className="min-h-full flex flex-col items-center p-6 bg-white space-y-10">
+		<main className="min-h-full flex flex-col items-center p-2 bg-white space-y-10">
 			<section className="text-center flex items-center flex-col justify-center mx-auto gap-3 max-w-2xl">
 				<h2 className="text-2xl font-semibold">
 					Buat & Salin Kode Akses untuk Analisis Mizaj

@@ -85,7 +85,7 @@ export function DiagnosisResultDetail({
 	const { patient, diagnosis, method, createdAt, slug } = result;
 
 	return (
-		<div className="space-y-8 w-full max-w-350 mx-auto px-4 sm:px-6 pb-12">
+		<div className="space-y-8 w-full max-w-350 mx-auto sm:px-2">
 			<DiagnosisHeader
 				patient={patient}
 				createdAt={createdAt}

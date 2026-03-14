@@ -13,7 +13,7 @@ function RouteComponent() {
 	const { data: result, isLoading } = useGetDiagnosisResult(slug);
 
 	return (
-		<main className="min-h-full flex flex-col items-center justify-center bg-white p-6">
+		<main className="min-h-full flex flex-col items-center justify-center bg-white p-1">
 			<div className="space-y-10 w-full max-w-350">
 				{/* Section 2 - Result Display */}
 				<section className="w-full">

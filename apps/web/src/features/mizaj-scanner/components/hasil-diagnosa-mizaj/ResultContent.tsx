@@ -34,8 +34,8 @@ export const ResultContent = ({ result }: { result: MizajResultSummary }) => {
 	};
 
 	return (
-		<div className="min-h-screen rounded-2xl p-10 bg-linear-to-b from-slate-50 via-white to-white">
-			<div className="max-w-7xl mx-auto space-y-8 py-8 px-4 sm:px-6 lg:px-8">
+		<div className="min-h-screen rounded-2xl p-2 bg-linear-to-b from-slate-50 via-white to-white">
+			<div className="max-w-7xl mx-auto space-y-8 py-5 px-4 sm:px-6 lg:px-8">
 				<div className="flex flex-col gap-2">
 					<div className="flex flex-wrap items-center justify-between gap-3">
 						<h1 className="text-2xl sm:text-3xl font-bold tracking-tight ">

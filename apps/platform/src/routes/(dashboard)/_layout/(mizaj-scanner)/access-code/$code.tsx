@@ -18,7 +18,7 @@ function RouteComponent() {
 	} = useGetCodeTransactions(code);
 
 	return (
-		<main className="min-h-full gap-10 flex flex-col items-center p-6 bg-white">
+		<main className="min-h-full gap-10 flex flex-col items-center p-2 bg-white">
 			<section className="text-center">
 				<h4 className="text-lg font-medium">
 					Transaksi Poin untuk Kode:{" "}

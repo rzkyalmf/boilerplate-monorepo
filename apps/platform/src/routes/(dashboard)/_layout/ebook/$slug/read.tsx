@@ -35,7 +35,7 @@ function EbookReadPage() {
 	}
 
 	return (
-		<main className="min-h-full bg-gradient-to-b from-gray-50 to-white py-8">
+		<main className="min-h-full bg-linear-to-b from-gray-50 to-white py-8">
 			<div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 				<section className="flex items-center justify-between gap-3">
 					<div className="space-y-1">
