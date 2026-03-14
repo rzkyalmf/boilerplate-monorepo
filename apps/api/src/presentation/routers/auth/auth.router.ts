@@ -77,19 +77,21 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/login",
-		async ({ body, set, cookie: { token } }) => {
+		async ({ body, set, cookie: { token }, request }) => {
 			const result = await authServices.loginUser(body.email, body.password);
+			const origin = request.headers.get("origin");
+			const isLocalhost =
+				origin?.includes("localhost") || origin?.includes("127.0.0.1");
 
 			token.set({
 				value: result.token,
 				httpOnly: true,
 				path: "/",
-				...(process.env.NODE_ENV === "production"
+				...(process.env.NODE_ENV === "production" && !isLocalhost
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax",
-				maxAge: 7 * 24 * 60 * 60, // 7 days
 			});
 
 			set.status = 200;
@@ -115,8 +117,11 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/admin/login",
-		async ({ body, set, cookie: { admin_token } }) => {
+		async ({ body, set, cookie: { admin_token }, request }) => {
 			const result = await authServices.loginUser(body.email, body.password);
+			const origin = request.headers.get("origin");
+			const isLocalhost =
+				origin?.includes("localhost") || origin?.includes("127.0.0.1");
 
 			if (result.role !== "ADMIN") {
 				set.status = 403;
@@ -130,12 +135,11 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				value: result.token,
 				httpOnly: true,
 				path: "/",
-				...(process.env.NODE_ENV === "production"
+				...(process.env.NODE_ENV === "production" && !isLocalhost
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax",
-				maxAge: 7 * 24 * 60 * 60, // 7 days
 			});
 
 			set.status = 200;
@@ -236,8 +240,11 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/logout",
-		async ({ cookie: { token }, set }) => {
+		async ({ cookie: { token }, set, request }) => {
 			const getToken = token.value;
+			const origin = request.headers.get("origin");
+			const isLocalhost =
+				origin?.includes("localhost") || origin?.includes("127.0.0.1");
 
 			if (getToken) {
 				await authServices.logout(getToken);
@@ -246,7 +253,7 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			token.remove({
 				path: "/",
-				...(process.env.NODE_ENV === "production"
+				...(process.env.NODE_ENV === "production" && !isLocalhost
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
@@ -268,8 +275,11 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 
 	.post(
 		"/admin/logout",
-		async ({ cookie: { admin_token }, set }) => {
+		async ({ cookie: { admin_token }, set, request }) => {
 			const getToken = admin_token.value;
+			const origin = request.headers.get("origin");
+			const isLocalhost =
+				origin?.includes("localhost") || origin?.includes("127.0.0.1");
 
 			if (getToken) {
 				await authServices.logout(getToken);
@@ -278,7 +288,7 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			admin_token.remove({
 				path: "/",
-				...(process.env.NODE_ENV === "production"
+				...(process.env.NODE_ENV === "production" && !isLocalhost
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",

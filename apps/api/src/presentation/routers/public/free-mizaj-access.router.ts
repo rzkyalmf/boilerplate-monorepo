@@ -11,8 +11,11 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 	// Verify free diagnosis code (POST /api/v1/free-diagnosis/verify)
 	.post(
 		"/verify",
-		async ({ set, body, cookie: { diagnosisToken } }) => {
+		async ({ set, body, cookie: { diagnosisToken }, request }) => {
 			const { code } = body;
+			const origin = request.headers.get("origin");
+			const isLocalhost =
+				origin?.includes("localhost") || origin?.includes("127.0.0.1");
 
 			const result = await freeMizajAccessServices.verifyCode(code);
 
@@ -20,12 +23,12 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 				value: result,
 				httpOnly: true,
 				path: "/",
-				...(process.env.NODE_ENV === "production"
+				...(process.env.NODE_ENV === "production" && !isLocalhost
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax",
-				maxAge: 24 * 60 * 60, // 1 day
+				maxAge: 1 * 60 * 60, // 1 hour
 			});
 
 			set.status = 200;
@@ -77,12 +80,15 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 	)
 	.post(
 		"/logout",
-		async ({ set, cookie: { diagnosisToken } }) => {
-			// @ts-expect-error - suppress linter error for remove with options
+		async ({ set, cookie: { diagnosisToken }, request }) => {
+			const origin = request.headers.get("origin");
+			const isLocalhost =
+				origin?.includes("localhost") || origin?.includes("127.0.0.1");
 
+			// @ts-expect-error - suppress linter error for remove with options
 			diagnosisToken.remove({
 				path: "/",
-				...(process.env.NODE_ENV === "production"
+				...(process.env.NODE_ENV === "production" && !isLocalhost
 					? { domain: ".ithbi.com" }
 					: {}),
 				secure: process.env.NODE_ENV === "production",
