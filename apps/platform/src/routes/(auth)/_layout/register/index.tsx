@@ -58,13 +58,13 @@ function RouteComponent() {
 				</div>
 
 				<div>
-					<Link to="/" className="block">
+					<a href="https://ithbi.com" className="block">
 						<CircleX
 							size={23}
 							strokeWidth={1.4}
 							className="text-gray-400 hover:text-emerald-400"
 						/>
-					</Link>
+					</a>
 				</div>
 			</section>
 
