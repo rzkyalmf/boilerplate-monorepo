@@ -7,23 +7,6 @@ const queryClient = new QueryClient({
 	defaultOptions: {
 		queries: {
 			retry: false,
-			// Handle query errors globally too (like getMe)
-			throwOnError: (error) => {
-				const errorMessage =
-					error instanceof Error ? error.message : String(error);
-
-				if (
-					errorMessage.includes("401") ||
-					errorMessage.toLowerCase().includes("unauthorized") ||
-					errorMessage.toLowerCase().includes("token is blacklisted") ||
-					errorMessage.toLowerCase().includes("token not provided")
-				) {
-					// Redirect to login
-					window.location.href = "/login";
-					return false; // Don't throw to React boundary, handle redirect
-				}
-				return true; // Let other errors bubble up
-			},
 		},
 		mutations: {
 			onError: (error) => {

@@ -8,7 +8,7 @@
 		"build": "tsc -p tsconfig.json",
 		"db:migrate": "pnpm prisma migrate dev",
 		"db:generate": "pnpm prisma generate",
-		"with-env": "dotenv -c ../.. --"
+		"with-env": "dotenv -e ../../.env --"
 	},
 	"prisma": {
 		"seed": "tsx prisma/seed.ts"

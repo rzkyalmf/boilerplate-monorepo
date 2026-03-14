@@ -36,6 +36,7 @@ export const useLogin = () => {
 	return useMutation({
 		mutationKey: ["login"],
 		mutationFn: async ({ email, password }: LoginSchema) => {
+			console.log(email, password);
 			const { data, error } = await api.api.v1.login.post({ email, password });
 
 			if (error) {
@@ -45,6 +46,7 @@ export const useLogin = () => {
 				throw new Error(message);
 			}
 
+			console.log(data);
 			return data;
 		},
 

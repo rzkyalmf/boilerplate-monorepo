@@ -78,28 +78,23 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 	.post(
 		"/login",
 		async ({ body, set, cookie: { token } }) => {
+			console.log(body.email, body.password);
 			const result = await authServices.loginUser(body.email, body.password);
 
 			token.set({
 				value: result.token,
 				httpOnly: true,
 				path: "/",
-				...(process.env.NODE_ENV === "production"
-					? {
-							domain: ".ithbi.com",
-							secure: true,
-							sameSite: "none",
-						}
-					: {
-							sameSite: "lax",
-						}),
+				sameSite: "lax",
 			});
+
+			console.log(result);
 
 			set.status = 200;
 
 			return {
 				status: "success",
-				message: "Login Success",
+				message: "Login Successssssss",
 			};
 		},
 		{
@@ -133,15 +128,7 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 				value: result.token,
 				httpOnly: true,
 				path: "/",
-				...(process.env.NODE_ENV === "production"
-					? {
-							domain: ".ithbi.com",
-							secure: true,
-							sameSite: "none",
-						}
-					: {
-							sameSite: "lax",
-						}),
+				sameSite: "lax",
 			});
 
 			set.status = 200;
@@ -252,15 +239,7 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			token.remove({
 				path: "/",
-				...(process.env.NODE_ENV === "production"
-					? {
-							domain: ".ithbi.com",
-							secure: true,
-							sameSite: "none",
-						}
-					: {
-							sameSite: "lax",
-						}),
+				sameSite: "lax",
 			});
 
 			set.status = 200;
@@ -288,15 +267,7 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			admin_token.remove({
 				path: "/",
-				...(process.env.NODE_ENV === "production"
-					? {
-							domain: ".ithbi.com",
-							secure: true,
-							sameSite: "none",
-						}
-					: {
-							sameSite: "lax",
-						}),
+				sameSite: "lax",
 			});
 
 			set.status = 200;
