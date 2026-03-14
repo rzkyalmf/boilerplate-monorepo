@@ -252,7 +252,9 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			token.remove({
 				path: "/",
-				sameSite: "lax",
+				sameSite: "none",
+				secure: true,
+				domain: ".ithbi.com",
 			});
 
 			set.status = 200;
@@ -280,7 +282,9 @@ export const authRouter = new Elysia({ prefix: "/v1" })
 			// @ts-expect-error - suppress linter error for remove with options
 			admin_token.remove({
 				path: "/",
-				sameSite: "lax",
+				sameSite: "none",
+				secure: true,
+				domain: ".ithbi.com",
 			});
 
 			set.status = 200;

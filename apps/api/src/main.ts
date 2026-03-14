@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { cookie } from "@elysiajs/cookie";
 import { cors } from "@elysiajs/cors";
 import { node } from "@elysiajs/node";

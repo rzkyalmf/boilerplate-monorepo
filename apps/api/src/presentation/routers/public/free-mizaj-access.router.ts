@@ -16,21 +16,13 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 
 			const result = await freeMizajAccessServices.verifyCode(code);
 
-			const cookieOptions =
-				process.env.NODE_ENV === "production"
-					? {
-							domain: "ithbi.com",
-							secure: true,
-							sameSite: "none" as const,
-							path: "/",
-							httpOnly: true,
-							maxAge: 1 * 60 * 60, // 1h
-						}
-					: {
-							sameSite: "lax" as const,
-							path: "/",
-							httpOnly: true,
-						};
+			const cookieOptions = {
+				domain: "ithbi.com",
+				secure: true,
+				sameSite: "none" as const,
+				path: "/",
+				httpOnly: true,
+			};
 
 			diagnosisToken.set({
 				value: result,
@@ -91,7 +83,9 @@ export const freeDiagnosisAccessPublicRouter = new Elysia({
 			// @ts-expect-error - suppress linter error for remove with options
 			diagnosisToken.remove({
 				path: "/",
-				sameSite: "lax",
+				sameSite: "none",
+				secure: true,
+				domain: "ithbi.com",
 			});
 
 			set.status = 200;
