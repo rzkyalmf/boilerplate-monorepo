@@ -31,7 +31,7 @@ function RouteComponent() {
 			{
 				onSuccess: (nextToken) => {
 					if (!nextToken) return;
-					window.location.href = `/lupa-password/verify/reset?token=${nextToken}`;
+					window.location.href = `/forgot-password/verify/reset?token=${nextToken}`;
 				},
 			},
 		);
