@@ -1,5 +1,6 @@
 import { Elysia } from "elysia";
 import { affiliateRouter } from "./affiliate/affiliate.router.js";
+import { certificateRouter } from "./certificate/certificate.router.js";
 import { contentLinkRouter } from "./content/content-link.router.js";
 import { batchRouter } from "./course/batch/batch.router.js";
 import { batchPremiumClassRouter } from "./course/batch/batch-premium-class.router.js";
@@ -37,6 +38,7 @@ export const protectedRouter = new Elysia({ prefix: "/v1" })
 	.use(fileRouter)
 	.use(ebookRouter)
 	.use(ebookPurchaseRouter)
+	.use(certificateRouter)
 	.use(qnaRouter)
 	.use(premiumClassRouter)
 	.use(batchRouter)

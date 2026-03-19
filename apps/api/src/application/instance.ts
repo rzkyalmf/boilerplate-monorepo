@@ -4,6 +4,7 @@ import { AffiliateCodeRepository } from "../infrastructure/db/affiliate/affiliat
 import { AffiliateCommissionRepository } from "../infrastructure/db/affiliate/affiliate-commission.repo.js";
 import { OtpRepository } from "../infrastructure/db/auth/otp.repo.js";
 import { TokenBlacklistRepository } from "../infrastructure/db/auth/token.blacklist.repo.js";
+import { CertificateRepository } from "../infrastructure/db/certificate/certificate.repo.js";
 import { ContentLinkRepository } from "../infrastructure/db/content/content-link.repo.js";
 import { BatchRepository } from "../infrastructure/db/course/batch/batch.repo.js";
 import { BatchPremiumClassRepository } from "../infrastructure/db/course/batch/batch-premium-class.repo.js";
@@ -42,6 +43,7 @@ import { StorageServices } from "./communications/storage/storage.services.js";
 import { JWTProvider } from "./security/jwt/jwt.provider.js";
 import { AffiliateServices } from "./services/affiliate/affiliate.services.js";
 import { AuthServices } from "./services/auth/auth.services.js";
+import { CertificateServices } from "./services/certificate/certificate.services.js";
 import { ContentLinkServices } from "./services/content/content-link.services.js";
 import { BatchServices } from "./services/course/batch/batch.services.js";
 import { BatchPremiumClassServices } from "./services/course/batch/batch-premium-class.services.js";
@@ -117,6 +119,7 @@ container.bind(TYPES.pointTransactionRepo).to(PointTransactionRepository);
 container.bind(TYPES.mentorNoteRepo).to(MentorNoteRepository);
 container.bind(TYPES.ebookRepo).to(EbookRepository);
 container.bind(TYPES.ebookPurchaseRepo).to(EbookPurchaseRepository);
+container.bind(TYPES.certificateRepo).to(CertificateRepository);
 container.bind(TYPES.contentLinkRepo).to(ContentLinkRepository);
 
 container.bind(TYPES.emailServices).to(EmailServices);
@@ -156,6 +159,7 @@ container.bind(PointTransactionServices).toSelf();
 container.bind(MentorNoteServices).toSelf();
 container.bind(EbookServices).toSelf();
 container.bind(EbookPurchaseServices).toSelf();
+container.bind(CertificateServices).toSelf();
 container.bind(ContentLinkServices).toSelf();
 
 export const authServices = container.get<AuthServices>(AuthServices);
@@ -222,5 +226,7 @@ export const ebookServices = container.get<EbookServices>(EbookServices);
 export const ebookPurchaseServices = container.get<EbookPurchaseServices>(
 	EbookPurchaseServices,
 );
+export const certificateServices =
+	container.get<CertificateServices>(CertificateServices);
 export const contentLinkServices =
 	container.get<ContentLinkServices>(ContentLinkServices);

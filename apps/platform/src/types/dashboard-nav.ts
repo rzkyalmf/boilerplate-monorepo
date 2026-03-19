@@ -1,4 +1,5 @@
 import {
+	Award,
 	BookOpen,
 	Brain,
 	ChartColumn,
@@ -57,6 +58,11 @@ export const navSections: NavSection[] = [
 				to: "/ebook",
 				label: "E-Book",
 				icon: BookOpen,
+			},
+			{
+				to: "/certificates",
+				label: "Sertifikat",
+				icon: Award,
 			},
 		],
 	},

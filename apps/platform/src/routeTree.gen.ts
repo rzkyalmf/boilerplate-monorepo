@@ -14,6 +14,7 @@ import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
 import { Route as dashboardLayoutIndexRouteImport } from './routes/(dashboard)/_layout/index'
 import { Route as dashboardLayoutHerbalStoreIndexRouteImport } from './routes/(dashboard)/_layout/herbal-store/index'
 import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
+import { Route as dashboardLayoutCertificatesIndexRouteImport } from './routes/(dashboard)/_layout/certificates/index'
 import { Route as authLayoutRegisterIndexRouteImport } from './routes/(auth)/_layout/register/index'
 import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
 import { Route as authLayoutForgotPasswordIndexRouteImport } from './routes/(auth)/_layout/forgot-password/index'
@@ -69,6 +70,12 @@ const dashboardLayoutEbookIndexRoute =
   dashboardLayoutEbookIndexRouteImport.update({
     id: '/ebook/',
     path: '/ebook/',
+    getParentRoute: () => dashboardLayoutRoute,
+  } as any)
+const dashboardLayoutCertificatesIndexRoute =
+  dashboardLayoutCertificatesIndexRouteImport.update({
+    id: '/certificates/',
+    path: '/certificates/',
     getParentRoute: () => dashboardLayoutRoute,
   } as any)
 const authLayoutRegisterIndexRoute = authLayoutRegisterIndexRouteImport.update({
@@ -265,6 +272,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password/': typeof authLayoutForgotPasswordIndexRoute
   '/login/': typeof authLayoutLoginIndexRoute
   '/register/': typeof authLayoutRegisterIndexRoute
+  '/certificates/': typeof dashboardLayoutCertificatesIndexRoute
   '/ebook/': typeof dashboardLayoutEbookIndexRoute
   '/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
   '/access-code/$code': typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
@@ -301,6 +309,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof authLayoutForgotPasswordIndexRoute
   '/login': typeof authLayoutLoginIndexRoute
   '/register': typeof authLayoutRegisterIndexRoute
+  '/certificates': typeof dashboardLayoutCertificatesIndexRoute
   '/ebook': typeof dashboardLayoutEbookIndexRoute
   '/herbal-store': typeof dashboardLayoutHerbalStoreIndexRoute
   '/access-code/$code': typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
@@ -340,6 +349,7 @@ export interface FileRoutesById {
   '/(auth)/_layout/forgot-password/': typeof authLayoutForgotPasswordIndexRoute
   '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
   '/(auth)/_layout/register/': typeof authLayoutRegisterIndexRoute
+  '/(dashboard)/_layout/certificates/': typeof dashboardLayoutCertificatesIndexRoute
   '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
   '/(dashboard)/_layout/herbal-store/': typeof dashboardLayoutHerbalStoreIndexRoute
   '/(dashboard)/_layout/(mizaj-scanner)/access-code/$code': typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/forgot-password/'
     | '/login/'
     | '/register/'
+    | '/certificates/'
     | '/ebook/'
     | '/herbal-store/'
     | '/access-code/$code'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/certificates'
     | '/ebook'
     | '/herbal-store'
     | '/access-code/$code'
@@ -452,6 +464,7 @@ export interface FileRouteTypes {
     | '/(auth)/_layout/forgot-password/'
     | '/(auth)/_layout/login/'
     | '/(auth)/_layout/register/'
+    | '/(dashboard)/_layout/certificates/'
     | '/(dashboard)/_layout/ebook/'
     | '/(dashboard)/_layout/herbal-store/'
     | '/(dashboard)/_layout/(mizaj-scanner)/access-code/$code'
@@ -524,6 +537,13 @@ declare module '@tanstack/react-router' {
       path: '/ebook'
       fullPath: '/ebook/'
       preLoaderRoute: typeof dashboardLayoutEbookIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/_layout/certificates/': {
+      id: '/(dashboard)/_layout/certificates/'
+      path: '/certificates'
+      fullPath: '/certificates/'
+      preLoaderRoute: typeof dashboardLayoutCertificatesIndexRouteImport
       parentRoute: typeof dashboardLayoutRoute
     }
     '/(auth)/_layout/register/': {
@@ -772,6 +792,7 @@ const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
 
 interface dashboardLayoutRouteChildren {
   dashboardLayoutIndexRoute: typeof dashboardLayoutIndexRoute
+  dashboardLayoutCertificatesIndexRoute: typeof dashboardLayoutCertificatesIndexRoute
   dashboardLayoutEbookIndexRoute: typeof dashboardLayoutEbookIndexRoute
   dashboardLayoutHerbalStoreIndexRoute: typeof dashboardLayoutHerbalStoreIndexRoute
   dashboardLayoutmizajScannerAccessCodeCodeRoute: typeof dashboardLayoutmizajScannerAccessCodeCodeRoute
@@ -803,6 +824,7 @@ interface dashboardLayoutRouteChildren {
 
 const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
   dashboardLayoutIndexRoute: dashboardLayoutIndexRoute,
+  dashboardLayoutCertificatesIndexRoute: dashboardLayoutCertificatesIndexRoute,
   dashboardLayoutEbookIndexRoute: dashboardLayoutEbookIndexRoute,
   dashboardLayoutHerbalStoreIndexRoute: dashboardLayoutHerbalStoreIndexRoute,
   dashboardLayoutmizajScannerAccessCodeCodeRoute:

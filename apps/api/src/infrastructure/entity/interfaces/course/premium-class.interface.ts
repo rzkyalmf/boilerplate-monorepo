@@ -1,5 +1,8 @@
 import type {
 	Batch,
+	BatchPremiumClass,
+	Chapter,
+	Lesson,
 	PremiumClass,
 	PremiumClassAccess,
 } from "../../../../../generated/prisma/client.js";
@@ -23,7 +26,22 @@ export interface IPremiumClass {
 
 export interface IPremiumClassAccess {
 	getAll: () => Promise<PremiumClassAccess[]>;
-	getAllWithUserId: (userId: string) => Promise<PremiumClassAccess[]>;
+	getAllWithUserId: (userId: string) => Promise<
+		(PremiumClassAccess & {
+			batchPremiumClass?: BatchPremiumClass & {
+				premiumClass: PremiumClass & {
+					chapter: (Chapter & {
+						lessons: Lesson[];
+						exams?: {
+							id: string;
+							isLocked: boolean;
+						} | null;
+					})[];
+				};
+				batch: Batch;
+			};
+		})[]
+	>;
 	getOne: (id: string) => Promise<PremiumClassAccess>;
 	create: (data: CreatePremiumClassAccess) => Promise<Batch>;
 	update: (id: string, data: UpdatePremiumClassAccess) => Promise<Batch>;

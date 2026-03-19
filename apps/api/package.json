@@ -34,6 +34,7 @@
 		"dotenv": "^17.2.3",
 		"elysia": "^1.4.22",
 		"inversify": "^6.2.2",
+		"pdf-lib": "^1.17.1",
 		"pg": "^8.18.0",
 		"prisma": "^7.3.0",
 		"reflect-metadata": "^0.2.2",

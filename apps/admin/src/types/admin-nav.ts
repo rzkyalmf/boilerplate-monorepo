@@ -1,4 +1,5 @@
 import {
+	Award,
 	BookOpen,
 	Brain,
 	FileText,
@@ -57,6 +58,11 @@ export const adminNavSections: AdminNavSection[] = [
 				label: "Ebook",
 				to: "/ebook",
 				icon: BookOpen,
+			},
+			{
+				label: "Sertifikat",
+				to: "/certificates",
+				icon: Award,
 			},
 		],
 	},

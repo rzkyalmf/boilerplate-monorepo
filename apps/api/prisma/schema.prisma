@@ -164,6 +164,7 @@ model User {
   // Ebook Relations
   ebookPurchases          EbookPurchase[]
   ebookPurchasesReviewed  EbookPurchase[] @relation("EbookPurchaseReviewedBy")
+	certificates            Certificate[]
 
   // Affiliate Relations
   ownedAffiliateCodes AffiliateCode[] @relation("AffiliateOwner")
@@ -203,6 +204,7 @@ model PremiumClass {
   batchPremiumClass BatchPremiumClass[]
   chapter           Chapter[]
   qnaThreads        QnaThread[]
+	certificates      Certificate[]
 }
 
 model Chapter {
@@ -429,6 +431,12 @@ enum EbookPurchaseStatus {
   REJECTED
 }
 
+enum RequestStatus {
+	UNDER_REVIEW
+	APPROVED
+	NO_REQUEST
+}
+
 model Ebook {
   id String @id @default(cuid())
 
@@ -479,6 +487,26 @@ model EbookPurchase {
   @@index([ebookId])
   @@index([status])
   @@index([userId, ebookId])
+}
+
+model Certificate {
+	id String @id @default(cuid())
+
+	courseId String?
+	course   PremiumClass? @relation(fields: [courseId], references: [id])
+
+	userId String
+	user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+	status RequestStatus @default(NO_REQUEST)
+
+	createdAt DateTime @default(now())
+	updatedAt DateTime @updatedAt
+
+	@@unique([courseId, userId])
+	@@index([userId])
+	@@index([courseId])
+	@@index([status])
 }
 
 // =================== TRANSACTION ===================

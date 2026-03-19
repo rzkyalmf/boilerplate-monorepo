@@ -45,6 +45,7 @@ export const TYPES = {
 	mentorNoteRepo: Symbol.for("MentorNoteRepository"),
 	ebookRepo: Symbol.for("EbookRepository"),
 	ebookPurchaseRepo: Symbol.for("EbookPurchaseRepository"),
+	certificateRepo: Symbol.for("CertificateRepository"),
 	contentLinkRepo: Symbol.for("ContentLinkRepository"),
 
 	emailServices: Symbol.for("emailServices"),
