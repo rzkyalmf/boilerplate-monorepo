@@ -23,6 +23,7 @@ export class CertificateDTO {
 						id: this.certificate.course.id,
 						title: this.certificate.course.title,
 						slug: this.certificate.course.slug,
+						level: this.certificate.course.level,
 					}
 				: null,
 			examSummary: this.examSummary ?? {
@@ -44,6 +45,7 @@ export class CertificateDTO {
 						id: this.certificate.course.id,
 						title: this.certificate.course.title,
 						slug: this.certificate.course.slug,
+						level: this.certificate.course.level,
 					}
 				: null,
 			user: {

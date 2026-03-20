@@ -70,6 +70,32 @@ export class CertificateServices {
 		};
 	}
 
+	private wrapText(text: string, maxChars: number): string[] {
+		const words = text.split(" ");
+		const lines: string[] = [];
+		let currentLine = "";
+
+		for (const word of words) {
+			if (currentLine.length + word.length + 1 <= maxChars) {
+				currentLine += (currentLine ? " " : "") + word;
+			} else {
+				lines.push(currentLine);
+				currentLine = word;
+			}
+		}
+
+		if (currentLine) {
+			lines.push(currentLine);
+		}
+
+		return lines;
+	}
+
+	private truncateName(name: string, maxWords = 2) {
+		const parts = name.trim().split(/\s+/).filter(Boolean);
+		return parts.slice(0, maxWords).join(" ");
+	}
+
 	private async generateCertificatePdf(args: {
 		userName: string;
 		courseTitle: string;
@@ -93,54 +119,65 @@ export class CertificateServices {
 		const page = pdfDoc.getPages()[0] ?? pdfDoc.addPage([842, 595]);
 		const { width, height } = page.getSize();
 
-		const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-		const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+		const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+		const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-		const titleText = "Sertifikat Kelulusan";
-		const titleSize = 28;
-		const titleWidth = fontBold.widthOfTextAtSize(titleText, titleSize);
-		page.drawText(titleText, {
-			x: (width - titleWidth) / 2,
-			y: height - 120,
-			size: titleSize,
-			font: fontBold,
-			color: rgb(0, 0, 0),
-		});
-
-		const name = args.userName.trim().toUpperCase();
-		const nameSize = 24;
-		const nameWidth = fontBold.widthOfTextAtSize(name, nameSize);
+		const yOffset = 10;
+		const name = this.truncateName(args.userName, 2).toUpperCase();
+		const nameWidth = helveticaBold.widthOfTextAtSize(name, 24);
 		page.drawText(name, {
 			x: (width - nameWidth) / 2,
-			y: height / 2 + 40,
-			size: nameSize,
-			font: fontBold,
+			y: height / 2 + 50 + yOffset,
+			size: 24,
+			font: helveticaBold,
 			color: rgb(0, 0, 0),
 		});
 
-		const courseText = `Telah menyelesaikan kelas: ${args.courseTitle}`;
-		const courseSize = 14;
-		const courseWidth = fontRegular.widthOfTextAtSize(courseText, courseSize);
-		page.drawText(courseText, {
-			x: (width - courseWidth) / 2,
-			y: height / 2,
-			size: courseSize,
-			font: fontRegular,
+		const courseName = args.courseTitle ?? "";
+		const wrappedCourseLines = this.wrapText(courseName, 45);
+		const lineHeight = 20;
+		const courseFontSize = 16;
+
+		wrappedCourseLines.forEach((line, index) => {
+			const courseTextWidth = helveticaBold.widthOfTextAtSize(
+				line,
+				courseFontSize,
+			);
+			page.drawText(line, {
+				x: (width - courseTextWidth) / 2,
+				y: height / 2 - index * lineHeight + yOffset,
+				size: courseFontSize,
+				font: helveticaBold,
+				color: rgb(0, 0, 0),
+			});
+		});
+
+		const assessmentText = "Mumtaz Murta'fi";
+		const startY = height / 2 - 88;
+		const lineSpacing = 20;
+		const xPosition = width / 2 + 48;
+
+		page.drawText(assessmentText, {
+			x: xPosition,
+			y: startY + yOffset,
+			size: 12,
+			font: helvetica,
 			color: rgb(0, 0, 0),
 		});
 
-		const dateText = new Date().toLocaleDateString("id-ID", {
-			day: "numeric",
-			month: "long",
-			year: "numeric",
+		page.drawText(assessmentText, {
+			x: xPosition,
+			y: startY - lineSpacing + yOffset,
+			size: 12,
+			font: helvetica,
+			color: rgb(0, 0, 0),
 		});
-		const dateSize = 12;
-		const dateWidth = fontRegular.widthOfTextAtSize(dateText, dateSize);
-		page.drawText(dateText, {
-			x: (width - dateWidth) / 2,
-			y: height / 2 - 30,
-			size: dateSize,
-			font: fontRegular,
+
+		page.drawText(assessmentText, {
+			x: xPosition,
+			y: startY - lineSpacing * 2 + yOffset,
+			size: 12,
+			font: helvetica,
 			color: rgb(0, 0, 0),
 		});
 
@@ -148,13 +185,15 @@ export class CertificateServices {
 		return Buffer.from(bytes);
 	}
 
-	async getAllForAdmin(role: string) {
+	async getAllForAdmin(role: string, status?: RequestStatus, email?: string) {
 		try {
 			if (role !== "ADMIN") {
 				throw new AutorizationError("Admin access required");
 			}
 
-			const certificates = await this.certificateRepo.getAll();
+			const certificates = await this.certificateRepo.getAll(
+				status || email ? { status, email } : undefined,
+			);
 			const submissionsCache = new Map<string, ExamSubmission[]>();
 			const results: ReturnType<CertificateDTO["forAdminList"]>[] = [];
 
@@ -193,6 +232,7 @@ export class CertificateServices {
 						id: premiumClass.id,
 						title: premiumClass.title,
 						slug: premiumClass.slug,
+						level: premiumClass.level,
 						chapter: premiumClass.chapter.map((chapter) => ({
 							exams: chapter.exams
 								? {
@@ -201,20 +241,6 @@ export class CertificateServices {
 									}
 								: null,
 						})),
-					});
-				}
-			}
-
-			for (const [courseId] of classMap) {
-				const existing = await this.certificateRepo.findByUserAndCourse(
-					userId,
-					courseId,
-				);
-				if (!existing) {
-					await this.certificateRepo.create({
-						userId,
-						courseId,
-						status: "NO_REQUEST",
 					});
 				}
 			}
@@ -330,7 +356,10 @@ export class CertificateServices {
 				throw new ValidationError("Certificate is not approved");
 			}
 
-			const courseTitle = certificate.course?.title ?? "Kelas";
+			const baseTitle = certificate.course?.title ?? "Kelas";
+			const courseTitle = certificate.course?.level
+				? `${baseTitle} ${certificate.course.level}`
+				: baseTitle;
 			const pdfBuffer = await this.generateCertificatePdf({
 				userName: certificate.user.name,
 				courseTitle,

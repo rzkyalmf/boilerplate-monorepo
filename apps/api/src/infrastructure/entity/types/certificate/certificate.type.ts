@@ -15,9 +15,13 @@ export type CertificateFilters = {
 	userId?: string;
 	courseId?: string;
 	status?: RequestStatus;
+	email?: string;
 };
 
-export type CertificateCourse = Pick<PremiumClass, "id" | "title" | "slug"> & {
+export type CertificateCourse = Pick<
+	PremiumClass,
+	"id" | "title" | "slug" | "level"
+> & {
 	chapter: {
 		exams: { id: string; isLocked: boolean } | null;
 	}[];

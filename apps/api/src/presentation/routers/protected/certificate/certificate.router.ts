@@ -9,19 +9,32 @@ export const certificateRouter = new Elysia({
 })
 	.use(authMiddleware)
 
-	.get("/", async ({ Role, set }) => {
-		if (Role !== "ADMIN") {
-			throw new AutorizationError("Admin access required");
-		}
+	.get(
+		"/",
+		async ({ Role, query, set }) => {
+			if (Role !== "ADMIN") {
+				throw new AutorizationError("Admin access required");
+			}
 
-		const certificates = await certificateServices.getAllForAdmin(Role);
-		set.status = 200;
-		return {
-			status: "success",
-			message: "Success get certificates",
-			data: certificates,
-		};
-	})
+			const certificates = await certificateServices.getAllForAdmin(
+				Role,
+				query.status,
+				query.email,
+			);
+			set.status = 200;
+			return {
+				status: "success",
+				message: "Success get certificates",
+				data: certificates,
+			};
+		},
+		{
+			query: t.Object({
+				status: t.Optional(t.Enum(RequestStatus)),
+				email: t.Optional(t.String()),
+			}),
+		},
+	)
 
 	.get("/me", async ({ userId, set }) => {
 		const certificates = await certificateServices.getAllForUser(userId);

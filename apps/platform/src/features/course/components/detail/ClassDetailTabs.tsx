@@ -1,3 +1,4 @@
+import { ClassCertificateTab } from "@/features/certificate/components/ClassCertificateTab";
 import type {
 	ChapterDetail,
 	PremiumClassDetail,
@@ -71,6 +72,15 @@ export function ClassDetailTabs({
 						<QnaThreadList
 							threads={qnaThreads || []}
 							premiumClass={premiumClass}
+						/>
+					),
+				},
+				{
+					label: "Sertifikat",
+					content: (
+						<ClassCertificateTab
+							courseId={premiumClass?.id}
+							courseTitle={premiumClass?.title}
 						/>
 					),
 				},

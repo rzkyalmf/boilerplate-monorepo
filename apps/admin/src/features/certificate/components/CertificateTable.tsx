@@ -34,11 +34,14 @@ export function CertificateTable({
 			isLoading={isLoading}
 			isError={isError}
 			errorMessage={errorMessage}
-			emptyMessage="Belum ada request sertifikat."
+			emptyMessage="Belum ada data sertifikat."
 			columns={[
 				{
 					header: "Kelas",
-					cell: (item) => item.course?.title ?? "-",
+					cell: (item) =>
+						item.course?.level
+							? `${item.course?.title ?? "-"} (${item.course.level})`
+							: (item.course?.title ?? "-"),
 				},
 				{
 					header: "User",

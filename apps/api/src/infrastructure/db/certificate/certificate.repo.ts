@@ -33,6 +33,7 @@ export class CertificateRepository implements ICertificate {
 					id: true,
 					title: true,
 					slug: true,
+					level: true,
 					chapter: {
 						select: {
 							exams: {
@@ -57,6 +58,14 @@ export class CertificateRepository implements ICertificate {
 					...(filters?.userId && { userId: filters.userId }),
 					...(filters?.courseId && { courseId: filters.courseId }),
 					...(filters?.status && { status: filters.status }),
+					...(filters?.email && {
+						user: {
+							email: {
+								contains: filters.email,
+								mode: "insensitive",
+							},
+						},
+					}),
 				},
 				include: this.withRelations(),
 				orderBy: {
