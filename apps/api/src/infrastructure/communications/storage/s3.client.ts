@@ -1,14 +1,33 @@
 import { S3Client } from "@aws-sdk/client-s3";
-import "dotenv/config"; // Ensure env vars are loaded before S3Client initialization
+import { StorageError } from "../../../application/communications/storage/errors/storage.error.js";
 
-// MinIO/S3 client configuration placed in infrastructure layer
-// Ensure these envs are set: MINIO_ENDPOINT, MINIO_ACCESS_KEY, MINIO_SECRET_KEY, MINIO_REGION
-export const s3Client = new S3Client({
-	region: process.env.MINIO_REGION ?? "apac",
-	endpoint: (process.env.MINIO_ENDPOINT ?? "").trim(),
-	credentials: {
-		accessKeyId: (process.env.MINIO_ACCESS_KEY ?? "").trim(),
-		secretAccessKey: (process.env.MINIO_SECRET_KEY ?? "").trim(),
-	},
-	forcePathStyle: true,
-});
+let s3Client: S3Client | null = null;
+
+export function getS3Client() {
+	if (s3Client) {
+		return s3Client;
+	}
+
+	const endpoint = (process.env.MINIO_ENDPOINT ?? "").trim();
+	const accessKeyId = (process.env.MINIO_ACCESS_KEY ?? "").trim();
+	const secretAccessKey = (process.env.MINIO_SECRET_KEY ?? "").trim();
+	const region = (process.env.MINIO_REGION ?? "apac").trim();
+
+	if (!endpoint || !accessKeyId || !secretAccessKey) {
+		throw new StorageError(
+			"MINIO_ENDPOINT, MINIO_ACCESS_KEY, MINIO_SECRET_KEY wajib diset",
+		);
+	}
+
+	s3Client = new S3Client({
+		region,
+		endpoint,
+		credentials: {
+			accessKeyId,
+			secretAccessKey,
+		},
+		forcePathStyle: true,
+	});
+
+	return s3Client;
+}

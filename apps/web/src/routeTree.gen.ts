@@ -10,90 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SearchDiagnosisIndexRouteImport } from './routes/search-diagnosis/index'
-import { Route as MizajScannerIndexRouteImport } from './routes/mizaj-scanner/index'
-import { Route as MizajScannerDiagnosisIndexRouteImport } from './routes/mizaj-scanner/diagnosis/index'
-import { Route as MizajResultSlugIndexRouteImport } from './routes/mizaj-result/$slug/index'
+import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SearchDiagnosisIndexRoute = SearchDiagnosisIndexRouteImport.update({
-  id: '/search-diagnosis/',
-  path: '/search-diagnosis/',
+const PlaygroundIndexRoute = PlaygroundIndexRouteImport.update({
+  id: '/playground/',
+  path: '/playground/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MizajScannerIndexRoute = MizajScannerIndexRouteImport.update({
-  id: '/mizaj-scanner/',
-  path: '/mizaj-scanner/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MizajScannerDiagnosisIndexRoute =
-  MizajScannerDiagnosisIndexRouteImport.update({
-    id: '/mizaj-scanner/diagnosis/',
-    path: '/mizaj-scanner/diagnosis/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const MizajResultSlugIndexRoute = MizajResultSlugIndexRouteImport.update({
-  id: '/mizaj-result/$slug/',
-  path: '/mizaj-result/$slug/',
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/mizaj-scanner/': typeof MizajScannerIndexRoute
-  '/search-diagnosis/': typeof SearchDiagnosisIndexRoute
-  '/mizaj-result/$slug/': typeof MizajResultSlugIndexRoute
-  '/mizaj-scanner/diagnosis/': typeof MizajScannerDiagnosisIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/playground/': typeof PlaygroundIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/mizaj-scanner': typeof MizajScannerIndexRoute
-  '/search-diagnosis': typeof SearchDiagnosisIndexRoute
-  '/mizaj-result/$slug': typeof MizajResultSlugIndexRoute
-  '/mizaj-scanner/diagnosis': typeof MizajScannerDiagnosisIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/playground': typeof PlaygroundIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/mizaj-scanner/': typeof MizajScannerIndexRoute
-  '/search-diagnosis/': typeof SearchDiagnosisIndexRoute
-  '/mizaj-result/$slug/': typeof MizajResultSlugIndexRoute
-  '/mizaj-scanner/diagnosis/': typeof MizajScannerDiagnosisIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/playground/': typeof PlaygroundIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/mizaj-scanner/'
-    | '/search-diagnosis/'
-    | '/mizaj-result/$slug/'
-    | '/mizaj-scanner/diagnosis/'
+  fullPaths: '/' | '/dashboard/' | '/playground/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/mizaj-scanner'
-    | '/search-diagnosis'
-    | '/mizaj-result/$slug'
-    | '/mizaj-scanner/diagnosis'
-  id:
-    | '__root__'
-    | '/'
-    | '/mizaj-scanner/'
-    | '/search-diagnosis/'
-    | '/mizaj-result/$slug/'
-    | '/mizaj-scanner/diagnosis/'
+  to: '/' | '/dashboard' | '/playground'
+  id: '__root__' | '/' | '/dashboard/' | '/playground/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  MizajScannerIndexRoute: typeof MizajScannerIndexRoute
-  SearchDiagnosisIndexRoute: typeof SearchDiagnosisIndexRoute
-  MizajResultSlugIndexRoute: typeof MizajResultSlugIndexRoute
-  MizajScannerDiagnosisIndexRoute: typeof MizajScannerDiagnosisIndexRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  PlaygroundIndexRoute: typeof PlaygroundIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,32 +68,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/search-diagnosis/': {
-      id: '/search-diagnosis/'
-      path: '/search-diagnosis'
-      fullPath: '/search-diagnosis/'
-      preLoaderRoute: typeof SearchDiagnosisIndexRouteImport
+    '/playground/': {
+      id: '/playground/'
+      path: '/playground'
+      fullPath: '/playground/'
+      preLoaderRoute: typeof PlaygroundIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mizaj-scanner/': {
-      id: '/mizaj-scanner/'
-      path: '/mizaj-scanner'
-      fullPath: '/mizaj-scanner/'
-      preLoaderRoute: typeof MizajScannerIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mizaj-scanner/diagnosis/': {
-      id: '/mizaj-scanner/diagnosis/'
-      path: '/mizaj-scanner/diagnosis'
-      fullPath: '/mizaj-scanner/diagnosis/'
-      preLoaderRoute: typeof MizajScannerDiagnosisIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mizaj-result/$slug/': {
-      id: '/mizaj-result/$slug/'
-      path: '/mizaj-result/$slug'
-      fullPath: '/mizaj-result/$slug/'
-      preLoaderRoute: typeof MizajResultSlugIndexRouteImport
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -138,10 +87,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  MizajScannerIndexRoute: MizajScannerIndexRoute,
-  SearchDiagnosisIndexRoute: SearchDiagnosisIndexRoute,
-  MizajResultSlugIndexRoute: MizajResultSlugIndexRoute,
-  MizajScannerDiagnosisIndexRoute: MizajScannerDiagnosisIndexRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  PlaygroundIndexRoute: PlaygroundIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

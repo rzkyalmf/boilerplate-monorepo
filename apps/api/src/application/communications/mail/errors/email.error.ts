@@ -1,10 +1,7 @@
-export class EmailError extends Error {
-	public status: number;
-	public code: "EMAIL_ERROR";
+import { AppError } from "../../../../shared/errors/app-error.js";
 
+export class EmailError extends AppError {
 	constructor(message: string) {
-		super(message);
-		this.status = 500;
-		this.code = "EMAIL_ERROR";
+		super(message, 500, "EMAIL_ERROR");
 	}
 }

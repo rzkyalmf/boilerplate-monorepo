@@ -1,10 +1,7 @@
-export class StorageError extends Error {
-	public status: number;
-	public code: "STORAGE_ERROR";
+import { AppError } from "../../../../shared/errors/app-error.js";
 
+export class StorageError extends AppError {
 	constructor(message: string) {
-		super(message);
-		this.status = 500;
-		this.code = "STORAGE_ERROR";
+		super(message, 500, "STORAGE_ERROR");
 	}
 }

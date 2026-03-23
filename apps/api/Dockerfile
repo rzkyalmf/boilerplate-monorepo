@@ -8,27 +8,18 @@ WORKDIR /app
 # === Build Stage ===
 FROM base AS builder
 
-# Install system dependencies needed for Prisma/OpenSSL
-RUN apk add --no-cache openssl
-
 # Copy seluruh file project
 COPY . .
 
 # Install dependencies (termasuk workspace dependencies)
 RUN pnpm install --frozen-lockfile
 
-# Generate Prisma Client
-WORKDIR /app/apps/api
-RUN pnpm run db:generate
-
 # Build aplikasi
+WORKDIR /app/apps/api
 RUN pnpm run build
 
 # === Run Stage ===
 FROM base AS runner
-
-# Install system dependencies needed for Prisma/OpenSSL
-RUN apk add --no-cache openssl
 
 WORKDIR /app
 

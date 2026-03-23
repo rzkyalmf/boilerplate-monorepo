@@ -1,26 +1,12 @@
 version: "3.9"
 
 services:
-  db:
-    image: postgres:16
-    env_file:
-      - ./.env
-    ports:
-      - "5434:5432"
-    volumes:
-      - ithbi_db_restore:/var/lib/postgresql/data
-    restart: always
-
   api:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
-    env_file:
-      - ./.env
     ports:
       - "8000:8000"
-    depends_on:
-      - db
     restart: always
 
   admin:
@@ -28,9 +14,7 @@ services:
       context: .
       dockerfile: apps/admin/Dockerfile
       args:
-        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL}
-    env_file:
-      - ./.env
+        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL:-http://localhost:8000}
     environment:
       - INTERNAL_API_URL=http://api:8000
     ports:
@@ -44,9 +28,7 @@ services:
       context: .
       dockerfile: apps/platform/Dockerfile
       args:
-        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL}
-    env_file:
-      - ./.env
+        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL:-http://localhost:8000}
     environment:
       - INTERNAL_API_URL=http://api:8000
     ports:
@@ -60,9 +42,7 @@ services:
       context: .
       dockerfile: apps/web/Dockerfile
       args:
-        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL}
-    env_file:
-      - ./.env
+        VITE_API_EDEN_URL: ${VITE_API_EDEN_URL:-http://localhost:8000}
     environment:
       - INTERNAL_API_URL=http://api:8000
     ports:
@@ -70,7 +50,3 @@ services:
     depends_on:
       - api
     restart: always
-
-volumes:
-  ithbi_db_restore:
-    external: true

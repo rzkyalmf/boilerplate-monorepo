@@ -9,697 +9,86 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/_layout'
-import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
-import { Route as dashboardLayoutIndexRouteImport } from './routes/(dashboard)/_layout/index'
-import { Route as dashboardLayoutUsersIndexRouteImport } from './routes/(dashboard)/_layout/users/index'
-import { Route as dashboardLayoutSettingsIndexRouteImport } from './routes/(dashboard)/_layout/settings/index'
-import { Route as dashboardLayoutEbookIndexRouteImport } from './routes/(dashboard)/_layout/ebook/index'
-import { Route as dashboardLayoutDiagnosisIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/index'
-import { Route as dashboardLayoutCoursesIndexRouteImport } from './routes/(dashboard)/_layout/courses/index'
-import { Route as dashboardLayoutContentIndexRouteImport } from './routes/(dashboard)/_layout/content/index'
-import { Route as dashboardLayoutCertificatesIndexRouteImport } from './routes/(dashboard)/_layout/certificates/index'
-import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
-import { Route as dashboardLayoutEbookPurchasesIndexRouteImport } from './routes/(dashboard)/_layout/ebook/purchases/index'
-import { Route as dashboardLayoutDiagnosisTensiFormulaIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/tensi-formula/index'
-import { Route as dashboardLayoutDiagnosisResultIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/index'
-import { Route as dashboardLayoutDiagnosisMizajCategoryIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/mizaj-category/index'
-import { Route as dashboardLayoutDiagnosisIndicationIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/indication/index'
-import { Route as dashboardLayoutDiagnosisDiseasesIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/diseases/index'
-import { Route as dashboardLayoutDiagnosisResultTekananDarahIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/tekanan-darah/index'
-import { Route as dashboardLayoutDiagnosisResultQuestionsIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/questions/index'
-import { Route as dashboardLayoutCoursesClassIdDiscussionIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/discussion/index'
-import { Route as dashboardLayoutCoursesClassIdChapterIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/index'
-import { Route as dashboardLayoutCoursesClassIdBatchIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/batch/index'
-import { Route as dashboardLayoutCoursesClassIdAccessIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/access/index'
-import { Route as dashboardLayoutDiagnosisResultTekananDarahSlugIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/index'
-import { Route as dashboardLayoutDiagnosisResultQuestionsSlugIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/questions/$slug/index'
-import { Route as dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRouteImport } from './routes/(dashboard)/_layout/diagnosis/result/questions/$slug/edit/index'
-import { Route as dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/index'
-import { Route as dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/index'
-import { Route as dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRouteImport } from './routes/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/index'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 
-const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
-  id: '/(dashboard)/_layout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLayoutRoute = authLayoutRouteImport.update({
-  id: '/(auth)/_layout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const dashboardLayoutIndexRoute = dashboardLayoutIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => dashboardLayoutRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const dashboardLayoutUsersIndexRoute =
-  dashboardLayoutUsersIndexRouteImport.update({
-    id: '/users/',
-    path: '/users/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutSettingsIndexRoute =
-  dashboardLayoutSettingsIndexRouteImport.update({
-    id: '/settings/',
-    path: '/settings/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutEbookIndexRoute =
-  dashboardLayoutEbookIndexRouteImport.update({
-    id: '/ebook/',
-    path: '/ebook/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisIndexRoute =
-  dashboardLayoutDiagnosisIndexRouteImport.update({
-    id: '/diagnosis/',
-    path: '/diagnosis/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesIndexRoute =
-  dashboardLayoutCoursesIndexRouteImport.update({
-    id: '/courses/',
-    path: '/courses/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutContentIndexRoute =
-  dashboardLayoutContentIndexRouteImport.update({
-    id: '/content/',
-    path: '/content/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCertificatesIndexRoute =
-  dashboardLayoutCertificatesIndexRouteImport.update({
-    id: '/certificates/',
-    path: '/certificates/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
-  id: '/login/',
-  path: '/login/',
-  getParentRoute: () => authLayoutRoute,
+const PlaygroundIndexRoute = PlaygroundIndexRouteImport.update({
+  id: '/playground/',
+  path: '/playground/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const dashboardLayoutEbookPurchasesIndexRoute =
-  dashboardLayoutEbookPurchasesIndexRouteImport.update({
-    id: '/ebook/purchases/',
-    path: '/ebook/purchases/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisTensiFormulaIndexRoute =
-  dashboardLayoutDiagnosisTensiFormulaIndexRouteImport.update({
-    id: '/diagnosis/tensi-formula/',
-    path: '/diagnosis/tensi-formula/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisResultIndexRoute =
-  dashboardLayoutDiagnosisResultIndexRouteImport.update({
-    id: '/diagnosis/result/',
-    path: '/diagnosis/result/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisMizajCategoryIndexRoute =
-  dashboardLayoutDiagnosisMizajCategoryIndexRouteImport.update({
-    id: '/diagnosis/mizaj-category/',
-    path: '/diagnosis/mizaj-category/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisIndicationIndexRoute =
-  dashboardLayoutDiagnosisIndicationIndexRouteImport.update({
-    id: '/diagnosis/indication/',
-    path: '/diagnosis/indication/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisDiseasesIndexRoute =
-  dashboardLayoutDiagnosisDiseasesIndexRouteImport.update({
-    id: '/diagnosis/diseases/',
-    path: '/diagnosis/diseases/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisResultTekananDarahIndexRoute =
-  dashboardLayoutDiagnosisResultTekananDarahIndexRouteImport.update({
-    id: '/diagnosis/result/tekanan-darah/',
-    path: '/diagnosis/result/tekanan-darah/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisResultQuestionsIndexRoute =
-  dashboardLayoutDiagnosisResultQuestionsIndexRouteImport.update({
-    id: '/diagnosis/result/questions/',
-    path: '/diagnosis/result/questions/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdDiscussionIndexRoute =
-  dashboardLayoutCoursesClassIdDiscussionIndexRouteImport.update({
-    id: '/courses/$classId/discussion/',
-    path: '/courses/$classId/discussion/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdChapterIndexRoute =
-  dashboardLayoutCoursesClassIdChapterIndexRouteImport.update({
-    id: '/courses/$classId/chapter/',
-    path: '/courses/$classId/chapter/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdBatchIndexRoute =
-  dashboardLayoutCoursesClassIdBatchIndexRouteImport.update({
-    id: '/courses/$classId/batch/',
-    path: '/courses/$classId/batch/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdAccessIndexRoute =
-  dashboardLayoutCoursesClassIdAccessIndexRouteImport.update({
-    id: '/courses/$classId/access/',
-    path: '/courses/$classId/access/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute =
-  dashboardLayoutDiagnosisResultTekananDarahSlugIndexRouteImport.update({
-    id: '/diagnosis/result/tekanan-darah/$slug/',
-    path: '/diagnosis/result/tekanan-darah/$slug/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute =
-  dashboardLayoutDiagnosisResultQuestionsSlugIndexRouteImport.update({
-    id: '/diagnosis/result/questions/$slug/',
-    path: '/diagnosis/result/questions/$slug/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute =
-  dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRouteImport.update({
-    id: '/diagnosis/result/questions/$slug/edit/',
-    path: '/diagnosis/result/questions/$slug/edit/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute =
-  dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRouteImport.update({
-    id: '/courses/$classId/chapter/$chapterId/question/',
-    path: '/courses/$classId/chapter/$chapterId/question/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute =
-  dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRouteImport.update({
-    id: '/courses/$classId/chapter/$chapterId/lesson/',
-    path: '/courses/$classId/chapter/$chapterId/lesson/',
-    getParentRoute: () => dashboardLayoutRoute,
-  } as any)
-const dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute =
-  dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRouteImport.update(
-    {
-      id: '/courses/$classId/batch/$batchPremiumClassId/transactions/',
-      path: '/courses/$classId/batch/$batchPremiumClassId/transactions/',
-      getParentRoute: () => dashboardLayoutRoute,
-    } as any,
-  )
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof dashboardLayoutIndexRoute
-  '/login/': typeof authLayoutLoginIndexRoute
-  '/certificates/': typeof dashboardLayoutCertificatesIndexRoute
-  '/content/': typeof dashboardLayoutContentIndexRoute
-  '/courses/': typeof dashboardLayoutCoursesIndexRoute
-  '/diagnosis/': typeof dashboardLayoutDiagnosisIndexRoute
-  '/ebook/': typeof dashboardLayoutEbookIndexRoute
-  '/settings/': typeof dashboardLayoutSettingsIndexRoute
-  '/users/': typeof dashboardLayoutUsersIndexRoute
-  '/diagnosis/diseases/': typeof dashboardLayoutDiagnosisDiseasesIndexRoute
-  '/diagnosis/indication/': typeof dashboardLayoutDiagnosisIndicationIndexRoute
-  '/diagnosis/mizaj-category/': typeof dashboardLayoutDiagnosisMizajCategoryIndexRoute
-  '/diagnosis/result/': typeof dashboardLayoutDiagnosisResultIndexRoute
-  '/diagnosis/tensi-formula/': typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
-  '/ebook/purchases/': typeof dashboardLayoutEbookPurchasesIndexRoute
-  '/courses/$classId/access/': typeof dashboardLayoutCoursesClassIdAccessIndexRoute
-  '/courses/$classId/batch/': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
-  '/courses/$classId/chapter/': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
-  '/courses/$classId/discussion/': typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
-  '/diagnosis/result/questions/': typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
-  '/diagnosis/result/tekanan-darah/': typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
-  '/diagnosis/result/questions/$slug/': typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
-  '/diagnosis/result/tekanan-darah/$slug/': typeof dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute
-  '/courses/$classId/batch/$batchPremiumClassId/transactions/': typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
-  '/courses/$classId/chapter/$chapterId/lesson/': typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
-  '/courses/$classId/chapter/$chapterId/question/': typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
-  '/diagnosis/result/questions/$slug/edit/': typeof dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute
+  '/': typeof IndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/playground/': typeof PlaygroundIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof dashboardLayoutIndexRoute
-  '/login': typeof authLayoutLoginIndexRoute
-  '/certificates': typeof dashboardLayoutCertificatesIndexRoute
-  '/content': typeof dashboardLayoutContentIndexRoute
-  '/courses': typeof dashboardLayoutCoursesIndexRoute
-  '/diagnosis': typeof dashboardLayoutDiagnosisIndexRoute
-  '/ebook': typeof dashboardLayoutEbookIndexRoute
-  '/settings': typeof dashboardLayoutSettingsIndexRoute
-  '/users': typeof dashboardLayoutUsersIndexRoute
-  '/diagnosis/diseases': typeof dashboardLayoutDiagnosisDiseasesIndexRoute
-  '/diagnosis/indication': typeof dashboardLayoutDiagnosisIndicationIndexRoute
-  '/diagnosis/mizaj-category': typeof dashboardLayoutDiagnosisMizajCategoryIndexRoute
-  '/diagnosis/result': typeof dashboardLayoutDiagnosisResultIndexRoute
-  '/diagnosis/tensi-formula': typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
-  '/ebook/purchases': typeof dashboardLayoutEbookPurchasesIndexRoute
-  '/courses/$classId/access': typeof dashboardLayoutCoursesClassIdAccessIndexRoute
-  '/courses/$classId/batch': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
-  '/courses/$classId/chapter': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
-  '/courses/$classId/discussion': typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
-  '/diagnosis/result/questions': typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
-  '/diagnosis/result/tekanan-darah': typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
-  '/diagnosis/result/questions/$slug': typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
-  '/diagnosis/result/tekanan-darah/$slug': typeof dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute
-  '/courses/$classId/batch/$batchPremiumClassId/transactions': typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
-  '/courses/$classId/chapter/$chapterId/lesson': typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
-  '/courses/$classId/chapter/$chapterId/question': typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
-  '/diagnosis/result/questions/$slug/edit': typeof dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute
+  '/': typeof IndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/playground': typeof PlaygroundIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/(auth)/_layout': typeof authLayoutRouteWithChildren
-  '/(dashboard)/_layout': typeof dashboardLayoutRouteWithChildren
-  '/(dashboard)/_layout/': typeof dashboardLayoutIndexRoute
-  '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
-  '/(dashboard)/_layout/certificates/': typeof dashboardLayoutCertificatesIndexRoute
-  '/(dashboard)/_layout/content/': typeof dashboardLayoutContentIndexRoute
-  '/(dashboard)/_layout/courses/': typeof dashboardLayoutCoursesIndexRoute
-  '/(dashboard)/_layout/diagnosis/': typeof dashboardLayoutDiagnosisIndexRoute
-  '/(dashboard)/_layout/ebook/': typeof dashboardLayoutEbookIndexRoute
-  '/(dashboard)/_layout/settings/': typeof dashboardLayoutSettingsIndexRoute
-  '/(dashboard)/_layout/users/': typeof dashboardLayoutUsersIndexRoute
-  '/(dashboard)/_layout/diagnosis/diseases/': typeof dashboardLayoutDiagnosisDiseasesIndexRoute
-  '/(dashboard)/_layout/diagnosis/indication/': typeof dashboardLayoutDiagnosisIndicationIndexRoute
-  '/(dashboard)/_layout/diagnosis/mizaj-category/': typeof dashboardLayoutDiagnosisMizajCategoryIndexRoute
-  '/(dashboard)/_layout/diagnosis/result/': typeof dashboardLayoutDiagnosisResultIndexRoute
-  '/(dashboard)/_layout/diagnosis/tensi-formula/': typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
-  '/(dashboard)/_layout/ebook/purchases/': typeof dashboardLayoutEbookPurchasesIndexRoute
-  '/(dashboard)/_layout/courses/$classId/access/': typeof dashboardLayoutCoursesClassIdAccessIndexRoute
-  '/(dashboard)/_layout/courses/$classId/batch/': typeof dashboardLayoutCoursesClassIdBatchIndexRoute
-  '/(dashboard)/_layout/courses/$classId/chapter/': typeof dashboardLayoutCoursesClassIdChapterIndexRoute
-  '/(dashboard)/_layout/courses/$classId/discussion/': typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
-  '/(dashboard)/_layout/diagnosis/result/questions/': typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
-  '/(dashboard)/_layout/diagnosis/result/tekanan-darah/': typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
-  '/(dashboard)/_layout/diagnosis/result/questions/$slug/': typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
-  '/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/': typeof dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute
-  '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/': typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
-  '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/': typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
-  '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/': typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
-  '/(dashboard)/_layout/diagnosis/result/questions/$slug/edit/': typeof dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute
+  '/': typeof IndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/playground/': typeof PlaygroundIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/login/'
-    | '/certificates/'
-    | '/content/'
-    | '/courses/'
-    | '/diagnosis/'
-    | '/ebook/'
-    | '/settings/'
-    | '/users/'
-    | '/diagnosis/diseases/'
-    | '/diagnosis/indication/'
-    | '/diagnosis/mizaj-category/'
-    | '/diagnosis/result/'
-    | '/diagnosis/tensi-formula/'
-    | '/ebook/purchases/'
-    | '/courses/$classId/access/'
-    | '/courses/$classId/batch/'
-    | '/courses/$classId/chapter/'
-    | '/courses/$classId/discussion/'
-    | '/diagnosis/result/questions/'
-    | '/diagnosis/result/tekanan-darah/'
-    | '/diagnosis/result/questions/$slug/'
-    | '/diagnosis/result/tekanan-darah/$slug/'
-    | '/courses/$classId/batch/$batchPremiumClassId/transactions/'
-    | '/courses/$classId/chapter/$chapterId/lesson/'
-    | '/courses/$classId/chapter/$chapterId/question/'
-    | '/diagnosis/result/questions/$slug/edit/'
+  fullPaths: '/' | '/dashboard/' | '/playground/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/login'
-    | '/certificates'
-    | '/content'
-    | '/courses'
-    | '/diagnosis'
-    | '/ebook'
-    | '/settings'
-    | '/users'
-    | '/diagnosis/diseases'
-    | '/diagnosis/indication'
-    | '/diagnosis/mizaj-category'
-    | '/diagnosis/result'
-    | '/diagnosis/tensi-formula'
-    | '/ebook/purchases'
-    | '/courses/$classId/access'
-    | '/courses/$classId/batch'
-    | '/courses/$classId/chapter'
-    | '/courses/$classId/discussion'
-    | '/diagnosis/result/questions'
-    | '/diagnosis/result/tekanan-darah'
-    | '/diagnosis/result/questions/$slug'
-    | '/diagnosis/result/tekanan-darah/$slug'
-    | '/courses/$classId/batch/$batchPremiumClassId/transactions'
-    | '/courses/$classId/chapter/$chapterId/lesson'
-    | '/courses/$classId/chapter/$chapterId/question'
-    | '/diagnosis/result/questions/$slug/edit'
-  id:
-    | '__root__'
-    | '/(auth)/_layout'
-    | '/(dashboard)/_layout'
-    | '/(dashboard)/_layout/'
-    | '/(auth)/_layout/login/'
-    | '/(dashboard)/_layout/certificates/'
-    | '/(dashboard)/_layout/content/'
-    | '/(dashboard)/_layout/courses/'
-    | '/(dashboard)/_layout/diagnosis/'
-    | '/(dashboard)/_layout/ebook/'
-    | '/(dashboard)/_layout/settings/'
-    | '/(dashboard)/_layout/users/'
-    | '/(dashboard)/_layout/diagnosis/diseases/'
-    | '/(dashboard)/_layout/diagnosis/indication/'
-    | '/(dashboard)/_layout/diagnosis/mizaj-category/'
-    | '/(dashboard)/_layout/diagnosis/result/'
-    | '/(dashboard)/_layout/diagnosis/tensi-formula/'
-    | '/(dashboard)/_layout/ebook/purchases/'
-    | '/(dashboard)/_layout/courses/$classId/access/'
-    | '/(dashboard)/_layout/courses/$classId/batch/'
-    | '/(dashboard)/_layout/courses/$classId/chapter/'
-    | '/(dashboard)/_layout/courses/$classId/discussion/'
-    | '/(dashboard)/_layout/diagnosis/result/questions/'
-    | '/(dashboard)/_layout/diagnosis/result/tekanan-darah/'
-    | '/(dashboard)/_layout/diagnosis/result/questions/$slug/'
-    | '/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/'
-    | '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/'
-    | '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/'
-    | '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/'
-    | '/(dashboard)/_layout/diagnosis/result/questions/$slug/edit/'
+  to: '/' | '/dashboard' | '/playground'
+  id: '__root__' | '/' | '/dashboard/' | '/playground/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  authLayoutRoute: typeof authLayoutRouteWithChildren
-  dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  PlaygroundIndexRoute: typeof PlaygroundIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(dashboard)/_layout': {
-      id: '/(dashboard)/_layout'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof dashboardLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/_layout': {
-      id: '/(auth)/_layout'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(dashboard)/_layout/': {
-      id: '/(dashboard)/_layout/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof dashboardLayoutIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/(dashboard)/_layout/users/': {
-      id: '/(dashboard)/_layout/users/'
-      path: '/users'
-      fullPath: '/users/'
-      preLoaderRoute: typeof dashboardLayoutUsersIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
+    '/playground/': {
+      id: '/playground/'
+      path: '/playground'
+      fullPath: '/playground/'
+      preLoaderRoute: typeof PlaygroundIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/(dashboard)/_layout/settings/': {
-      id: '/(dashboard)/_layout/settings/'
-      path: '/settings'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof dashboardLayoutSettingsIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/ebook/': {
-      id: '/(dashboard)/_layout/ebook/'
-      path: '/ebook'
-      fullPath: '/ebook/'
-      preLoaderRoute: typeof dashboardLayoutEbookIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/': {
-      id: '/(dashboard)/_layout/diagnosis/'
-      path: '/diagnosis'
-      fullPath: '/diagnosis/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/': {
-      id: '/(dashboard)/_layout/courses/'
-      path: '/courses'
-      fullPath: '/courses/'
-      preLoaderRoute: typeof dashboardLayoutCoursesIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/content/': {
-      id: '/(dashboard)/_layout/content/'
-      path: '/content'
-      fullPath: '/content/'
-      preLoaderRoute: typeof dashboardLayoutContentIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/certificates/': {
-      id: '/(dashboard)/_layout/certificates/'
-      path: '/certificates'
-      fullPath: '/certificates/'
-      preLoaderRoute: typeof dashboardLayoutCertificatesIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(auth)/_layout/login/': {
-      id: '/(auth)/_layout/login/'
-      path: '/login'
-      fullPath: '/login/'
-      preLoaderRoute: typeof authLayoutLoginIndexRouteImport
-      parentRoute: typeof authLayoutRoute
-    }
-    '/(dashboard)/_layout/ebook/purchases/': {
-      id: '/(dashboard)/_layout/ebook/purchases/'
-      path: '/ebook/purchases'
-      fullPath: '/ebook/purchases/'
-      preLoaderRoute: typeof dashboardLayoutEbookPurchasesIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/tensi-formula/': {
-      id: '/(dashboard)/_layout/diagnosis/tensi-formula/'
-      path: '/diagnosis/tensi-formula'
-      fullPath: '/diagnosis/tensi-formula/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisTensiFormulaIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/result/': {
-      id: '/(dashboard)/_layout/diagnosis/result/'
-      path: '/diagnosis/result'
-      fullPath: '/diagnosis/result/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisResultIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/mizaj-category/': {
-      id: '/(dashboard)/_layout/diagnosis/mizaj-category/'
-      path: '/diagnosis/mizaj-category'
-      fullPath: '/diagnosis/mizaj-category/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisMizajCategoryIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/indication/': {
-      id: '/(dashboard)/_layout/diagnosis/indication/'
-      path: '/diagnosis/indication'
-      fullPath: '/diagnosis/indication/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisIndicationIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/diseases/': {
-      id: '/(dashboard)/_layout/diagnosis/diseases/'
-      path: '/diagnosis/diseases'
-      fullPath: '/diagnosis/diseases/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisDiseasesIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/result/tekanan-darah/': {
-      id: '/(dashboard)/_layout/diagnosis/result/tekanan-darah/'
-      path: '/diagnosis/result/tekanan-darah'
-      fullPath: '/diagnosis/result/tekanan-darah/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisResultTekananDarahIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/result/questions/': {
-      id: '/(dashboard)/_layout/diagnosis/result/questions/'
-      path: '/diagnosis/result/questions'
-      fullPath: '/diagnosis/result/questions/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisResultQuestionsIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/discussion/': {
-      id: '/(dashboard)/_layout/courses/$classId/discussion/'
-      path: '/courses/$classId/discussion'
-      fullPath: '/courses/$classId/discussion/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdDiscussionIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/chapter/': {
-      id: '/(dashboard)/_layout/courses/$classId/chapter/'
-      path: '/courses/$classId/chapter'
-      fullPath: '/courses/$classId/chapter/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdChapterIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/batch/': {
-      id: '/(dashboard)/_layout/courses/$classId/batch/'
-      path: '/courses/$classId/batch'
-      fullPath: '/courses/$classId/batch/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdBatchIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/access/': {
-      id: '/(dashboard)/_layout/courses/$classId/access/'
-      path: '/courses/$classId/access'
-      fullPath: '/courses/$classId/access/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdAccessIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/': {
-      id: '/(dashboard)/_layout/diagnosis/result/tekanan-darah/$slug/'
-      path: '/diagnosis/result/tekanan-darah/$slug'
-      fullPath: '/diagnosis/result/tekanan-darah/$slug/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisResultTekananDarahSlugIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/result/questions/$slug/': {
-      id: '/(dashboard)/_layout/diagnosis/result/questions/$slug/'
-      path: '/diagnosis/result/questions/$slug'
-      fullPath: '/diagnosis/result/questions/$slug/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/diagnosis/result/questions/$slug/edit/': {
-      id: '/(dashboard)/_layout/diagnosis/result/questions/$slug/edit/'
-      path: '/diagnosis/result/questions/$slug/edit'
-      fullPath: '/diagnosis/result/questions/$slug/edit/'
-      preLoaderRoute: typeof dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/': {
-      id: '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/question/'
-      path: '/courses/$classId/chapter/$chapterId/question'
-      fullPath: '/courses/$classId/chapter/$chapterId/question/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/': {
-      id: '/(dashboard)/_layout/courses/$classId/chapter/$chapterId/lesson/'
-      path: '/courses/$classId/chapter/$chapterId/lesson'
-      fullPath: '/courses/$classId/chapter/$chapterId/lesson/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
-    }
-    '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/': {
-      id: '/(dashboard)/_layout/courses/$classId/batch/$batchPremiumClassId/transactions/'
-      path: '/courses/$classId/batch/$batchPremiumClassId/transactions'
-      fullPath: '/courses/$classId/batch/$batchPremiumClassId/transactions/'
-      preLoaderRoute: typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRouteImport
-      parentRoute: typeof dashboardLayoutRoute
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface authLayoutRouteChildren {
-  authLayoutLoginIndexRoute: typeof authLayoutLoginIndexRoute
-}
-
-const authLayoutRouteChildren: authLayoutRouteChildren = {
-  authLayoutLoginIndexRoute: authLayoutLoginIndexRoute,
-}
-
-const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
-  authLayoutRouteChildren,
-)
-
-interface dashboardLayoutRouteChildren {
-  dashboardLayoutIndexRoute: typeof dashboardLayoutIndexRoute
-  dashboardLayoutCertificatesIndexRoute: typeof dashboardLayoutCertificatesIndexRoute
-  dashboardLayoutContentIndexRoute: typeof dashboardLayoutContentIndexRoute
-  dashboardLayoutCoursesIndexRoute: typeof dashboardLayoutCoursesIndexRoute
-  dashboardLayoutDiagnosisIndexRoute: typeof dashboardLayoutDiagnosisIndexRoute
-  dashboardLayoutEbookIndexRoute: typeof dashboardLayoutEbookIndexRoute
-  dashboardLayoutSettingsIndexRoute: typeof dashboardLayoutSettingsIndexRoute
-  dashboardLayoutUsersIndexRoute: typeof dashboardLayoutUsersIndexRoute
-  dashboardLayoutDiagnosisDiseasesIndexRoute: typeof dashboardLayoutDiagnosisDiseasesIndexRoute
-  dashboardLayoutDiagnosisIndicationIndexRoute: typeof dashboardLayoutDiagnosisIndicationIndexRoute
-  dashboardLayoutDiagnosisMizajCategoryIndexRoute: typeof dashboardLayoutDiagnosisMizajCategoryIndexRoute
-  dashboardLayoutDiagnosisResultIndexRoute: typeof dashboardLayoutDiagnosisResultIndexRoute
-  dashboardLayoutDiagnosisTensiFormulaIndexRoute: typeof dashboardLayoutDiagnosisTensiFormulaIndexRoute
-  dashboardLayoutEbookPurchasesIndexRoute: typeof dashboardLayoutEbookPurchasesIndexRoute
-  dashboardLayoutCoursesClassIdAccessIndexRoute: typeof dashboardLayoutCoursesClassIdAccessIndexRoute
-  dashboardLayoutCoursesClassIdBatchIndexRoute: typeof dashboardLayoutCoursesClassIdBatchIndexRoute
-  dashboardLayoutCoursesClassIdChapterIndexRoute: typeof dashboardLayoutCoursesClassIdChapterIndexRoute
-  dashboardLayoutCoursesClassIdDiscussionIndexRoute: typeof dashboardLayoutCoursesClassIdDiscussionIndexRoute
-  dashboardLayoutDiagnosisResultQuestionsIndexRoute: typeof dashboardLayoutDiagnosisResultQuestionsIndexRoute
-  dashboardLayoutDiagnosisResultTekananDarahIndexRoute: typeof dashboardLayoutDiagnosisResultTekananDarahIndexRoute
-  dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute: typeof dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute
-  dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute: typeof dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute
-  dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute: typeof dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute
-  dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute
-  dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute: typeof dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute
-  dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute: typeof dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute
-}
-
-const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
-  dashboardLayoutIndexRoute: dashboardLayoutIndexRoute,
-  dashboardLayoutCertificatesIndexRoute: dashboardLayoutCertificatesIndexRoute,
-  dashboardLayoutContentIndexRoute: dashboardLayoutContentIndexRoute,
-  dashboardLayoutCoursesIndexRoute: dashboardLayoutCoursesIndexRoute,
-  dashboardLayoutDiagnosisIndexRoute: dashboardLayoutDiagnosisIndexRoute,
-  dashboardLayoutEbookIndexRoute: dashboardLayoutEbookIndexRoute,
-  dashboardLayoutSettingsIndexRoute: dashboardLayoutSettingsIndexRoute,
-  dashboardLayoutUsersIndexRoute: dashboardLayoutUsersIndexRoute,
-  dashboardLayoutDiagnosisDiseasesIndexRoute:
-    dashboardLayoutDiagnosisDiseasesIndexRoute,
-  dashboardLayoutDiagnosisIndicationIndexRoute:
-    dashboardLayoutDiagnosisIndicationIndexRoute,
-  dashboardLayoutDiagnosisMizajCategoryIndexRoute:
-    dashboardLayoutDiagnosisMizajCategoryIndexRoute,
-  dashboardLayoutDiagnosisResultIndexRoute:
-    dashboardLayoutDiagnosisResultIndexRoute,
-  dashboardLayoutDiagnosisTensiFormulaIndexRoute:
-    dashboardLayoutDiagnosisTensiFormulaIndexRoute,
-  dashboardLayoutEbookPurchasesIndexRoute:
-    dashboardLayoutEbookPurchasesIndexRoute,
-  dashboardLayoutCoursesClassIdAccessIndexRoute:
-    dashboardLayoutCoursesClassIdAccessIndexRoute,
-  dashboardLayoutCoursesClassIdBatchIndexRoute:
-    dashboardLayoutCoursesClassIdBatchIndexRoute,
-  dashboardLayoutCoursesClassIdChapterIndexRoute:
-    dashboardLayoutCoursesClassIdChapterIndexRoute,
-  dashboardLayoutCoursesClassIdDiscussionIndexRoute:
-    dashboardLayoutCoursesClassIdDiscussionIndexRoute,
-  dashboardLayoutDiagnosisResultQuestionsIndexRoute:
-    dashboardLayoutDiagnosisResultQuestionsIndexRoute,
-  dashboardLayoutDiagnosisResultTekananDarahIndexRoute:
-    dashboardLayoutDiagnosisResultTekananDarahIndexRoute,
-  dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute:
-    dashboardLayoutDiagnosisResultQuestionsSlugIndexRoute,
-  dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute:
-    dashboardLayoutDiagnosisResultTekananDarahSlugIndexRoute,
-  dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute:
-    dashboardLayoutCoursesClassIdBatchBatchPremiumClassIdTransactionsIndexRoute,
-  dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute:
-    dashboardLayoutCoursesClassIdChapterChapterIdLessonIndexRoute,
-  dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute:
-    dashboardLayoutCoursesClassIdChapterChapterIdQuestionIndexRoute,
-  dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute:
-    dashboardLayoutDiagnosisResultQuestionsSlugEditIndexRoute,
-}
-
-const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
-  dashboardLayoutRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
-  authLayoutRoute: authLayoutRouteWithChildren,
-  dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  IndexRoute: IndexRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  PlaygroundIndexRoute: PlaygroundIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -6,8 +6,10 @@
 		"dev": "pnpm with-env tsx watch ./src/main.ts",
 		"start": "pnpm with-env node dist/src/main.js",
 		"build": "pnpm with-env tsc -p tsconfig.json",
-		"db:migrate": "pnpm with-env prisma migrate dev",
+		"test": "vitest run",
 		"db:generate": "pnpm with-env prisma generate",
+		"db:migrate": "pnpm with-env prisma migrate dev",
+		"db:seed": "pnpm with-env prisma db seed",
 		"with-env": "dotenv -e ../../.env --"
 	},
 	"prisma": {
@@ -15,30 +17,22 @@
 	},
 	"devDependencies": {
 		"@types/node": "^22.19.9",
+		"prisma": "^7.3.0",
 		"tsx": "4",
-		"typescript": "^5.7.2"
+		"typescript": "^5.7.2",
+		"vitest": "^3.0.5"
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "3.540.0",
 		"@aws-sdk/s3-request-presigner": "3.540.0",
-		"@elysiajs/cookie": "^0.8.0",
-		"@elysiajs/cors": "^1.2.0",
-		"@elysiajs/eden": "^1.4.6",
-		"@elysiajs/jwt": "^1.4.0",
-		"@elysiajs/node": "1",
-		"@elysiajs/swagger": "^1.3.1",
 		"@prisma/adapter-pg": "^7.3.0",
 		"@prisma/client": "^7.3.0",
-		"@types/pg": "^8.16.0",
-		"argon2": "^0.44.0",
+		"@elysiajs/cors": "^1.2.0",
+		"@elysiajs/node": "1",
+		"@elysiajs/swagger": "^1.3.1",
 		"dotenv": "^17.2.3",
 		"elysia": "^1.4.22",
-		"inversify": "^6.2.2",
-		"pdf-lib": "^1.17.1",
 		"pg": "^8.18.0",
-		"prisma": "^7.3.0",
-		"reflect-metadata": "^0.2.2",
-		"resend": "^4.8.0",
-		"slugify": "^1.6.6"
+		"resend": "^4.8.0"
 	}
 }

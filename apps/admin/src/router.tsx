@@ -3,30 +3,7 @@ import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen.ts";
 import "./styles.css";
 
-const queryClient = new QueryClient({
-	defaultOptions: {
-		queries: {
-			retry: false,
-		},
-		mutations: {
-			onError: (error) => {
-				const errorMessage =
-					error instanceof Error ? error.message : String(error);
-
-				// Handle global error, especially 401 Unauthorized
-				if (
-					errorMessage.includes("401") ||
-					errorMessage.toLowerCase().includes("unauthorized") ||
-					errorMessage.toLowerCase().includes("token is blacklisted") ||
-					errorMessage.toLowerCase().includes("token not provided")
-				) {
-					// Redirect to login on auth error
-					window.location.href = "/login";
-				}
-			},
-		},
-	},
-});
+const queryClient = new QueryClient();
 
 export function getRouter() {
 	const router = createTanStackRouter({
