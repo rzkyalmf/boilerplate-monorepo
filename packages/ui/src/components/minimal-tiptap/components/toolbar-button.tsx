@@ -1,13 +1,13 @@
 import type { TooltipContentProps } from "@radix-ui/react-tooltip";
 import * as React from "react";
 
-import { Toggle } from "@ithbi/ui/toggle";
+import { Toggle } from "@boilerplate/ui/toggle";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@ithbi/ui/tooltip";
-import { cn } from "@ithbi/ui/utils";
+} from "@boilerplate/ui/tooltip";
+import { cn } from "@boilerplate/ui/utils";
 
 interface ToolbarButtonProps
 	extends React.ComponentPropsWithoutRef<typeof Toggle> {

@@ -16,12 +16,6 @@ function RouteComponent() {
 				</p>
 				<div className="mt-6 flex items-center justify-center gap-3">
 					<Link
-						to={"/dashboard" as never}
-						className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
-					>
-						Ke Dashboard
-					</Link>
-					<Link
 						to={"/playground" as never}
 						className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
 					>

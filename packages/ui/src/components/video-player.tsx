@@ -1,4 +1,4 @@
-import { Skeleton } from "@ithbi/ui/skeleton";
+import { Skeleton } from "@boilerplate/ui/skeleton";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 

@@ -3,7 +3,7 @@ import type { VariantProps } from "class-variance-authority";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 import type * as React from "react";
 
-import type { toggleVariants } from "@ithbi/ui/toggle";
+import type { toggleVariants } from "@boilerplate/ui/toggle";
 
 import ToolbarButton from "../toolbar-button";
 

@@ -27,7 +27,7 @@ const config = defineConfig({
 		viteReact(),
 	],
 	preview: {
-		allowedHosts: ["admin.ithbi.com", "localhost"],
+		allowedHosts: ["localhost", "127.0.0.1"],
 	},
 });
 

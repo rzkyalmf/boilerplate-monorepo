@@ -1,5 +1,5 @@
 {
-	"name": "@ithbi/ui",
+	"name": "@boilerplate/ui",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -10,7 +10,8 @@
 		"./minimal-tiptap": "./src/components/minimal-tiptap/index.ts",
 		"./minimal-tiptap/*": "./src/components/minimal-tiptap/*",
 		"./utils": "./src/utils.ts",
-		"./types": "./src/types.ts"
+		"./types": "./src/types.ts",
+		"./styles/foundation.css": "./src/styles/foundation.css"
 	},
 	"dependencies": {
 		"@radix-ui/react-accordion": "^1.2.12",

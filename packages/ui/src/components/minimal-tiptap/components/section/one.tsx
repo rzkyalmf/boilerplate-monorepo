@@ -9,9 +9,9 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@ithbi/ui/dropdown-menu";
-import type { toggleVariants } from "@ithbi/ui/toggle";
-import { cn } from "@ithbi/ui/utils";
+} from "@boilerplate/ui/dropdown-menu";
+import type { toggleVariants } from "@boilerplate/ui/toggle";
+import { cn } from "@boilerplate/ui/utils";
 
 import type { FormatAction } from "../../types";
 import { ShortcutKey } from "../shortcut-key";

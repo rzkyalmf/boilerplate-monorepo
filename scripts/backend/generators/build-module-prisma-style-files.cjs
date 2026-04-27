@@ -316,6 +316,7 @@ export const ${routeExportName} = new Elysia({ prefix: "/${routePath}" })
 			),
 			content: `import { describe, expect, it } from "vitest";
 import { ${modulePascal}Service } from "../src/modules/${moduleName}/application/services/${moduleName}.service.js";
+import type { ${modulePascal}Repository } from "../src/modules/${moduleName}/infrastructure/repositories/${moduleName}.repository.js";
 import { NotFoundError } from "../src/shared/errors/app-error.js";
 
 describe("${modulePascal}Service", () => {
@@ -327,7 +328,9 @@ describe("${modulePascal}Service", () => {
 			update: async () => null,
 			delete: async () => false,
 		};
-		const service = new ${modulePascal}Service(repository as any);
+		const service = new ${modulePascal}Service(
+			repository as unknown as ${modulePascal}Repository,
+		);
 
 		await expect(service.getOne("missing-id")).rejects.toThrowError(
 			NotFoundError,
@@ -342,7 +345,9 @@ describe("${modulePascal}Service", () => {
 			update: async () => ({ id: "id-1", name: "Item B" }),
 			delete: async () => true,
 		};
-		const service = new ${modulePascal}Service(repository as any);
+		const service = new ${modulePascal}Service(
+			repository as unknown as ${modulePascal}Repository,
+		);
 
 		const items = await service.getAll();
 

@@ -9,8 +9,8 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@ithbi/ui/dropdown-menu";
-import type { toggleVariants } from "@ithbi/ui/toggle";
+} from "@boilerplate/ui/dropdown-menu";
+import type { toggleVariants } from "@boilerplate/ui/toggle";
 
 import ToolbarButton from "../toolbar-button";
 
