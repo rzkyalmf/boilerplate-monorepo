@@ -1,4 +1,4 @@
-import type { Prisma, User } from "../../../../../generated/prisma/client.js";
+import type { Prisma, User } from "@prisma/client";
 
 export type UsersItem = User;
 export type CreateUsersInput = Partial<

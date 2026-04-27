@@ -135,8 +135,7 @@ function generateModulePrismaStyle({
 }) {
 	const prismaModel = options.prismaModel;
 	const prismaDelegate = toCamelCase(prismaModel);
-	const prismaImportPath =
-		options.prismaImportPath || "../../../../../generated/prisma/client.js";
+	const prismaImportPath = options.prismaImportPath || "@prisma/client";
 
 	const files = buildModulePrismaStyleFiles({
 		rootDir,

@@ -165,12 +165,8 @@ function buildSeedFile({ models, enums, modelMap, count }) {
 	const enumMap = new Map(enums.map((item) => [item.name, item.values]));
 	const lines = [];
 	lines.push('import { PrismaPg } from "@prisma/adapter-pg";');
-	lines.push('import { createRequire } from "node:module";');
+	lines.push('import { PrismaClient } from "@prisma/client";');
 	lines.push("");
-	lines.push("const require = createRequire(import.meta.url);");
-	lines.push(
-		'const { PrismaClient } = require("../generated/prisma/client.js");',
-	);
 	lines.push(
 		"const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
 	);

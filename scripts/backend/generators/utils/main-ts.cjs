@@ -15,23 +15,42 @@ function updateMainTs({ content, importLine, routeUseToken }) {
 
 	if (!nextContent.includes(routeUseToken)) {
 		const lines = nextContent.split("\n");
-		const groupLineIndex = lines.findIndex((line) =>
-			line.includes('.group("/api/v1", (group) => group'),
+		const groupStartIndex = lines.findIndex((line) =>
+			line.includes('.group("/api/v1", (group) =>'),
 		);
-		if (groupLineIndex === -1) {
+		if (groupStartIndex === -1) {
 			fail(
 				'Format main.ts tidak dikenali untuk menambahkan route ke group "/api/v1".',
 			);
 		}
-		const groupLine = lines[groupLineIndex];
-		const closeIndex = groupLine.lastIndexOf(")");
-		if (closeIndex === -1) {
+
+		const groupBodyLineIndex = lines.findIndex(
+			(line, index) => index >= groupStartIndex && line.includes("group.use("),
+		);
+		if (groupBodyLineIndex === -1) {
 			fail(
-				"Format group route di main.ts tidak dikenali untuk menambahkan .use(router).",
+				'Body group "/api/v1" tidak dikenali untuk menambahkan route .use(...).',
 			);
 		}
-		lines[groupLineIndex] =
-			`${groupLine.slice(0, closeIndex)}${routeUseToken}${groupLine.slice(closeIndex)}`;
+
+		const groupBodyLine = lines[groupBodyLineIndex];
+		if (groupBodyLine.includes(routeUseToken)) {
+			return {
+				content: nextContent,
+				needsUpdate,
+			};
+		}
+
+		const withTrailingComma = groupBodyLine.match(/,\s*$/);
+		if (!withTrailingComma) {
+			fail(
+				'Format chain group "/api/v1" tidak dikenali (expected trailing comma).',
+			);
+		}
+		lines[groupBodyLineIndex] = groupBodyLine.replace(
+			/,\s*$/,
+			`${routeUseToken},`,
+		);
 		nextContent = lines.join("\n");
 		needsUpdate = true;
 	}
