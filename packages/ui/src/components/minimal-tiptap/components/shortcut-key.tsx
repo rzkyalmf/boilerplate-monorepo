@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { cn } from "@nukilansalaf/ui/utils";
+import { cn } from "@boilerplate/ui/utils";
 
 import { getShortcutKey } from "../utils";
 

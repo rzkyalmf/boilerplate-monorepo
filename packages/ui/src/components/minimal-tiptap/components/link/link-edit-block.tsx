@@ -1,10 +1,10 @@
 import * as React from "react";
 
-import { Button } from "@nukilansalaf/ui/button";
-import { Input } from "@nukilansalaf/ui/input";
-import { Label } from "@nukilansalaf/ui/label";
-import { Switch } from "@nukilansalaf/ui/switch";
-import { cn } from "@nukilansalaf/ui/utils";
+import { Button } from "@boilerplate/ui/button";
+import { Input } from "@boilerplate/ui/input";
+import { Label } from "@boilerplate/ui/label";
+import { Switch } from "@boilerplate/ui/switch";
+import { cn } from "@boilerplate/ui/utils";
 
 export interface LinkEditorProps extends React.HTMLAttributes<HTMLDivElement> {
 	defaultUrl?: string;

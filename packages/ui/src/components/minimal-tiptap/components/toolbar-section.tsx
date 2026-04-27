@@ -8,9 +8,9 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@nukilansalaf/ui/dropdown-menu";
-import type { toggleVariants } from "@nukilansalaf/ui/toggle";
-import { cn } from "@nukilansalaf/ui/utils";
+} from "@boilerplate/ui/dropdown-menu";
+import type { toggleVariants } from "@boilerplate/ui/toggle";
+import { cn } from "@boilerplate/ui/utils";
 
 import type { FormatAction } from "../types";
 import { getShortcutKey } from "../utils";

@@ -21,10 +21,10 @@ importers:
 
   apps/admin:
     dependencies:
-      '@nukilansalaf/shared-utils':
+      '@boilerplate/shared-utils':
         specifier: workspace:*
         version: link:../../packages/shared-utils
-      '@nukilansalaf/ui':
+      '@boilerplate/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@elysiajs/eden':
@@ -191,10 +191,10 @@ importers:
 
   apps/platform:
     dependencies:
-      '@nukilansalaf/shared-utils':
+      '@boilerplate/shared-utils':
         specifier: workspace:*
         version: link:../../packages/shared-utils
-      '@nukilansalaf/ui':
+      '@boilerplate/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@elysiajs/eden':
@@ -309,10 +309,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@nukilansalaf/shared-utils':
+      '@boilerplate/shared-utils':
         specifier: workspace:*
         version: link:../../packages/shared-utils
-      '@nukilansalaf/ui':
+      '@boilerplate/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@elysiajs/eden':

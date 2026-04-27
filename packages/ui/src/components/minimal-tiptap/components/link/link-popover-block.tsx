@@ -5,7 +5,7 @@ import {
 } from "@radix-ui/react-icons";
 import * as React from "react";
 
-import { Separator } from "@nukilansalaf/ui/separator";
+import { Separator } from "@boilerplate/ui/separator";
 
 import { ToolbarButton } from "../toolbar-button";
 

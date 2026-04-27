@@ -9,7 +9,7 @@ function RouteComponent() {
 		<main className="mx-auto flex min-h-screen w-full max-w-4xl items-center justify-center px-6">
 			<div className="text-center">
 				<h1 className="text-3xl font-semibold text-gray-900">
-					Web NukilanSalaf
+					Web Boilerplate
 				</h1>
 				<p className="mt-3 text-sm text-gray-600">
 					Struktur dasar siap untuk diisi ulang.

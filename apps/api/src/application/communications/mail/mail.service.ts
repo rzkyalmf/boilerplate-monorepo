@@ -9,9 +9,7 @@ export class MailService implements IEmailService {
 	async send(args: SendMailArgs) {
 		const client = getResendClient();
 		const from =
-			args.from ??
-			process.env.MAIL_FROM ??
-			"NukilanSalaf <noreply@example.com>";
+			args.from ?? process.env.MAIL_FROM ?? "Boilerplate <noreply@example.com>";
 		const to = Array.isArray(args.to) ? args.to : [args.to];
 
 		try {

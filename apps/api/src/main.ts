@@ -24,7 +24,7 @@ const app = new Elysia({ adapter: node() })
 		}),
 	)
 	.get("/", () => ({
-		name: "api-nukilansalaf",
+		name: "api-boilerplate",
 		status: "ok",
 	}))
 	.group("/api/v1", (group) =>
