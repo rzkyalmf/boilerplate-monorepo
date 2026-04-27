@@ -7,7 +7,7 @@ import { useEditor } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
 import * as React from "react";
 
-import { cn } from "@boilerplate/ui/utils";
+import { cn } from "@nukilansalaf/ui/utils";
 
 import { FontSize, Link, ResetMarksOnEnter } from "../extensions";
 import { getOutput } from "../utils";

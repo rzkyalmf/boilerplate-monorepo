@@ -1,4 +1,4 @@
-import { cn } from "@boilerplate/ui/utils";
+import { cn } from "@nukilansalaf/ui/utils";
 import type React from "react";
 
 interface LandingBackgroundProps extends React.HTMLAttributes<HTMLDivElement> {

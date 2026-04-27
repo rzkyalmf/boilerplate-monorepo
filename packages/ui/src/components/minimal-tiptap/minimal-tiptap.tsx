@@ -4,9 +4,9 @@ import type { Content, Editor } from "@tiptap/react";
 import { EditorContent } from "@tiptap/react";
 import * as React from "react";
 
-import { Separator } from "@boilerplate/ui/separator";
-import { TooltipProvider } from "@boilerplate/ui/tooltip";
-import { cn } from "@boilerplate/ui/utils";
+import { Separator } from "@nukilansalaf/ui/separator";
+import { TooltipProvider } from "@nukilansalaf/ui/tooltip";
+import { cn } from "@nukilansalaf/ui/utils";
 
 import { LinkBubbleMenu } from "./components/bubble-menu/link-bubble-menu";
 import SectionFive from "./components/section/five";

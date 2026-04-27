@@ -2,7 +2,7 @@ import type { Editor } from "@tiptap/react";
 import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
-import type { toggleVariants } from "@boilerplate/ui/toggle";
+import type { toggleVariants } from "@nukilansalaf/ui/toggle";
 
 import { LinkEditPopover } from "../link/link-edit-popover";
 
